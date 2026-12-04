@@ -15,6 +15,7 @@ function evSub(e: GameEvent): string {
     case 'up': case 'down': return `viene de ${e.from}${e.lp != null ? ` · ${e.lp} LP` : ''}${e.peak ? ' · su mejor elo registrado' : ''}`;
     case 'penta': case 'quadra': case 'record': case 'roast': return `${e.champ} · ${e.k}/${e.d}/${e.a} · ${e.win ? 'victoria' : 'derrota'}`;
     case 'challengeStart': case 'challengeEnd': return (e.desc ?? '').split('\n')[0];
+    case 'bingo': return e.desc ?? '';
     default: return '';
   }
 }

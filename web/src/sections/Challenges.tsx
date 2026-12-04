@@ -4,8 +4,9 @@ import { Avatar, Corona } from '../components/ui';
 import type { Player } from '../lib/model';
 import type { Challenge } from '../types';
 import { rangeLabel } from '../lib/util';
+import { BingoBoard } from './Bingo';
 
-const CH_TYPE: Record<string, string> = { race: 'Carrera de LP', target: 'Llegar a un rango', handicap: 'Con hándicap', games: 'Constancia' };
+const CH_TYPE: Record<string, string> = { race: 'Carrera de LP', target: 'Llegar a un rango', handicap: 'Con hándicap', games: 'Constancia', bingo: 'Bingo' };
 const daysTxt = (ms: number) => { const d = Math.ceil(ms / 864e5); return d <= 1 ? 'mañana' : `en ${d} días`; };
 function challengeState(c: Challenge): { cls: 'soon' | 'on' | 'done'; label: string } {
   const now = Date.now();
@@ -21,7 +22,7 @@ function ChallengeCard({ c, byName }: { c: Challenge; byName: Map<string, Player
   const st = challengeState(c);
   const finished = st.cls === 'done';
   const maxAbs = Math.max(1, ...c.standings.map((s) => Math.abs(s.value ?? 0)));
-  const goal = c.type === 'target' && c.target ? `Meta: ${c.target}` : c.type === 'games' ? `Mínimo ${c.perWeek} partidas por semana` : c.type === 'handicap' ? 'Cada uno con su objetivo de LP' : 'Gana quien más LP sume';
+  const goal = c.type === 'target' && c.target ? `Meta: ${c.target}` : c.type === 'games' ? `Mínimo ${c.perWeek} partidas por semana` : c.type === 'handicap' ? 'Cada uno con su objetivo de LP' : c.type === 'bingo' ? 'Gana quien antes cante bingo (cartón completo)' : 'Gana quien más LP sume';
   const rows = c.standings.map((s, i) => {
     let bar;
     const value = s.value ?? 0;
@@ -49,7 +50,7 @@ function ChallengeCard({ c, byName }: { c: Challenge; byName: Map<string, Player
     );
   });
   return (
-    <article className={`ch panel ch-${st.cls}`}>
+    <article className={`ch panel ch-${st.cls} ch-t-${c.type}`}>
       <div className="ch-head">
         <div><span className="ch-type">{CH_TYPE[c.type] ?? c.type}</span><h3 className="ch-title">{c.title}</h3>
           <span className="muted small">{`${rangeLabel(c.from, c.to)} · ${goal}`}</span></div>
@@ -58,7 +59,7 @@ function ChallengeCard({ c, byName }: { c: Challenge; byName: Map<string, Player
       {c.desc ? <p className="ch-desc">{c.desc}</p> : null}
       {c.stake ? <p className="ch-stake">{'🎲 En juego: '}<b>{c.stake}</b></p> : null}
       {finished && c.winners?.length ? <p className="ch-winner">{`🏆 ${c.winners.join(' y ')} gana${c.winners.length > 1 ? 'n' : ''} el reto`}</p> : null}
-      {st.cls === 'soon' ? (
+      {c.type === 'bingo' ? <BingoBoard c={c} byName={byName} finished={finished} soon={st.cls === 'soon'} /> : st.cls === 'soon' ? (
         <div className="ch-soon">
           <span className="muted small">Participan:</span>
           <div className="ch-parts">{c.standings.map((s, i) => {

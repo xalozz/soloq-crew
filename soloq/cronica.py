@@ -108,6 +108,10 @@ def _titular(p, r, seed):
         return _pick(seed, "tit0", [f"DESIERTO: NADIE GANA «{t}»", "NI UNO SOLO: EL RETO SE QUEDA SIN DUEÑO",
                                     "BANCARROTA GENERAL EN LA GRIETA"])
     w = _y(s["name"] for s in win).upper()
+    if p["type"] == "bingo":
+        if win[0].get("bingoAt"):
+            return _pick(seed, "titBi", [f"¡BINGO! {w} CANTA PRIMERO", f"{w} COMPLETA EL CARTÓN", f"{w}, REY DEL BINGO"])
+        return _pick(seed, "titBn", [f"NADIE CANTA BINGO: {w} GANA A LOS PUNTOS", f"{w} GANA EL BINGO SIN BINGO"])
     if len(win) > 1:
         return _pick(seed, "titE", [f"EMPATE HISTÓRICO: {w} SE REPARTEN LA GLORIA", f"{w}, CAMPEONES A MEDIAS"])
     seg = r["segundo"]
@@ -130,6 +134,10 @@ def _subtitulo(p, r):
     if r["win"] and p["type"] == "race":
         w = r["win"][0]
         partes.append(f"{_s(w['value'])} LP en {_ficha(w).get('games', 0)} partidas")
+    elif r["win"] and p["type"] == "bingo":
+        w = r["win"][0]
+        partes.append(f"cartón completo el {_fecha(w['bingoAt'], dia_semana=False).rsplit(' de ', 1)[0]}" if w.get("bingoAt")
+                      else f"{w['value']} de 24 casillas")
     elif r["win"]:
         partes.append(r["win"][0]["label"])
     neg = sum(1 for s in st if (_lp(s) or 0) < 0)
@@ -185,6 +193,8 @@ def _cuerpo(p, r, seed):
                 "Preguntado por el secreto, se limitó a contestar «mutear a todos».",
                 "Sus junglas, según ha podido saber esta redacción, todavía no se lo creen.",
             ]))
+    if p["type"] == "bingo":
+        out += _bingo(p, r, seed)
     seg = r["segundo"]
     if seg and (seg.get("value") or 0) > 0 and p["type"] == "race":
         out.append(f"La plata es para {seg['name']} ({_s(seg['value'])} LP en {_ficha(seg).get('games', 0)} partidas), "
@@ -224,6 +234,35 @@ def _cuerpo(p, r, seed):
         s, g = pe
         out.append(f"Y la partida del reto, en el mal sentido, es de {s['name']}: {_kda(g)} con {g['champ']} en "
                    f"{g['min']} minutos{' (y la perdió)' if not g['win'] else ' (y la ganó, que es casi peor)'}.")
+    return out
+
+
+def _bingo(p, r, seed):
+    st = r["st"]
+    out = []
+    cantaron = [s for s in st if s.get("bingoAt")]
+    if len(cantaron) > 1:
+        out.append("Detrás cantaron bingo " + _y(f"{s['name']} ({s['label'].split('·')[-1].strip()})" for s in cantaron[1:])
+                   + ". " + _pick(seed, "biS", ["Tarde, pero cantaron.", "El premio de consolación es el orgullo, que no es poco."]))
+    if p.get("firstLine"):
+        s = next((x for x in st if x["name"] == p["firstLine"]), None)
+        if s and s.get("lineAt"):
+            out.append(f"La primera línea fue de {s['name']}, {_dia(s['lineAt'])}. "
+                       + _pick(seed, "biL", ["Lo gritó tan fuerte que se oyó en Discord.", "Se le vio venir desde la fase de líneas."]))
+    dificiles = [(s, c) for s in st for c in s.get("cells") or [] if c.get("lvl") == "d" and c.get("t")]
+    if dificiles:
+        s, c = min(dificiles, key=lambda x: x[1]["t"])
+        out.append(f"La casilla más cara del cartón cayó pronto: {c['txt'].lower()} de {s['name']} {_dia(c['t'])}.")
+    verg = [(s, sum(1 for c in s.get("cells") or [] if c.get("lvl") == "v" and c.get("t"))) for s in st]
+    verg = [v for v in verg if v[1]]
+    if verg:
+        s, n = max(verg, key=lambda v: v[1])
+        out.append(f"En el capítulo de la vergüenza, {s['name']} tachó {_num(n)} casilla{'s' if n > 1 else ''} de las que "
+                   "no se enseñan a la familia. " + _pick(seed, "biV", ["Cuentan igual, pero escuecen más.",
+                                                                       "Sumar es sumar, aunque sea así."]))
+    vacios = [s for s in st if not s.get("value")]
+    if vacios:
+        out.append(f"{_y(s['name'] for s in vacios)} no tachó ni una casilla. Se le recuerda que el bingo se juega jugando.")
     return out
 
 
@@ -421,7 +460,29 @@ def publicar(guardado):
         for w in p.get("winners") or []:
             titulos[w] = titulos.get(w, 0) + 1
         out.append({**p, "cronica": escribir(p, i + 1)})
+        out[-1]["podio"] = podio(p)
     out.reverse()
     ult = next((p for p in out if p.get("winners")), None)
     campeon = {"names": ult["winners"], "id": ult["id"], "title": ult["title"], "to": ult["to"]} if ult else None
-    return {"palmares": out, "campeon": campeon, "titulos": titulos}
+    return {"palmares": out, "campeon": campeon, "titulos": titulos, "insignias": insignias(ult)}
+
+
+def podio(p):
+    """Los tres primeros que puntuaron (el ganador primero): no se da medalla a quien acaba en negativo o a cero."""
+    win = list(p.get("winners") or [])
+    resto = [s["name"] for s in p["standings"] if s["name"] not in win and (s.get("value") or 0) > 0]
+    return (win + resto)[:3]
+
+
+def insignias(p):
+    """Lo que lleva cada uno junto a su nombre hasta que termine el siguiente reto: 🏆 / 🥈 / 🥉 y, en el bingo,
+    📢 de la primera línea."""
+    if not p:
+        return {}
+    out = {}
+    for ico, (i, n) in zip(("🏆", "🥈", "🥉"), enumerate(podio(p))):
+        tit = f"Campeón de «{p['title']}»" if i == 0 else f"{i + 1}.º en «{p['title']}»"
+        out.setdefault(n, []).append({"ico": ico, "tit": tit})
+    if p.get("firstLine"):
+        out.setdefault(p["firstLine"], []).append({"ico": "📢", "tit": f"Primera línea en «{p['title']}»"})
+    return out

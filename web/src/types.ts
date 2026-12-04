@@ -320,6 +320,14 @@ export interface Challenge {
   perWeek?: number | null;
   standings: Standing[];
   winners?: string[] | null;
+  /** Bingo: quién cantó la primera línea */
+  firstLine?: string | null;
+}
+
+/** Casilla de un cartón de bingo (t = cuándo se tachó; null si no) */
+export interface BingoCell {
+  k: string | null; lvl: 'f' | 'v' | 'm' | 'd' | 'libre'; ico: string; txt: string; desc: string; t: number | null;
+  g?: { id?: string; champ: string; k: number; d: number; a: number; win: boolean } | null;
 }
 
 export interface PartidaCronica { champ: string; k: number; d: number; a: number; win: boolean; min: number; t: number; id?: string }
@@ -342,7 +350,7 @@ export interface Cronica {
   tiempo: string;
 }
 /** Un reto terminado, congelado el día que acabó, con su crónica */
-export interface Palmares extends Omit<Challenge, 'standings'> { standings: StandingFinal[]; cronica: Cronica }
+export interface Palmares extends Omit<Challenge, 'standings'> { standings: StandingFinal[]; cronica: Cronica; podio?: string[] }
 
 export interface FlexGame {
   id: string;
@@ -376,6 +384,8 @@ export interface Data {
   palmares?: Palmares[];
   campeon?: { names: string[]; id: string; title: string; to: number } | null;
   titulos?: Record<string, number>;
+  /** Insignias del último reto terminado (🏆 🥈 🥉 📢), por nombre */
+  insignias?: Record<string, { ico: string; tit: string }[]>;
 }
 
 export interface WeeksFile { weeks?: Week[] }

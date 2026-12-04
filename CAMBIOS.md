@@ -3,6 +3,9 @@
 Lo que cambia en SoloQ Crew, en palabras de quien la usa. Lo más nuevo, arriba.
 
 ## 2026-12-04
+- Nuevo reto: **Bingo navideño** (del 5 al 31 de diciembre). Cada uno tiene su cartón de 5×5 con hazañas (ganar sin morir, un cuádruple, remontar 5.000 de oro, 5 partidas en un día… y alguna casilla de la vergüenza) que se tachan solas con las partidas. Gana el primero en cantar bingo y se sigue hasta el 31 por el 2.º y el 3.º. Pulsa una casilla tachada para ver la partida.
+- Las líneas, los bingos y las casillas nuevas se avisan en Novedades y en Discord.
+- Premios: el podio del último reto lleva 🏆 🥈 🥉 junto a su nombre (y 📢 quien cantó la primera línea del bingo) hasta que termine el siguiente, y el campeón, un marco dorado en su foto. En la Hemeroteca queda el podio de cada reto.
 - Nueva sección «Hemeroteca»: cada reto terminado tiene su portada de «The SoloQ Times», un periódico en blanco y negro que cuenta cómo fue, quién ganó, quién se llevó el farolillo rojo, las cifras, las notas de cada uno y hasta anuncios por palabras. Ya está la de la Carrera de noviembre.
 - Palmarés con todos los retos terminados, su ganador, su resultado y el último de la tabla, y una vitrina con los retos ganados por cada uno.
 - El ganador del último reto lleva un 🏆 junto a su nombre en toda la web hasta que haya otro campeón.

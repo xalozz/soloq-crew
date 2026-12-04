@@ -134,6 +134,7 @@ export function Hemeroteca() {
                   return <span key={n} className="palm-who">{pl ? <Avatar p={pl} size={26} /> : null}<b>{`🏆 ${n}`}</b><Corona name={n} /></span>;
                 }) : <span className="muted">Desierto</span>}
                 {w ? <small className="pos">{w.label}</small> : null}
+                {(p.podio ?? []).length > 1 ? <small className="muted">{p.podio!.slice(1).map((n, i) => `${i ? '🥉' : '🥈'} ${n}`).join(' · ')}</small> : null}
               </div>
               <div className="palm-last">{last && !winners.includes(last.name) ? <><small className="muted">Farolillo rojo</small><span>{`${last.name} · `}<span className="neg">{last.label}</span></span></> : null}</div>
               <button className="palm-read" onClick={() => openModal(p.title, <Periodico p={p} />, { wide: true })}>Leer la crónica</button>

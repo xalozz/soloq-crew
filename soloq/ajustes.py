@@ -35,6 +35,7 @@ CATALOGO = [
     {"k": "record", "grupo": "hitos", "nombre": "Récord del grupo", "ej": "🏆 Nuevo récord del grupo (kills): Pepe, 24"},
     {"k": "challengeStart", "grupo": "hitos", "nombre": "Empieza un reto", "ej": "🏁 Empieza el reto «Carrera de noviembre»"},
     {"k": "challengeEnd", "grupo": "hitos", "nombre": "Termina un reto", "ej": "🏆 Pepe gana el reto «Carrera de noviembre»"},
+    {"k": "bingo", "grupo": "hitos", "nombre": "Bingo: casillas, líneas y bingos", "ej": "📢 Pepe canta LÍNEA en «Bingo navideño»"},
     {"k": "semana", "grupo": "hitos", "nombre": "Resumen semanal", "ej": "El lunes por la mañana, el resumen de la semana", "soloDiscord": True},
     # ---- roasts de partida (el primero que salta, en este orden)
     {"k": "tirada", "grupo": "roasts", "nombre": "Pierde yendo muy por delante en oro", "ej": "🎁 Pepe pierde con Jinx después de ir +6,5k de oro",
@@ -247,7 +248,7 @@ def validar_jugadores(raw):
 
 
 FECHA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-TIPOS_RETO = ("race", "target", "handicap", "games")
+TIPOS_RETO = ("race", "target", "handicap", "games", "bingo")
 
 
 def validar_retos(raw, nombres):

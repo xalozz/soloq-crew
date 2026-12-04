@@ -36,7 +36,11 @@ hasta que se guarden desde ahí). Lo común (VPS, stack, Git) está en
   clave `palmares` (`soloq/palmares.py`); no se borra aunque se quite el reto de /admin. El servidor añade a data.json
   `palmares` (con la crónica de «The SoloQ Times», `soloq/cronica.py`), `campeon` y `titulos` al servirlo
   (`gestion.filtrar_publicado`): así data.json del actualizador sigue igual que el de Node (paridad) y mejorar los
-  textos de la crónica cambia también las antiguas. Insignia 🏆 del campeón vigente: `Corona` en `components/ui.tsx`.
+  textos de la crónica cambia también las antiguas. Insignias del último reto (🏆 🥈 🥉, 📢 primera línea del bingo):
+  `insignias` en data.json y `Corona` en `components/ui.tsx`; marco dorado del campeón en `Avatar`.
+- Reto tipo `bingo` (`soloq/bingo.py`, web `sections/Bingo.tsx`): cartón 5×5 fijo por (id del reto, jugador); **no
+  cambiar `CASILLAS`/`REPARTO` con un bingo en juego** (cambiarían los cartones). Avisos tipo `bingo`, lo avisado en
+  `estado` clave `bingo_avisos`. Equilibrado con las partidas de noviembre: el que más jugó (152) se quedaba a 2.
 
 ## Comandos
 ```powershell

@@ -233,7 +233,7 @@
   }
 
   // ------------------------------------------------------------------ Retos
-  const TIPOS = { race: 'Carrera: más LP entre dos fechas', target: 'Llegar a un rango', handicap: 'Objetivo de LP por persona', games: 'Constancia: partidas por semana' };
+  const TIPOS = { race: 'Carrera: más LP entre dos fechas', target: 'Llegar a un rango', handicap: 'Objetivo de LP por persona', games: 'Constancia: partidas por semana', bingo: 'Bingo: cartón de 5×5 con hazañas' };
   async function renderRetos(main, ctx) {
     const { esc } = ctx;
     const d = await cargar(ctx, true);

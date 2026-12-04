@@ -104,6 +104,7 @@ def congelar(c, mains):
         "v": VERSION, "id": c["id"], "title": c["title"], "type": c["type"], "desc": c.get("desc") or "",
         "stake": c.get("stake") or "", "from": c["from"], "to": c["to"], "target": c.get("target"),
         "perWeek": c.get("perWeek"), "winners": c.get("winners") or [], "standings": filas,
+        "firstLine": c.get("firstLine"),
     }
 
 

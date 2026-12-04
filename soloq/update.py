@@ -22,7 +22,7 @@ import time
 import httpx
 
 from . import ajustes as cfg_ajustes, config
-from . import palmares
+from . import bingo, palmares
 from .challenges import challenge_embed, challenge_event, challenge_status, compute_challenges
 from .discord import send_discord
 from .duos import compute_duos
@@ -599,6 +599,7 @@ class Updater:
                                                                      for m in mains]}, now)
         if not QUICK:
             palmares.actualizar(store, challenges, mains, now)
+            events = events + bingo.avisos(store, challenges, now)
 
         log_ = store.read_events()
         known = {e["id"] for e in log_["events"]}

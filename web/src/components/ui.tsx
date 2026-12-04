@@ -30,6 +30,7 @@ export function Avatar({ p, size = 40, cls = '' }: { p: Pick<Player, 'name' | 'm
   const icon = p.main?.profileIconId;
   const src = icon && data.ddragonVersion ? `https://ddragon.leagueoflegends.com/cdn/${data.ddragonVersion}/img/profileicon/${icon}.png` : null;
   const [bad, broke] = useBroken(src);
+  if (data.campeon?.names.includes(p.name)) cls = `${cls} campeon`;
   if (!src || bad) return <span className={`avatar ph ${cls}`} style={box(size)}>{(p.name || '?').slice(0, 1).toUpperCase()}</span>;
   return <img className={`avatar ${cls}`} width={size} height={size} alt="" loading="lazy" src={src} onError={broke} />;
 }
@@ -163,12 +164,15 @@ export function LiveMin({ start }: { start: number | null | undefined }) {
   return <span className="live-min" data-start={start || ''}>{liveMinTxt(start)}</span>;
 }
 
-/** Insignia del campeón vigente (el ganador del último reto terminado). Va detrás del nombre, en todas partes. */
+/** Insignias del último reto terminado (🏆 campeón, 🥈 🥉 podio, 📢 primera línea del bingo). Van detrás del nombre, en
+ *  todas partes, hasta que termine el siguiente reto. */
 export function Corona({ name }: { name: string | null | undefined }) {
   const { data } = useApp();
-  const c = data.campeon;
-  if (!name || !c?.names.includes(name)) return null;
-  const n = data.titulos?.[name] ?? 1;
-  const tip = `Campeón vigente: ganó «${c.title}»${n > 1 ? ` · ${n} retos ganados` : ''}`;
-  return <span className="corona" title={tip} aria-label={tip} role="img">🏆</span>;
+  const list = name ? data.insignias?.[name] : undefined;
+  if (!name || !list?.length) return null;
+  const n = data.titulos?.[name] ?? 0;
+  return <>{list.map((x) => {
+    const tip = `${x.tit}${x.ico === '🏆' && n > 1 ? ` · ${n} retos ganados` : ''}`;
+    return <span key={x.ico} className="corona" title={tip} aria-label={tip} role="img">{x.ico}</span>;
+  })}</>;
 }

@@ -9,7 +9,7 @@
 import math
 import re
 
-from . import config
+from . import bingo, config
 from .events import COLOR, event_text, signed
 from .js import INF, js_str, orz, sort_cmp, sub
 from .stats import rank_score
@@ -69,6 +69,22 @@ def compute_challenges(defs, ctx, now):
         finished = now >= to
         started = now >= frm
         typ = d["type"]
+
+        if typ == "bingo":
+            def base_of(p, frm=frm, cutoff=cutoff, started=started):
+                start = score_at(p["points"], frm)
+                if start is None:
+                    first = next((x for x in p["points"] if x[0] >= frm), None)
+                    start = first[1] if first else None
+                end = score_at(p["points"], cutoff) if started else start
+                games = [g for g in p["games"] if frm <= g["t"] < cutoff]
+                return {"name": p["name"], "start": start, "end": end, "games": len(games),
+                        "wins": sum(1 for g in games if g["win"])}
+            r = bingo.compute(d, ctx, now, frm, to, parts, base_of)
+            out.append({"id": d["id"], "title": d.get("title") or d["id"], "type": typ, "desc": d.get("desc") or "",
+                        "stake": d.get("stake") or "", "from": frm, "to": to, "target": None, "perWeek": None,
+                        "standings": r["standings"], "winners": r["winners"], "firstLine": r["firstLine"]})
+            continue
 
         standings = []
         for p in parts:

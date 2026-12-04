@@ -234,7 +234,7 @@ def event_text(e):
         return f"🏆 Nuevo récord del grupo ({d[0] if d else e['rec']}): {e['name']}, {d[1](e['val']) if d else js_str(e['val'])}"
     if t == "challengeStart":
         return f"🏁 Empieza el reto «{e['title']}»"
-    if t == "roast":
+    if t in ("roast", "bingo"):
         return e.get("text") or ""
     if t == "challengeEnd":
         w = e.get("winners") or []

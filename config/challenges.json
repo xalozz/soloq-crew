@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Tipos: race (más LP entre dos fechas), target (llegar a un rango: \"target\": \"DIAMOND IV\"), handicap (objetivo de LP por persona: \"targets\": {\"Nombre\": 150}, \"target\": 100 por defecto), games (constancia: \"perWeek\": 10). Fechas YYYY-MM-DD en hora de Madrid; el día \"to\" cuenta entero. \"players\": \"all\" o una lista de nombres.",
+  "_ayuda": "Tipos: race (más LP entre dos fechas), target (llegar a un rango: \"target\": \"DIAMOND IV\"), handicap (objetivo de LP por persona: \"targets\": {\"Nombre\": 150}, \"target\": 100 por defecto), games (constancia: \"perWeek\": 10), bingo (cartón de 5×5 con hazañas, ver soloq/bingo.py). Fechas YYYY-MM-DD en hora de Madrid; el día \"to\" cuenta entero. \"players\": \"all\" o una lista de nombres.",
   "challenges": [
     {
       "id": "carrera-noviembre-2026",
@@ -10,6 +10,16 @@
       "players": "all",
       "desc": "Gana quien más LP sume en SoloQ entre el 1 y el 30 de noviembre.",
       "stake": ""
+    },
+    {
+      "id": "bingo-navideno-2026",
+      "title": "Bingo navideño",
+      "type": "bingo",
+      "from": "2026-12-05",
+      "to": "2026-12-31",
+      "players": "all",
+      "desc": "Cada uno con su cartón de 5×5: las casillas se tachan solas con vuestras partidas de SoloQ. Gana el primero en cantar bingo; el 2.º y el 3.º se deciden hasta el 31.",
+      "stake": "El título de campeón y las insignias 🏆 🥈 🥉 📢 en la web hasta el próximo reto"
     }
   ]
 }

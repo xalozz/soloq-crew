@@ -73,7 +73,7 @@ class TestPalmares(unittest.TestCase):
         self.assertEqual(cronica.publicar(self.store.get_state(palmares.K_PALMARES))["palmares"][0]["cronica"], c)
 
     def test_sin_palmares(self):
-        self.assertEqual(cronica.publicar(None), {"palmares": [], "campeon": None, "titulos": {}})
+        self.assertEqual(cronica.publicar(None), {"palmares": [], "campeon": None, "titulos": {}, "insignias": {}})
 
 
 if __name__ == "__main__":
