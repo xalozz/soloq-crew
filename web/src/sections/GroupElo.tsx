@@ -1,4 +1,5 @@
 // Evolución del elo de todo el grupo
+import { Corona } from '../components/ui';
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { AppContext } from '../ctx';
 import { vars } from '../components/PlayerDetail';
@@ -64,7 +65,7 @@ export function GroupEloSection() {
         {app && width != null ? all.map((s) => (
           <button key={s.name} className={`ge-chip ${hidden.has(s.name) ? 'off' : ''}`} style={vars({ '--c': s.color })} {...ariaFlag('aria-pressed', !hidden.has(s.name))}
             onClick={() => { setHidden((h) => { const x = new Set(h); if (x.has(s.name)) x.delete(s.name); else x.add(s.name); return x; }); redraw(); }}
-            onMouseEnter={() => hoverOn(s.name)} onMouseLeave={() => hoverOn(null)}><i />{s.name}</button>
+            onMouseEnter={() => hoverOn(s.name)} onMouseLeave={() => hoverOn(null)}><i />{s.name}<Corona name={s.name} /></button>
         )) : null}
       </div>
       <div id="ge-chart" className="ge-chart" ref={box} onMouseLeave={() => hoverOn(null)}>

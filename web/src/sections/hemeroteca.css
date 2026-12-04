@@ -1,0 +1,126 @@
+/* Hemeroteca: «The SoloQ Times», periódico en blanco y negro (papel claro también con la web oscura) y palmarés */
+.np {
+  --paper: #f3efe4; --ink: #141414; --ink-2: #3b3b3b; --rule: #141414;
+  background: var(--paper); color: var(--ink);
+  background-image: radial-gradient(rgba(0, 0, 0, .035) 1px, transparent 1px);
+  background-size: 3px 3px;
+  padding: clamp(14px, 3vw, 34px);
+  font-family: 'Old Standard TT', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.5;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .2);
+  border-radius: 2px;
+  rotate: -.25deg;
+  text-align: left;
+}
+.modal .np { rotate: none; box-shadow: none; margin: -4px; }
+.np h2, .np h3, .np h4 { color: var(--ink); font-style: normal; text-transform: none; letter-spacing: 0; }
+
+/* Cabecera */
+.np-mast { text-align: center; border-bottom: 4px double var(--rule); padding-bottom: 6px; margin-bottom: 14px; }
+.np-ears { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; font-style: italic; color: var(--ink-2); }
+.np-ear { max-width: 40%; }
+.np-ear.right { text-align: right; }
+.np-name {
+  font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif; font-weight: 400;
+  font-size: clamp(36px, 8vw, 78px); line-height: 1; margin: 6px 0 10px;
+}
+.np-dateline {
+  display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 4px 2px;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+}
+
+/* Titular */
+.np-kicker { margin: 0; text-align: center; font-size: 12px; text-transform: uppercase; letter-spacing: .18em; color: var(--ink-2); }
+.np-head {
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 900;
+  font-size: clamp(30px, 6.4vw, 64px); line-height: 1.02; text-align: center; margin: 6px 0 8px;
+  text-wrap: balance;
+}
+.np-deck {
+  font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(16px, 2.2vw, 20px);
+  text-align: center; margin: 0 auto 16px; max-width: 46em; color: var(--ink-2); text-wrap: balance;
+  padding-bottom: 14px; border-bottom: 1px solid var(--rule);
+}
+
+/* Cuerpo a columnas */
+.np-body { columns: 3 15em; column-gap: 26px; column-rule: 1px solid rgba(0, 0, 0, .35); }
+.np-body p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
+.np-byline { font-size: 12px; font-style: italic; text-align: left !important; border-bottom: 1px solid rgba(0, 0, 0, .3); padding-bottom: 6px; }
+.np-lede { font-weight: 700; }
+.np-lede::first-letter {
+  float: left; font-family: 'Playfair Display', Georgia, serif; font-weight: 900;
+  font-size: 4.1em; line-height: .8; padding: 6px 8px 0 0;
+}
+.np-stake { font-style: italic; }
+
+/* Fotos: avatar en blanco y negro con trama */
+.np-photo { margin: 0 0 12px; break-inside: avoid; }
+.np-halftone { position: relative; display: block; line-height: 0; border: 1px solid var(--ink); }
+.np-halftone .avatar { width: 100% !important; height: auto !important; aspect-ratio: 1; border-radius: 0; filter: grayscale(1) contrast(1.35) brightness(1.05); }
+.np-halftone::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+  background: radial-gradient(circle, rgba(0, 0, 0, .35) 30%, transparent 32%) 0 0 / 4px 4px;
+}
+.np-nophoto { display: grid; place-items: center; aspect-ratio: 1; font: 900 60px 'Playfair Display', serif; background: #ccc; line-height: 1; }
+.np-photo figcaption { font-size: 12px; font-style: italic; line-height: 1.3; margin-top: 4px; color: var(--ink-2); }
+
+/* Recuadros */
+.np-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 16px; padding-top: 14px; border-top: 3px solid var(--rule); }
+.np-row-low { border-top: 1px solid var(--rule); }
+.np-box h4 {
+  margin: 0 0 8px; font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: 19px;
+  border-bottom: 1px solid var(--rule); padding-bottom: 3px;
+}
+.np-box p { margin: 0 0 8px; font-size: 14.5px; text-align: justify; hyphens: auto; }
+.np-shame { align-self: start; border: 2px solid var(--ink); padding: 10px 12px; }
+.np-shame h4 { text-transform: uppercase; letter-spacing: .1em; font-size: 15px; text-align: center; background: var(--ink); color: var(--paper); border: 0; padding: 3px; }
+.np-shame .np-photo { width: 110px; float: left; margin: 2px 10px 4px 0; }
+
+.np-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 12px; }
+.np-table caption { text-align: left; font: 900 19px 'Playfair Display', Georgia, serif; border-bottom: 1px solid var(--rule); padding-bottom: 3px; margin-bottom: 4px; }
+.np-table td { padding: 3px 4px; border-bottom: 1px dotted rgba(0, 0, 0, .4); vertical-align: baseline; }
+.np-table small { color: var(--ink-2); font-size: 11px; }
+.np-table tr.win td { font-weight: 700; }
+.np-pos { width: 2em; }
+.np-res { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.np-figs { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.np-figs li { padding: 3px 0; border-bottom: 1px dotted rgba(0, 0, 0, .4); }
+.np-figs b { font: 900 18px 'Playfair Display', Georgia, serif; }
+
+.np-notes { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.np-notes li { display: grid; grid-template-columns: 2.4em 1fr; gap: 8px; align-items: start; padding: 5px 0; border-bottom: 1px dotted rgba(0, 0, 0, .4); }
+.np-grade {
+  display: grid; place-items: center; height: 2.1em; border: 2px solid var(--ink); border-radius: 50%;
+  font: 900 15px 'Playfair Display', Georgia, serif; rotate: -8deg;
+}
+
+.np-ads p { font-family: 'Courier New', monospace; font-size: 13px; border: 1px solid var(--ink); padding: 6px 8px; text-align: left; }
+.np-weather { margin-top: 14px; padding-top: 8px; border-top: 4px double var(--rule); font-size: 13px; font-style: italic; text-align: center; }
+
+/* Insignia del campeón vigente */
+.corona { display: inline-block; margin-left: .3em; font-size: .9em; line-height: 1; filter: drop-shadow(0 0 4px rgba(245, 197, 66, .6)); cursor: help; }
+.np .corona { filter: grayscale(1); }
+
+/* Palmarés */
+.palm { margin-top: 26px; padding: 20px; }
+.palm-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.palm-row {
+  display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(170px, 1.3fr) minmax(150px, 1fr) auto; gap: 12px; align-items: center;
+  padding: 10px 12px; border-radius: 12px; background: var(--panel-3, rgba(255, 255, 255, .04));
+}
+.palm-ret, .palm-win, .palm-last { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.palm-who { display: inline-flex; align-items: center; gap: 8px; }
+.palm-read {
+  font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid #f3efe4; background: #f3efe4; color: #141414; font-family: 'Playfair Display', Georgia, serif;
+}
+.palm-read:hover { background: transparent; color: #f3efe4; }
+.palm-shelf { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 14px; }
+.palm-trophies { font-weight: 800; }
+@media (max-width: 720px) {
+  .palm-row { grid-template-columns: 1fr; }
+  .np { rotate: none; }
+  .np-shame .np-photo { width: 84px; }
+}

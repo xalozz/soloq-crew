@@ -162,3 +162,13 @@ export function LiveMin({ start }: { start: number | null | undefined }) {
   useTick(30_000);
   return <span className="live-min" data-start={start || ''}>{liveMinTxt(start)}</span>;
 }
+
+/** Insignia del campeón vigente (el ganador del último reto terminado). Va detrás del nombre, en todas partes. */
+export function Corona({ name }: { name: string | null | undefined }) {
+  const { data } = useApp();
+  const c = data.campeon;
+  if (!name || !c?.names.includes(name)) return null;
+  const n = data.titulos?.[name] ?? 1;
+  const tip = `Campeón vigente: ganó «${c.title}»${n > 1 ? ` · ${n} retos ganados` : ''}`;
+  return <span className="corona" title={tip} aria-label={tip} role="img">🏆</span>;
+}

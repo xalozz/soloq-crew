@@ -2,6 +2,11 @@
 
 Lo que cambia en SoloQ Crew, en palabras de quien la usa. Lo más nuevo, arriba.
 
+## 2026-12-04
+- Nueva sección «Hemeroteca»: cada reto terminado tiene su portada de «The SoloQ Times», un periódico en blanco y negro que cuenta cómo fue, quién ganó, quién se llevó el farolillo rojo, las cifras, las notas de cada uno y hasta anuncios por palabras. Ya está la de la Carrera de noviembre.
+- Palmarés con todos los retos terminados, su ganador, su resultado y el último de la tabla, y una vitrina con los retos ganados por cada uno.
+- El ganador del último reto lleva un 🏆 junto a su nombre en toda la web hasta que haya otro campeón.
+
 ## 2026-11-18
 - Las ventanas de la web (detalle de partida, comparador, explicaciones…) aparecen con una animación suave.
 - En el panel de administración, al confirmar algo peligroso (borrar, quitar, desactivar) el botón que queda marcado es «Cancelar», así que un Intro sin querer ya no hace nada.

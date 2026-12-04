@@ -1,6 +1,6 @@
 // Estadísticas: líderes de cada media, KDA y roles
 import { useApp } from '../ctx';
-import { Avatar, RoleIcon, TierTag } from '../components/ui';
+import { Avatar, RoleIcon, TierTag, Corona } from '../components/ui';
 import { vars } from '../components/PlayerDetail';
 import { byRank, type Player } from '../lib/model';
 import type { Stats as StatsT } from '../types';
@@ -33,12 +33,12 @@ function StatCard({ def, players }: { def: StatDef; players: Player[] }) {
       <p className="card-sub">{def.sub}</p>
       <div className="leader">
         <span className="leader-pos">1</span>
-        <div className="leader-who"><Avatar p={first.p} size={76} cls="big" /><b>{first.p.name}</b><TierTag rank={first.p.rank} /></div>
+        <div className="leader-who"><Avatar p={first.p} size={76} cls="big" /><b>{first.p.name}<Corona name={first.p.name} /></b><TierTag rank={first.p.rank} /></div>
         <div className="leader-val"><b>{val(first.v)}</b><span>{`${games(first.p)} partidas`}</span></div>
       </div>
       <ol className="lb" start={2}>{rest.map((x, i) => (
         <li key={x.p.name} className={`lb-row t-border-${tierKey(x.p.rank)}`}>
-          <span className="lb-pos">{i + 2}</span><Avatar p={x.p} size={26} /><span className="lb-name">{x.p.name}</span>
+          <span className="lb-pos">{i + 2}</span><Avatar p={x.p} size={26} /><span className="lb-name">{x.p.name}<Corona name={x.p.name} /></span>
           <b className="lb-val">{val(x.v)}</b><span className="lb-games">{`${games(x.p)} partidas`}</span>
         </li>
       ))}</ol>
@@ -56,7 +56,7 @@ function KdaCard({ players }: { players: Player[] }) {
       <div className="kda-row">{list.map((p, i) => (
         <div key={p.name} className="kda-item">
           <span className="leader-pos">{i + 1}</span>
-          <div className="leader-who"><Avatar p={p} size={64} cls="big" /><b>{p.name}</b><TierTag rank={p.rank} /></div>
+          <div className="leader-who"><Avatar p={p} size={64} cls="big" /><b>{p.name}<Corona name={p.name} /></b><TierTag rank={p.rank} /></div>
           <div className="leader-val"><b>{fmt(p.s!.kda, 2)}</b><span>{`${p.s!.games} partidas`}</span></div>
         </div>
       ))}</div>
@@ -83,7 +83,7 @@ function RolesCard({ players }: { players: Player[] }) {
           const main = shares.indexOf(Math.max(...shares));
           return (
             <tr key={p.name}>
-              <td className="rt-player"><Avatar p={p} size={26} /><b>{p.name}</b></td>
+              <td className="rt-player"><Avatar p={p} size={26} /><b>{p.name}<Corona name={p.name} /></b></td>
               {ROLES.map((r, i) => {
                 const x = br[r];
                 if (!x?.games) return <td key={r} className="rt-cell zero"><span className="rt-share">0%</span></td>;

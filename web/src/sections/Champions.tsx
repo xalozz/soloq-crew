@@ -1,7 +1,7 @@
 // Campeones del grupo: dueños, pool y némesis
 import { useState } from 'react';
 import { useApp } from '../ctx';
-import { Avatar, ChampIcon } from '../components/ui';
+import { Avatar, ChampIcon, Corona } from '../components/ui';
 import type { Player } from '../lib/model';
 import type { ChampStat } from '../types';
 import { adjWr, fmt, pct } from '../lib/util';
@@ -94,7 +94,7 @@ export function Champions() {
       <h3 className="aw-sub">El pool de cada uno</h3>
       <div className="pool">{pool.map((x) => (
         <div key={x.p.name} className="pool-row">
-          <Avatar p={x.p} size={28} /><b className="pool-name">{x.p.name}</b>
+          <Avatar p={x.p} size={28} /><b className="pool-name">{x.p.name}<Corona name={x.p.name} /></b>
           <span className="pool-n" title="Campeones distintos esta temporada (con 5 o más partidas)"><b>{x.n}</b>{` campeones · ${x.used} con 5+ partidas`}</span>
           <div className="pool-bar" title={`El ${fmt(x.top3, 0)} % de sus partidas son con sus 3 más jugados`}>
             <i style={{ width: `${x.top3}%` }} /><span>{`${fmt(x.top3, 0)} % con su top 3`}</span></div>
@@ -105,7 +105,7 @@ export function Champions() {
       <p className="muted small">Contra el rival directo de línea · mínimo 4 partidas · los 5 que más te ganan y los 5 a los que más ganas</p>
       <div className="nems">{nem.map(({ p, worst, best }) => (
         <div key={p.name} className="nem">
-          <div className="nem-who"><Avatar p={p} size={28} /><b>{p.name}</b></div>
+          <div className="nem-who"><Avatar p={p} size={28} /><b>{p.name}<Corona name={p.name} /></b></div>
           {worst.length ? (
             <div className="nem-pair">
               <NemCol cls="bad" title="Némesis · te ganan" list={worst} />

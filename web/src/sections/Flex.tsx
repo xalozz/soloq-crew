@@ -1,6 +1,6 @@
 // Flex y Clash
 import { useApp } from '../ctx';
-import { Avatar, ChampIcon, Crest, WinBar } from '../components/ui';
+import { Avatar, ChampIcon, Crest, WinBar, Corona } from '../components/ui';
 import type { FlexGame } from '../types';
 import { adjWr, mmss, queueName, rankName, rankScore, shortDate, tierKey } from '../lib/util';
 
@@ -30,7 +30,7 @@ export function Flex() {
           return (
             <div key={x.name} className="fx-rank">
               {p ? <Avatar p={p} size={34} /> : null}
-              <div className="fx-who"><b>{x.name}</b><small className="muted">{`${x.games} partida${x.games === 1 ? '' : 's'} de Flex${x.clash ? ` · ${x.clash} de Clash` : ''}`}</small></div>
+              <div className="fx-who"><b>{x.name}<Corona name={x.name} /></b><small className="muted">{`${x.games} partida${x.games === 1 ? '' : 's'} de Flex${x.clash ? ` · ${x.clash} de Clash` : ''}`}</small></div>
               <Crest rank={x.rank} size={34} />
               <div className="fx-elo"><b className={`t-${tierKey(x.rank)}`}>{rankName(x.rank)}</b>
                 {x.rank ? <small>{`${x.rank.lp} LP · ${x.rank.wins}V ${x.rank.losses}D`}</small> : <small className="muted">sin clasificar</small>}</div>

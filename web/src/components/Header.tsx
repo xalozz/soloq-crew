@@ -6,7 +6,7 @@ export const LIVE_INITIAL: LiveState = {
   cls: '', text: '…', title: 'Estado del actualizador automático', href: 'https://github.com/xalozz/soloq-crew/actions/workflows/update.yml',
 };
 
-const LINKS: [string, string][] = [['#ranking', 'Ranking'], ['#novedades', 'Novedades'], ['#semana', 'Semana'], ['#retos', 'Retos'],
+const LINKS: [string, string][] = [['#ranking', 'Ranking'], ['#novedades', 'Novedades'], ['#semana', 'Semana'], ['#retos', 'Retos'], ['#hemeroteca', 'Hemeroteca'],
   ['#evolucion', 'Evolución'], ['#duos', 'Dúos'], ['#estadisticas', 'Estadísticas'], ['#records', 'Récords']];
 const MORE: [string, string][] = [['#best5', 'Best 5'], ['#flex', 'Flex y Clash'], ['#tilt', 'Tilt y horarios'], ['#campeones', 'Campeones'], ['#dias', 'Mejores días']];
 const MORE_IDS = new Set(MORE.map(([h]) => h));

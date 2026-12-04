@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useContext } from 'react';
 import { AppContext, useApp } from '../ctx';
 import { PlayerDetail, type DetailUi } from '../components/PlayerDetail';
-import { Avatar, ChampIcon, Crest, LiveMin, Medal, RoleIcon, Sparkline, StreakChip, WinBar } from '../components/ui';
+import { Avatar, ChampIcon, Crest, LiveMin, Medal, RoleIcon, Sparkline, StreakChip, WinBar, Corona } from '../components/ui';
 import { applyPeriod, liveOf, PERIODS, SORTERS, tiltNow, type PeriodKey, type Player, type RowPlayer, type SortKey } from '../lib/model';
 import { ariaFlag, fmt, fmtInt, queueName, rankName, signed, tierKey } from '../lib/util';
 import type { LiveGame } from '../types';
@@ -19,7 +19,7 @@ function PodiumCard({ p }: { p: Player }) {
       <div className="pod-top">
         <Medal pos={p.pos} />
         <Avatar p={p} size={44} />
-        <div className="pod-id"><b>{p.name}</b><span>{`${p.main!.gameName}#${p.main!.tagLine}`}</span></div>
+        <div className="pod-id"><b>{p.name}<Corona name={p.name} /></b><span>{`${p.main!.gameName}#${p.main!.tagLine}`}</span></div>
         <RoleIcon role={s?.mainRole} />
       </div>
       <div className="pod-mid">
@@ -86,7 +86,7 @@ function Row({ p, idx, sortKey, period, ui, open, toggle }: { p: RowPlayer; idx:
         <span className="c-player">
           <Avatar p={p} size={38} />
           <span className="who">
-            <b>{p.name}{tilt ? <span className="tilt-flag" title={tilt}> 🧊</span> : null}</b>
+            <b>{p.name}<Corona name={p.name} />{tilt ? <span className="tilt-flag" title={tilt}> 🧊</span> : null}</b>
             <WhoLine p={p} live={live} />
           </span>
         </span>

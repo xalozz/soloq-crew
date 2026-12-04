@@ -1,7 +1,7 @@
 // Mejores días, premios de la temporada, récords de una partida y rachas/oro
 import { useState } from 'react';
 import { useApp } from '../ctx';
-import { Avatar, ChampIcon } from '../components/ui';
+import { Avatar, ChampIcon, Corona } from '../components/ui';
 import type { Player } from '../lib/model';
 import type { GameRecordKey, GoldRecordKey, ValGame } from '../types';
 import { ago, dailyDeltas, fmt, fmtInt, goldK, mmss, prettyDay, scoreLabel, signed } from '../lib/util';
@@ -18,7 +18,7 @@ export function DaysList({ mode }: { mode: 'up' | 'down' }) {
   return <>{list.map((d, i) => (
     <div key={i} className="day-row">
       <span className="lb-pos">{i + 1}</span><Avatar p={d.p} size={32} />
-      <div className="who"><b>{d.p.name}</b><span>{`${prettyDay(d.day)} · ${scoreLabel(d.end)}`}</span></div>
+      <div className="who"><b>{d.p.name}<Corona name={d.p.name} /></b><span>{`${prettyDay(d.day)} · ${scoreLabel(d.end)}`}</span></div>
       <b className={`day-val ${d.delta > 0 ? 'pos' : 'neg'}`}>{`${signed(d.delta)}`}</b>
     </div>
   ))}</>;
@@ -51,7 +51,7 @@ export function RecordsGrid() {
       onClick={() => { openMatchModal(x.g.id, `${title} · ${x.p.name}`, x.p.main?.riotId); }}>
       <span className="rec-t">{title}</span>
       <div className="rec-main"><ChampIcon champ={x.g.champ} size={34} /><b className="rec-v">{`${goldK(x.g.val)} de oro`}</b></div>
-      <span className="rec-w">{x.p.name}<span className="muted">{` · ${x.g.champ} ${x.g.k}/${x.g.d}/${x.g.a} · ${note(x.g)} · ${ago(x.g.t)}`}</span></span>
+      <span className="rec-w">{x.p.name}<Corona name={x.p.name} /><span className="muted">{` · ${x.g.champ} ${x.g.k}/${x.g.d}/${x.g.a} · ${note(x.g)} · ${ago(x.g.t)}`}</span></span>
     </div>
   ) : null);
   const goldCards = [
@@ -68,7 +68,7 @@ export function RecordsGrid() {
       <>
         <span className="rec-t">{title}</span>
         <div className="rec-main">{champFn ? <ChampIcon champ={champFn(r)} size={34} /> : <Avatar p={r} size={34} />}<b className="rec-v">{fmtFn(r)}</b></div>
-        <span className="rec-w">{r.name}</span>
+        <span className="rec-w">{r.name}<Corona name={r.name} /></span>
       </>
     );
     return mid
@@ -141,7 +141,7 @@ export function Awards() {
         <p className="aw-desc">{a.desc}</p>
         {note ? <p className="aw-note">{note}</p> : null}
         <div className="aw-foot">
-          {lead ? <div className="aw-lead"><Avatar p={lead.p} size={28} /><div><small>En cabeza</small><b>{lead.p.name}</b>
+          {lead ? <div className="aw-lead"><Avatar p={lead.p} size={28} /><div><small>En cabeza</small><b>{lead.p.name}<Corona name={lead.p.name} /></b>
             {a.extra ? <span className="aw-extra">{a.extra(lead.p)}</span> : null}</div></div> : <span className="muted small">Nadie todavía</span>}
           {ranked.length > 1 ? (
             <button className="aw-more" onClick={() => setOpen((s) => { const x = new Set(s); if (x.has(a.key)) x.delete(a.key); else x.add(a.key); return x; })}>
@@ -150,7 +150,7 @@ export function Awards() {
         </div>
         {isOpen ? <ol className="aw-list">{ranked.map((x, i) => (
           <li key={x.p.name}>
-            <span className="lb-pos">{i + 1}</span><Avatar p={x.p} size={22} /><span className="lb-name">{x.p.name}</span>
+            <span className="lb-pos">{i + 1}</span><Avatar p={x.p} size={22} /><span className="lb-name">{x.p.name}<Corona name={x.p.name} /></span>
             {a.extra ? <span className="aw-extra">{a.extra(x.p)}</span> : <span />}<b>{a.fmt(x.v, x.p)}</b>
           </li>
         ))}</ol> : null}
@@ -185,7 +185,7 @@ export function GameRecords() {
       <div key={key} className="gr" role="button" tabIndex={0} title="Ver la partida" onClick={open} onKeyDown={(e) => { if (e.key === 'Enter') open(); }}>
         <span className="aw-ico sm" aria-hidden="true">{icon}</span>
         <div className="gr-main"><b className="gr-title">{title}</b>
-          <span className="gr-who"><Avatar p={x.p} size={18} />{x.p.name}<span className="muted">{` · ${x.g.champ} ${x.g.k}/${x.g.d}/${x.g.a}`}</span></span></div>
+          <span className="gr-who"><Avatar p={x.p} size={18} />{x.p.name}<Corona name={x.p.name} /><span className="muted">{` · ${x.g.champ} ${x.g.k}/${x.g.d}/${x.g.a}`}</span></span></div>
         <div className="gr-side"><span className="aw-badge sm">{f(x.g.val)}</span><small className="gr-ver">Ver →</small></div>
       </div>
     );

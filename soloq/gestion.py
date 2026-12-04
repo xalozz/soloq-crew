@@ -6,6 +6,7 @@ cfg_*), que el actualizador lee en cada pasada. Cada cambio queda en el registro
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
 import time
 from typing import Any
@@ -13,8 +14,10 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from . import accounts, ajustes, config, cuentas_api
+from . import accounts, ajustes, config, cronica, cuentas_api, palmares
 from .ajustes import Invalido
+
+log = logging.getLogger(__name__)
 
 router = APIRouter()
 MAX_BODY = 16 * 1024
@@ -196,18 +199,22 @@ _cache: dict[str, Any] = {"key": None, "text": None}
 
 
 def filtrar_publicado(text: str) -> str:
-    """data.json sin las novedades que no salen en la web según los ajustes (cacheado hasta que cambie algo)."""
+    """data.json tal como lo sirve la web: sin las novedades que no salen en la web según los ajustes y con el
+    palmarés de los retos terminados y su crónica (palmares.py, cronica.py). Cacheado hasta que cambie algo."""
     raw = get_state(ajustes.K_AJUSTES)
-    key = (hash(text), json.dumps(raw, sort_keys=True))
+    pal = get_state(palmares.K_PALMARES)
+    key = (hash(text), json.dumps(raw, sort_keys=True), json.dumps(pal, sort_keys=True))
     if _cache["key"] == key:
         return _cache["text"]
     avisos = ajustes.completar(raw)["avisos"]
-    if all(a["web"] for k, a in avisos.items() if not ajustes.POR_CLAVE[k].get("soloDiscord")):
-        out = text
-    else:
-        data = json.loads(text)
+    data = json.loads(text)
+    if not all(a["web"] for k, a in avisos.items() if not ajustes.POR_CLAVE[k].get("soloDiscord")):
         data["events"] = [e for e in data.get("events") or []
                           if (avisos.get(ajustes.clave_evento(e)) or {}).get("web", True)]
-        out = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    try:
+        data.update(cronica.publicar(pal))
+    except Exception:  # una crónica rota no debe dejar la web sin datos
+        log.exception("palmarés")
+    out = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     _cache.update(key=key, text=out)
     return out

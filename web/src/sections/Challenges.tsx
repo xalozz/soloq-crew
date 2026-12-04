@@ -1,6 +1,6 @@
 // Retos
 import { useApp } from '../ctx';
-import { Avatar } from '../components/ui';
+import { Avatar, Corona } from '../components/ui';
 import type { Player } from '../lib/model';
 import type { Challenge } from '../types';
 import { rangeLabel } from '../lib/util';
@@ -42,7 +42,7 @@ function ChallengeCard({ c, byName }: { c: Challenge; byName: Map<string, Player
     return (
       <div key={i} className={`ch-row ${winner ? 'win' : ''}`}>
         <span className="lb-pos">{winner ? '🏆' : i + 1}</span>
-        <span className="ch-name">{p ? <Avatar p={p} size={26} /> : null}<b>{s.name}</b></span>
+        <span className="ch-name">{p ? <Avatar p={p} size={26} /> : null}<b>{s.name}<Corona name={s.name} /></b></span>
         {bar}
         <b className={`ch-val ${c.type === 'race' ? (value > 0 ? 'pos' : value < 0 ? 'neg' : '') : s.done ? 'pos' : ''}`}>{s.label}</b>
       </div>

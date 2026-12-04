@@ -322,6 +322,28 @@ export interface Challenge {
   winners?: string[] | null;
 }
 
+export interface PartidaCronica { champ: string; k: number; d: number; a: number; win: boolean; min: number; t: number; id?: string }
+export interface FichaReto {
+  games: number; wins: number; losses: number; wr: number | null; kda: number | null; horas: number; dias: number;
+  top: { champ: string; games: number; wins: number }[]; peor: PartidaCronica | null; mejor: PartidaCronica | null;
+  rachaW: number; rachaL: number; pentas: number; rendiciones: number;
+}
+export interface StandingFinal extends Standing { start?: number | null; end?: number | null; startLabel: string; endLabel: string; ficha: FichaReto | null }
+export interface Cronica {
+  periodico: string; lema: string; fecha: string; numero: number; precio: string;
+  antetitulo: string; titular: string; subtitulo: string; firma: string;
+  foto: { name: string; pie: string } | null;
+  entradilla: string; cuerpo: string[];
+  despiece: { titulo: string; name: string; texto: string; pie: string } | null;
+  cifras: { n: string; t: string }[];
+  notas: { name: string; nota: string; texto: string }[];
+  breves: { titulo: string; texto: string }[];
+  anuncios: string[];
+  tiempo: string;
+}
+/** Un reto terminado, congelado el día que acabó, con su crónica */
+export interface Palmares extends Omit<Challenge, 'standings'> { standings: StandingFinal[]; cronica: Cronica }
+
 export interface FlexGame {
   id: string;
   t: number;
@@ -350,6 +372,10 @@ export interface Data {
   weekWins?: Record<string, number>;
   challenges?: Challenge[];
   flex?: Flex | null;
+  /** Los añade el servidor al servir data.json */
+  palmares?: Palmares[];
+  campeon?: { names: string[]; id: string; title: string; to: number } | null;
+  titulos?: Record<string, number>;
 }
 
 export interface WeeksFile { weeks?: Week[] }

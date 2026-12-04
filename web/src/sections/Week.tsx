@@ -1,7 +1,7 @@
 // La semana: esta, la pasada y el historial
 import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppContext, useApp, type AppApi } from '../ctx';
-import { Avatar, WinBar } from '../components/ui';
+import { Avatar, WinBar, Corona } from '../components/ui';
 import type { Player } from '../lib/model';
 import { shareWeek, weekEnd, weekSorted, weekText } from '../lib/week';
 import type { Week as WeekT } from '../types';
@@ -27,7 +27,7 @@ function Hl({ ico, label, name, value, extra, onClick, byName }: { ico: string; 
   const kids = (
     <>
       <span className="wk-lbl"><span aria-hidden="true">{ico}</span>{` ${label}`}</span>
-      <div className="wk-who">{name && p ? <Avatar p={p} size={26} /> : null}<b>{name ?? '–'}</b></div>
+      <div className="wk-who">{name && p ? <Avatar p={p} size={26} /> : null}<b>{name ?? '–'}<Corona name={name} /></b></div>
       <span className="wk-val">{value}{extra ? <small>{` · ${extra}`}</small> : null}</span>
     </>
   );
@@ -72,7 +72,7 @@ function WeekTable({ w, byName }: { w: WeekT; byName: Map<string, Player> }) {
         return (
           <div key={x.name} className={`wk-row ${idle ? 'idle' : ''}`}>
             <span className="lb-pos">{idle ? '–' : i + 1}</span>
-            <span className="wk-name">{p ? <Avatar p={p} size={28} /> : null}<b>{x.name}</b></span>
+            <span className="wk-name">{p ? <Avatar p={p} size={28} /> : null}<b>{x.name}<Corona name={x.name} /></b></span>
             <b className={`wk-lp ${x.lp != null && x.lp > 0 ? 'pos' : x.lp != null && x.lp < 0 ? 'neg' : 'muted'}`} title={x.start != null && x.end != null ? `${scoreLabel(x.start)} → ${scoreLabel(x.end)}` : ''}>
               {idle ? 'no jugó' : x.lp == null ? '¿?' : `${signed(x.lp)} LP`}</b>
             <span className="wk-wl">{idle ? null : <WinBar w={x.wins} l={x.losses} />}</span>

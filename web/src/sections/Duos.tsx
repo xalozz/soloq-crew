@@ -1,6 +1,6 @@
 // Dúos y cara a cara
 import { useApp } from '../ctx';
-import { Avatar, ChampIcon, WinBar } from '../components/ui';
+import { Avatar, ChampIcon, WinBar, Corona } from '../components/ui';
 import type { Player } from '../lib/model';
 import type { Duo, DuoSide } from '../types';
 import { fmt, fmtInt, shortDate, signed } from '../lib/util';
@@ -25,7 +25,7 @@ function DuoSideView({ sd, p, other }: { sd: DuoSide; p: Player | undefined; oth
     : 'LP registrados partida a partida';
   return (
     <div className="duo-side">
-      <div className="duo-who">{p ? <Avatar p={p} size={26} /> : null}<b>{sd.name}</b></div>
+      <div className="duo-who">{p ? <Avatar p={p} size={26} /> : null}<b>{sd.name}<Corona name={sd.name} /></b></div>
       <div className="kv"><span>LP juntos</span>
         <b className={lpCls} title={lpTitle}>{`${sd.lpEst ? '≈ ' : ''}${signed(sd.lp)} LP`}</b></div>
       <div className="kv"><span>{`Winrate sin ${other}`}</span>

@@ -10,6 +10,7 @@ import { buildModel } from './lib/model';
 import { fmt, fmtInt, ON_PAGES, timeAgo } from './lib/util';
 import { Best5, type Best5Mode } from './sections/Best5';
 import { Challenges } from './sections/Challenges';
+import { Hemeroteca } from './sections/Hemeroteca';
 import { Champions } from './sections/Champions';
 import { Duos } from './sections/Duos';
 import { Banner, Events, evParts } from './sections/Events';
@@ -253,6 +254,14 @@ export function App() {
           <p className="center muted sub">Piques con fecha de fin · con los LP registrados en la web</p>
           <div id="challenges" className="challenges">{on ? <Safe><Challenges /></Safe> : null}</div>
         </section>
+
+        {data?.palmares?.length ? (
+          <section id="hemeroteca" className="section">
+            <h2 className="display display-md center">Hemeroteca</h2>
+            <p className="center muted sub">La crónica de cada reto terminado y quién se lo llevó · el último campeón lleva 🏆 junto a su nombre en toda la web</p>
+            <div className="hemeroteca">{on ? <Safe><Hemeroteca /></Safe> : null}</div>
+          </section>
+        ) : null}
 
         <section id="best5" className="section">
           <h2 className="display display-md center">{'Best 5 '}<button className="info-btn" id="best5-info" aria-label="Cómo se calcula el Best 5" title="Cómo se calcula"

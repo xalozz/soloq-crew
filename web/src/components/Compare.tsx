@@ -6,7 +6,7 @@ import { byRank, type Player } from '../lib/model';
 import { dayKey, DIVS, fmt, fmtInt, goldK, pct100, plural, prettyDay, rankName, ROLE_COLOR, ROLE_ES, ROLES, TIER_ES, TIERS, tierKey } from '../lib/util';
 import { copyText, TempButton } from '../sections/Week';
 import { useWidth } from './EloChart';
-import { Avatar, ChampIcon, Crest, RoleIcon } from './ui';
+import { Avatar, ChampIcon, Crest, RoleIcon, Corona } from './ui';
 
 type CmpStat = [string, (p: Player) => number | null | undefined, (v: number) => ReactNode, ('low' | 'none')?];
 const CMP_STATS: CmpStat[] = [
@@ -104,7 +104,7 @@ function CompareView({ A, B }: { A: Player; B: Player }) {
   const diff = A.score >= 0 && B.score >= 0 ? A.score - B.score : null;
   const lead = diff == null ? '' : diff === 0 ? 'Empatados en elo' : `${diff > 0 ? A.name : B.name} va ${Math.abs(diff)} LP por encima`;
   const side = (p: Player, i: number) => (
-    <div className={`cmp-side s${i}`}><Avatar p={p} size={54} cls="big" /><b>{p.name}</b>
+    <div className={`cmp-side s${i}`}><Avatar p={p} size={54} cls="big" /><b>{p.name}<Corona name={p.name} /></b>
       <span className="cmp-rank"><Crest rank={p.rank} size={26} /><span className={`t-${tierKey(p.rank)}`}>{rankName(p.rank)}</span>{p.rank ? <small>{` ${p.rank.lp} LP`}</small> : null}</span>
       <span className="cmp-score">{`${i ? sb : sa}`}</span></div>
   );

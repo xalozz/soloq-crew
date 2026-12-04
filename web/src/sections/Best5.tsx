@@ -1,6 +1,6 @@
 // Best 5: el mejor quinteto sin repetir jugador
 import { useApp } from '../ctx';
-import { Avatar, ChampIcon, RoleIcon, TierTag } from '../components/ui';
+import { Avatar, ChampIcon, RoleIcon, TierTag, Corona } from '../components/ui';
 import type { Player } from '../lib/model';
 import type { ChampStat, Role, RoleStat } from '../types';
 import { adjWr, fmt, goldK, ROLE_ES, ROLES } from '../lib/util';
@@ -65,7 +65,7 @@ export function Best5({ mode }: { mode: Best5Mode }) {
         {p && r ? (
           <div className="b5-body">
             <div className="b5-champ"><ChampIcon champ={champ?.key} size={76} /><span className="b5-champ-name">{champ?.key ?? ''}</span></div>
-            <div className="b5-player"><Avatar p={p} size={30} /><div><b>{p.name}</b><TierTag rank={p.rank} /></div></div>
+            <div className="b5-player"><Avatar p={p} size={30} /><div><b>{p.name}<Corona name={p.name} /></b><TierTag rank={p.rank} /></div></div>
             <div className="b5-stats">
               <div><b className={r.winrate >= 50 ? 'pos' : 'neg'}>{`${fmt(r.winrate, 0)}%`}</b><span>winrate</span></div>
               <div><b>{r.games}</b><span>partidas</span></div>

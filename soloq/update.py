@@ -22,6 +22,7 @@ import time
 import httpx
 
 from . import ajustes as cfg_ajustes, config
+from . import palmares
 from .challenges import challenge_embed, challenge_event, challenge_status, compute_challenges
 from .discord import send_discord
 from .duos import compute_duos
@@ -596,6 +597,8 @@ class Updater:
 
         challenges = compute_challenges(challenge_defs, {"players": [{"name": m["name"], "points": m["points"], "games": m["games"]}
                                                                      for m in mains]}, now)
+        if not QUICK:
+            palmares.actualizar(store, challenges, mains, now)
 
         log_ = store.read_events()
         known = {e["id"] for e in log_["events"]}

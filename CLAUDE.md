@@ -31,6 +31,13 @@ hasta que se guarden desde ahí). Lo común (VPS, stack, Git) está en
 - La web no tiene salida a internet: el aviso de prueba lo deja pedido (`discord_prueba`) y lo manda el actualizador.
 - Pensado para que más adelante entren los amigos sin ser admin: hoy solo los admin ven `/admin`.
 
+## Hemeroteca y palmarés (4 dic 2026)
+- Al terminar un reto, el actualizador congela su clasificación y la ficha de cada uno durante el reto en `estado`
+  clave `palmares` (`soloq/palmares.py`); no se borra aunque se quite el reto de /admin. El servidor añade a data.json
+  `palmares` (con la crónica de «The SoloQ Times», `soloq/cronica.py`), `campeon` y `titulos` al servirlo
+  (`gestion.filtrar_publicado`): así data.json del actualizador sigue igual que el de Node (paridad) y mejorar los
+  textos de la crónica cambia también las antiguas. Insignia 🏆 del campeón vigente: `Corona` en `components/ui.tsx`.
+
 ## Comandos
 ```powershell
 py -3.13 -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt
