@@ -181,9 +181,9 @@ def _cuerpo(p, r, seed):
             frases.append(f"Llegó a encadenar {f['rachaW']} victorias seguidas.")
         if frases:
             out.append(" ".join(frases) + " " + _pick(seed, "winC", [
-                "Fuentes de su entorno aseguran que ni siquiera tuvo que hacer dodge.",
+                "Fuentes de su entorno aseguran que ni siquiera tuvo que dodgear.",
                 "Preguntado por el secreto, se limitó a contestar «mutear a todos».",
-                "Su jungla, según ha podido saber esta redacción, todavía no se lo cree.",
+                "Sus junglas, según ha podido saber esta redacción, todavía no se lo creen.",
             ]))
     seg = r["segundo"]
     if seg and (seg.get("value") or 0) > 0 and p["type"] == "race":
@@ -251,7 +251,7 @@ def _despiece(p, r, seed):
                      "La comunidad científica estudia su caso como ejemplo de caída libre sin rozamiento."]))
     return {"titulo": "Farolillo rojo", "name": f_["name"], "texto": texto,
             "pie": _pick(seed, "pie", [f"{f_['name']}, en una imagen de archivo, minutos antes de pulsar «Buscar partida».",
-                                       f"{f_['name']} explica a la prensa que «era la jungla».",
+                                       f"{f_['name']} explica a la prensa que «ha sido culpa del jungla».",
                                        f"{f_['name']}, a la salida del Nexo."])}
 
 
@@ -376,7 +376,7 @@ def _tiempo(p, r, seed):
     if not partes:
         return ""
     return ("El tiempo: " + ", ".join(partes) + ". "
-            + _pick(seed, "tie", ["Se esperan rachas de derrotas en la cola nocturna.", "Probabilidad de dodge: alta.",
+            + _pick(seed, "tie", ["Se esperan rachas de derrotas en la cola nocturna.", "Probabilidad de que alguien dodgee: alta.",
                                   "Aviso amarillo por tilt a partir de las 23:00."]))
 
 
