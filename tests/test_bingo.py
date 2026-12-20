@@ -57,6 +57,32 @@ class TestBingo(unittest.TestCase):
         fin = compute_challenges([DEF], ctx, TO + H)[0]
         self.assertEqual(fin["winners"], ["Ana"])
 
+    def test_progreso(self):
+        t = FROM + 10 * H
+        games = [g("P0", FROM - 5 * H, False, champ="Garen"),
+                 g("P1", t, True, d=1, k=9, a=20, cs=239), g("P2", t + H, True, role="MIDDLE", champ="Ahri"),
+                 g("P3", t + 2 * H, False, d=9)]
+        puntos = [[FROM - H, 1719], [t + 2 * H, 1690]]
+        pr = bingo._progreso("Ana", games, FROM, t + 4 * H, puntos, {})
+        self.assertEqual(pr["tresRoles"], {"n": "2/3", "det": [["Ya ha ganado de", "mid y ADC"],
+                                                              ["Le vale ganar de", "top, jungla o support"]]})
+        self.assertEqual(pr["sube"]["det"], [["Al empezar el reto", "Platino III"], ["Hay que llegar a", "Platino II"],
+                                             ["Le faltan", "110 LP"]])
+        self.assertEqual((pr["cinco"]["n"], pr["cinco"]["det"][1][1]), ("0/5", "2"))
+        self.assertEqual(pr["cortaRacha"]["n"], "1/3")
+        self.assertEqual(pr["maraton"]["n"], "3/5")
+        self.assertEqual(pr["tresDias"]["n"], "1/3")
+        self.assertEqual(pr["cs8"]["n"], "7,9/8")  # 7,97: no puede parecer un 8
+        self.assertEqual(pr["nuevo"]["det"][0][1], "Ahri, Garen, Jinx")
+        self.assertEqual(bingo._progreso("Ana", games, FROM, t + 30 * H, puntos, {})["maraton"]["n"], "0/5")  # otro día
+        self.assertEqual([bingo._division(x) for x in (0, 27, 28, 29)], ["Hierro IV", "Diamante I", "Maestro", "Maestro con 100 LP"])
+        # En el cartón: solo en las pendientes y solo con el reto en juego; sin partidas ni puntos no falla
+        for ps in ([{"name": "Ana", "games": games, "points": puntos}], [{"name": "Ana", "games": [], "points": []}]):
+            for now, en_juego in ((FROM - H, False), (t + 4 * H, True), (TO + H, False)):
+                cells = compute_challenges([DEF], {"players": ps}, now)[0]["standings"][0]["cells"]
+                self.assertEqual(any("p" in x for x in cells), en_juego)
+                self.assertFalse(any("p" in x for x in cells if x["t"]))
+
     def test_bingo_completo_y_avisos(self):
         t = FROM + 10 * H
         c = compute_challenges([DEF], {"players": [{"name": "Ana", "games": [g("A1", t, True)], "points": []}]}, t + 5 * H)[0]

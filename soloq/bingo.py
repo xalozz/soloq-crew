@@ -7,11 +7,14 @@ partidas de SoloQ (cuenta principal) durante el reto.
   a igualdad, quien llegó antes a ese número. Gana el primer bingo; si nadie lo canta, quien más casillas tenga.
 - Avisos (web y Discord, tipo «bingo»): casillas nuevas de cada uno, primera línea de cada uno y bingo. Lo ya
   avisado se guarda en la tabla `estado` (clave `bingo_avisos`).
+- Progreso: cada casilla pendiente lleva en `p` cómo va (2/3 roles, división a la que llegar, mejor marca…).
 """
 
 import hashlib
+import math
 from datetime import date
 
+from .events import DIVS, TIER_ES, TIERS
 from .tiempo import day_start, madrid_parts
 
 K_AVISOS = "bingo_avisos"
@@ -205,6 +208,154 @@ def _tachar(name, games_all, frm, cutoff, points, por_partida):
     return out
 
 
+ROL_ES = {"TOP": "top", "JUNGLE": "jungla", "MIDDLE": "mid", "BOTTOM": "ADC", "UTILITY": "support"}
+
+
+def _lista(xs, nexo="y"):
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else f"{', '.join(xs[:-1])} {nexo} {xs[-1]}" if xs else "–"
+
+
+def _dec(x, n=1):
+    """Con n decimales y sin redondear hacia arriba: una marca que no llega no puede parecer que llega."""
+    f = 10 ** n
+    return f"{math.floor(x * f) / f:.{n}f}".replace(".", ",")
+
+
+def _reloj(seg):
+    return f"{int(seg // 60)}:{int(seg % 60):02d}"
+
+
+def _division(n):
+    """Nombre del escalón de 100 LP número n (0 = Hierro IV)."""
+    if n >= 28:
+        return f"Maestro con {(n - 28) * 100} LP" if n > 28 else "Maestro"
+    return f"{TIER_ES[TIERS[n // 4]]} {DIVS[n % 4]}"
+
+
+def _plural(n, uno, varios):
+    return f"{n} {uno if n == 1 else varios}"
+
+
+def _progreso(name, games_all, frm, now, points, por_partida):
+    """Cómo va cada casilla por tachar: {clave: {"n": texto corto para el cartón, "det": [[rótulo, valor]…]}}.
+    Mismos criterios que _tachar; solo se publica de las casillas pendientes y con el reto en juego."""
+    season = sorted((g for g in games_all if g["t"] < now), key=lambda g: g["t"])
+    mias = [g for g in season if g["t"] >= frm and (g.get("dur") or 0) >= REMAKE_S]
+    antes = [g for g in season if g["t"] < frm]
+    ganadas = [g for g in mias if g.get("win")]
+    perdidas = [g for g in mias if not g.get("win")]
+    hoy = day_start(now)
+    out = {}
+
+    def poner(k, n, *det):
+        out[k] = {"n": n, "det": [list(x) for x in det]}
+
+    # Rachas: la de derrotas viene de antes del reto; la de victorias, solo desde que empezó
+    derrotas = 0
+    for g in antes + mias:
+        derrotas = 0 if g.get("win") else derrotas + 1
+    victorias = mejor_v = 0
+    for g in mias:
+        victorias = victorias + 1 if g.get("win") else 0
+        mejor_v = max(mejor_v, victorias)
+    poner("cortaRacha", f"{min(derrotas, 3)}/3", ("Derrotas seguidas ahora", str(derrotas)),
+          *([("Siguiente paso", "la próxima victoria la tacha")] if derrotas >= 3 else []))
+    for k, meta in (("tresSeguidas", 3), ("cinco", 5)):
+        poner(k, f"{victorias}/{meta}", ("Victorias seguidas ahora", str(victorias)), ("Mejor racha del reto", str(mejor_v)))
+
+    # Por días
+    por_dia, derrotas_dia, mejor_dd = {}, {}, 0
+    for g in mias:
+        dia = day_start(g["t"])
+        por_dia[dia] = por_dia.get(dia, 0) + 1
+        derrotas_dia[dia] = 0 if g.get("win") else derrotas_dia.get(dia, 0) + 1
+        mejor_dd = max(mejor_dd, derrotas_dia[dia])
+    poner("maraton", f"{por_dia.get(hoy, 0)}/5", ("Partidas hoy", str(por_dia.get(hoy, 0))),
+          ("Día con más partidas", str(max(por_dia.values(), default=0))))
+    poner("tresDia", f"{derrotas_dia.get(hoy, 0)}/3", ("Derrotas seguidas hoy", str(derrotas_dia.get(hoy, 0))),
+          ("Máximo en un día", str(mejor_dd)))
+
+    def ordinal(t):
+        p = madrid_parts(t)
+        return date(p["y"], p["m"], p["d"]).toordinal()
+
+    dias = {ordinal(g["t"]) for g in mias}
+    o = ordinal(now)
+    jugado_hoy = o in dias
+    fin = o if jugado_hoy else o - 1
+    n = 0
+    while fin - n in dias:
+        n += 1
+    poner("tresDias", f"{n}/3", ("Días seguidos", str(n)), ("Hoy", "ya ha jugado" if jugado_hoy else "todavía sin jugar"))
+
+    # Roles y campeones
+    roles = {g["role"] for g in ganadas if g.get("role")}
+    poner("tresRoles", f"{min(len(roles), 3)}/3", ("Ya ha ganado de", _lista(v for r, v in ROL_ES.items() if r in roles)),
+          ("Le vale ganar de", _lista((v for r, v in ROL_ES.items() if r not in roles), "o")))
+    vistos = sorted({str(g["champ"]) for g in antes + mias if g.get("champ")}, key=str.lower)
+    poner("nuevo", "", ("Campeones ya jugados (no valen)", ", ".join(vistos) or "ninguno"))
+
+    juntos = [g for g in mias if any(x[0] != name and x[1] == bool(g.get("win")) for x in por_partida.get(g.get("id"), []))]
+    poner("duo", "", ("Partidas con el grupo en el reto", _plural(len(juntos), "jugada, sin ganar", "jugadas, sin ganar")
+                      if juntos else "ninguna"))
+
+    # División: la misma cuenta que en _tachar
+    pts = sorted(((x[0], x[1]) for x in points if x[0] < now), key=lambda x: x[0])
+    inicio = next((s for t, s in reversed(pts) if t <= frm), None)
+    if inicio is None:
+        inicio = next((s for t, s in pts if t >= frm), None)
+    if inicio is None:
+        poner("sube", "", ("Ahora", "sin clasificar"))
+    else:
+        meta = inicio // 100 + 1
+        faltan = meta * 100 - pts[-1][1]
+        poner("sube", f"a {faltan} LP", ("Al empezar el reto", _division(inicio // 100)), ("Hay que llegar a", _division(meta)),
+              ("Le faltan", f"{faltan} LP"))
+
+    # Mejores marcas en una partida: (clave, partidas que cuentan, valor, corto, rótulo, largo)
+    def mins(g):
+        return g["dur"] / 60
+
+    def oro(g, k):
+        return (g.get("gold") or {}).get(k) or 0
+
+    def marca(k, gs, valor, corto, rotulo, largo=None, menor=False):
+        vs = [valor(g) for g in gs]
+        if not vs:
+            return
+        v = min(vs) if menor else max(vs)
+        poner(k, corto(v), (rotulo, (largo or corto)(v)))
+
+    marca("diezKills", mias, lambda g: g.get("k", 0), lambda v: f"{v}/10", "Máximo en una partida", lambda v: _plural(v, "kill", "kills"))
+    marca("quince", mias, lambda g: g.get("k", 0), lambda v: f"{v}/15", "Máximo en una partida", lambda v: _plural(v, "kill", "kills"))
+    marca("asist25", mias, lambda g: g.get("a", 0), lambda v: f"{v}/25", "Máximo en una partida",
+          lambda v: _plural(v, "asistencia", "asistencias"))
+    marca("ka30", mias, lambda g: g.get("k", 0) + g.get("a", 0), lambda v: f"{v}/30", "Máximo en una partida",
+          lambda v: f"{v} entre kills y asistencias")
+    marca("feed", perdidas, lambda g: g.get("d", 0), lambda v: f"{v}/10", "Máximo en una derrota",
+          lambda v: _plural(v, "muerte", "muertes"))
+    marca("sinMorir", ganadas, lambda g: g.get("d", 0), lambda v: _plural(v, "muerte", "muertes"), "Victoria con menos muertes", menor=True)
+    marca("perfecta", [g for g in ganadas if g.get("d", 0) == 0], lambda g: g.get("k", 0), lambda v: f"{v}/10",
+          "Mejor victoria sin morir", lambda v: _plural(v, "kill", "kills"))
+    marca("larga", ganadas, mins, lambda v: f"{int(v)}/40", "Victoria más larga", lambda v: f"{_reloj(v * 60)} min")
+    marca("rapida", ganadas, mins, lambda v: f"{_reloj(v * 60)}", "Victoria más rápida", lambda v: f"{_reloj(v * 60)} min", menor=True)
+    marca("ffTemprano", [g for g in perdidas if g.get("ff")], mins, lambda v: f"{_reloj(v * 60)}", "Rendición más temprana",
+          lambda v: f"{_reloj(v * 60)} min", menor=True)
+    marca("kp", ganadas, lambda g: g.get("kp") or 0, lambda v: f"{v}/70 %", "Máximo en una victoria", lambda v: f"{v} % de las kills")
+    marca("mochila", [g for g in ganadas if g.get("teamDmg")], lambda g: (g.get("dmg") or 0) / g["teamDmg"] * 100,
+          lambda v: f"{int(v)}/30 %", "Máximo en una victoria", lambda v: f"{_dec(v)} % del daño")
+    marca("cs8", ganadas, lambda g: (g.get("cs") or 0) / mins(g), lambda v: f"{_dec(v)}/8", "Máximo en una victoria",
+          lambda v: f"{_dec(v)} CS/min")
+    marca("vision", mias, lambda g: (g.get("vis") or 0) / mins(g), lambda v: f"{_dec(v)}/2", "Máximo en una partida",
+          lambda v: f"{_dec(v, 2)} de visión/min")
+    marca("remontada", ganadas, lambda g: max(0, -oro(g, "maxDef")), lambda v: f"{_dec(v / 1000)}k/5k", "Mayor desventaja remontada",
+          lambda v: f"{_dec(v / 1000)}k de oro")
+    marca("tirada", perdidas, lambda g: max(0, oro(g, "maxLead")), lambda v: f"{_dec(v / 1000)}k/5k", "Mayor ventaja perdida",
+          lambda v: f"{_dec(v / 1000)}k de oro")
+    return out
+
+
 def _partida(g):
     if not g:
         return None
@@ -225,6 +376,7 @@ def compute(d, ctx, now, frm, to, parts, base_of):
     for p in parts:
         keys = carton(d["id"], p["name"], frm, to)
         hechas = _tachar(p["name"], p["games"], frm, cutoff, p["points"], por_partida) if started else {}
+        prog = _progreso(p["name"], p["games"], frm, now, p["points"], por_partida) if started and now < to else {}
         cells = []
         for k in keys:
             if k is None:
@@ -232,8 +384,11 @@ def compute(d, ctx, now, frm, to, parts, base_of):
                 continue
             lvl, ico, txt, desc = CASILLAS[k]
             h = hechas.get(k)
-            cells.append({"k": k, "lvl": lvl, "ico": ico, "txt": txt, "desc": desc,
-                          "t": h[0] if h else None, "g": _partida(h[1]) if h else None})
+            cell = {"k": k, "lvl": lvl, "ico": ico, "txt": txt, "desc": desc,
+                    "t": h[0] if h else None, "g": _partida(h[1]) if h else None}
+            if not h and k in prog:
+                cell["p"] = prog[k]
+            cells.append(cell)
         tiempos = [c["t"] for c in cells]
         lineas = [max(tiempos[i] for i in ln) for ln in LINEAS if all(tiempos[i] is not None for i in ln)]
         n = sum(1 for c in cells if c["k"] and c["t"] is not None)

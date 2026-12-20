@@ -9,8 +9,19 @@ const NIVEL: Record<string, string> = { f: 'Fácil', m: 'Media', d: 'Difícil', 
 const MEDALLA = ['🥇', '🥈', '🥉'];
 const fecha = (t: number) => new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
 
+/** Ventana de una casilla sin partida que enseñar: qué pide y cómo va */
+function Casilla({ c }: { c: BingoCell }) {
+  return (
+    <div className="bg-det">
+      <p><span className="bg-det-ico" aria-hidden="true">{c.ico}</span>{c.desc}.</p>
+      {c.t != null ? <p className="pos">{`Tachada el ${fecha(c.t)}`}</p> : null}
+      {c.p?.det.length ? <dl>{c.p.det.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl> : null}
+    </div>
+  );
+}
+
 function Carton({ s, pos, byName, soon }: { s: Standing; pos: number; byName: Map<string, Player>; soon: boolean }) {
-  const { openMatchModal } = useApp();
+  const { openMatchModal, openModal } = useApp();
   const p = byName.get(s.name);
   const cells = (s.cells ?? []) as BingoCell[];
   const bingo = !!s.bingoAt;
@@ -24,12 +35,14 @@ function Carton({ s, pos, byName, soon }: { s: Standing; pos: number; byName: Ma
       </header>
       <div className="bg-grid">{cells.map((c, i) => {
         const on = c.t != null && c.k != null;
-        const tip = `${c.desc} · ${NIVEL[c.lvl]}${on ? ` · tachada el ${fecha(c.t!)}${c.g ? ` (${c.g.champ} ${c.g.k}/${c.g.d}/${c.g.a})` : ''}` : ''}`;
-        const kids = <><span className="bg-ico" aria-hidden="true">{c.ico}</span><span className="bg-txt">{c.txt}</span>{on ? <span className="bg-stamp" aria-hidden="true" /> : null}</>;
+        const tip = `${c.desc} · ${NIVEL[c.lvl]}${on ? ` · tachada el ${fecha(c.t!)}${c.g ? ` (${c.g.champ} ${c.g.k}/${c.g.d}/${c.g.a})` : ''}` : ''}${c.p ? c.p.det.map(([k, v]) => ` · ${k}: ${v}`).join('') : ''}`;
+        const kids = <><span className="bg-ico" aria-hidden="true">{c.ico}</span><span className="bg-txt">{c.txt}</span>{on ? <span className="bg-stamp" aria-hidden="true" /> : c.p?.n ? <span className="bg-prog">{c.p.n}</span> : null}</>;
         const cls = `bg-cell lvl-${c.lvl} ${on ? 'on' : ''}`;
         return on && c.g?.id
           ? <button key={i} className={`${cls} click`} title={`${tip} · pulsa para ver la partida`} onClick={() => { openMatchModal(c.g!.id!, `${c.txt} · ${s.name}`, p?.main?.riotId); }}>{kids}</button>
-          : <div key={i} className={cls} title={tip}>{kids}</div>;
+          : c.k == null
+            ? <div key={i} className={cls} title={tip}>{kids}</div>
+            : <button key={i} className={`${cls} click`} title={tip} onClick={() => { openModal(`${c.txt} · ${s.name}`, <Casilla c={c} />); }}>{kids}</button>;
       })}</div>
     </article>
   );
@@ -48,7 +61,7 @@ export function BingoBoard({ c, byName, finished, soon }: { c: Challenge; byName
         <p className="bg-news">
           {c.firstLine ? <span>{`📢 Primera línea: `}<b>{c.firstLine}</b></span> : <span className="muted">Nadie ha cantado línea todavía</span>}
           {cantados.length ? <span>{'🎉 Bingo: '}<b>{cantados.map((s) => s.name).join(' · ')}</b></span> : null}
-          {finished ? null : <span className="muted">Pulsa una casilla tachada para ver la partida</span>}
+          {finished ? null : <span className="muted">Pulsa una casilla tachada para ver la partida, o una pendiente para ver cómo va</span>}
         </p>
       ) : null}
       <div className="bg-cards">{c.standings.map((s, i) => <Carton key={s.name} s={s} pos={i} byName={byName} soon={soon} />)}</div>

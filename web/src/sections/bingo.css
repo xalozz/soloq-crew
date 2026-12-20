@@ -18,7 +18,7 @@
 
 .bg-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
 .bg-cell {
-  position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; aspect-ratio: 5 / 7; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 2px; padding: 3px; border-radius: 6px; text-align: center; overflow: hidden;
   background: rgba(255, 255, 255, .045); border: 1px solid transparent; color: inherit; font: inherit;
   border-top: 3px solid var(--lvl);
@@ -31,9 +31,16 @@ button.bg-cell:hover { outline: 1px solid var(--accent); }
 .bg-cell.on .bg-txt { color: var(--text, #fff); }
 .bg-cell.on.lvl-v { background: rgba(240, 90, 90, .12); }
 .bg-stamp {
-  position: absolute; inset: 8%; border: 2px solid rgba(225, 45, 45, .7); border-radius: 50%; rotate: -14deg;
+  position: absolute; inset: 0; margin: auto; width: 84%; aspect-ratio: 1; border: 2px solid rgba(225, 45, 45, .7); border-radius: 50%; rotate: -14deg;
   box-shadow: inset 0 0 0 2px rgba(225, 45, 45, .25); pointer-events: none;
 }
+.bg-prog { font-size: 9.5px; line-height: 1; font-weight: 900; color: var(--accent); white-space: nowrap; }
+.bg-det { padding: 14px 16px 18px; }
+.bg-det p { margin: 0 0 12px; }
+.bg-det-ico { font-size: 20px; margin-right: 8px; }
+.bg-det dl { margin: 0; display: grid; gap: 10px; }
+.bg-det dt { font-size: 12px; color: var(--muted, #a1a1aa); }
+.bg-det dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
 .bg-cell.lvl-libre { background: rgba(214, 255, 61, .08); }
 .bg-cell.lvl-libre .bg-txt { color: var(--accent); }
 

@@ -328,6 +328,8 @@ export interface Challenge {
 export interface BingoCell {
   k: string | null; lvl: 'f' | 'v' | 'm' | 'd' | 'libre'; ico: string; txt: string; desc: string; t: number | null;
   g?: { id?: string; champ: string; k: number; d: number; a: number; win: boolean } | null;
+  /** Progreso de una casilla pendiente: texto corto para el cartón y detalle [rótulo, valor] */
+  p?: { n: string; det: [string, string][] };
 }
 
 export interface PartidaCronica { champ: string; k: number; d: number; a: number; win: boolean; min: number; t: number; id?: string }
