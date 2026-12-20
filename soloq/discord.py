@@ -1,12 +1,16 @@
 """Avisos a un canal de Discord por webhook (port de discord.mjs). Sin webhook no hace nada."""
 
 import json
+import logging
 import math
 import time
 
 import httpx
 
 from . import config
+
+# httpx apunta en INFO la URL de cada petición, y la del webhook lleva el token: que no llegue al registro.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 def cut(s, n):
