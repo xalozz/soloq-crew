@@ -6,6 +6,7 @@ Lo que cambia en SoloQ Crew, en palabras de quien la usa. Lo más nuevo, arriba.
 - Bingo: al pulsar una casilla tachada se abre siempre su partida, aunque ya tenga días (antes salía «Detalle no disponible» en las más antiguas).
 - Bingo: cada casilla sin tachar enseña cómo va (2/3 roles, tu mejor marca, la racha que llevas…). Púlsala para ver el detalle: de qué roles te vale ganar, a qué división tienes que llegar y cuántos LP faltan, o qué campeones ya no cuentan como nuevos.
 - Nuevo en el ranking: **MoReGankFr3man**.
+- xALOzZ estrena segunda cuenta: **whoisposiblethis**, a la vista en su ficha.
 
 ## 2026-12-04
 - Nuevo reto: **Bingo navideño** (del 5 al 31 de diciembre). Cada uno tiene su cartón de 5×5 con hazañas (ganar sin morir, un cuádruple, remontar 5.000 de oro, 5 partidas en un día… y alguna casilla de la vergüenza) que se tachan solas con las partidas. Gana el primero en cantar bingo y se sigue hasta el 31 por el 2.º y el 3.º. Pulsa una casilla tachada para ver la partida.
