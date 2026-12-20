@@ -171,6 +171,30 @@ class Updater:
         return self.now_fn()
 
     # ---------------------------------------------------------------- una cuenta
+    def bingo_details(self, challenges, regions, dd, budget):
+        """Partidas que tacharon una casilla del bingo: se abren desde el cartón, así que su detalle se conserva
+        mientras el reto esté en la web y, si falta, se vuelve a bajar (dentro del presupuesto de la pasada)."""
+        ids = {}
+        for c in challenges:
+            for s in c["standings"] if c["type"] == "bingo" else []:
+                for x in s["cells"]:
+                    mid = (x.get("g") or {}).get("id")
+                    if mid:
+                        ids.setdefault(mid, regions.get(s["name"]))
+        for mid, region in ids.items():
+            if budget["details"] <= 0:
+                break
+            if not region or self.store.detail_exists(mid):
+                continue
+            try:
+                budget["details"] -= 1
+                self.store.write_detail(mid, match_detail(self.riot.match(region, mid), dd))
+            except Exception as err:
+                if is_key_error(err):
+                    raise
+                log.warning("  ! detalle %s: %s", mid, err)
+        return set(ids)
+
     def update_account(self, acc, region, cache, dd, budget, prev=None, full=False, flex_changed=False):
         riot, store = self.riot, self.store
         cfg_name, cfg_tag = split_riot_id(acc["riotId"])
@@ -558,8 +582,6 @@ class Updater:
         for x in duos + rivals:
             for g in x["recent"]:
                 keep_details.add(g["id"])
-        if not failures and not QUICK:
-            store.delete_details([i for i in store.list_details() if i not in keep_details])
 
         season_start = min([m["games"][-1]["t"] if m["games"] else INF for m in mains], default=INF)
         flex_entries = []
@@ -598,6 +620,9 @@ class Updater:
         challenges = compute_challenges(challenge_defs, {"players": [{"name": m["name"], "points": m["points"], "games": m["games"]}
                                                                      for m in mains]}, now)
         if not QUICK:
+            keep_details |= self.bingo_details(challenges, {m["name"]: m["a"]["region"] for m in mains if m["a"].get("region")}, dd, budget)
+            if not failures:
+                store.delete_details([i for i in store.list_details() if i not in keep_details])
             palmares.actualizar(store, challenges, mains, now)
             events = events + bingo.avisos(store, challenges, now)
 

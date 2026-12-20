@@ -43,7 +43,7 @@ export function MatchDetail({ id, meRiotId }: { id: string; meRiotId?: string })
   if (!d) {
     return (
       <div className="md">
-        <p className="empty">Detalle no disponible: solo se guardan las últimas 20 partidas de cada uno y las de los récords.</p>
+        <p className="empty">Detalle no disponible: solo se guardan las últimas 20 partidas de cada uno, las de los récords y las del bingo.</p>
         <div className="md-foot"><ExtLink url={logUrl(id)} label="Ver en LeagueOfGraphs ↗" /></div>
       </div>
     );

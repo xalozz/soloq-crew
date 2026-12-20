@@ -3,6 +3,7 @@
 Lo que cambia en SoloQ Crew, en palabras de quien la usa. Lo más nuevo, arriba.
 
 ## 2026-12-20
+- Bingo: al pulsar una casilla tachada se abre siempre su partida, aunque ya tenga días (antes salía «Detalle no disponible» en las más antiguas).
 - Bingo: cada casilla sin tachar enseña cómo va (2/3 roles, tu mejor marca, la racha que llevas…). Púlsala para ver el detalle: de qué roles te vale ganar, a qué división tienes que llegar y cuántos LP faltan, o qué campeones ya no cuentan como nuevos.
 - Nuevo en el ranking: **MoReGankFr3man**.
 

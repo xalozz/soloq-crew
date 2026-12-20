@@ -3,8 +3,10 @@
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
-from soloq import bingo
+from soloq import bingo, update
 from soloq.challenges import compute_challenges
 from soloq.store import Store
 from soloq.tiempo import madrid_midnight
@@ -82,6 +84,32 @@ class TestBingo(unittest.TestCase):
                 cells = compute_challenges([DEF], {"players": ps}, now)[0]["standings"][0]["cells"]
                 self.assertEqual(any("p" in x for x in cells), en_juego)
                 self.assertFalse(any("p" in x for x in cells if x["t"]))
+
+    def test_detalle_de_las_partidas_del_bingo(self):
+        def celda(mid):
+            return {"k": "fb", "t": 1, "g": {"id": mid}}
+        retos = [{"type": "bingo", "standings": [
+                     {"name": "Ana", "cells": [{"k": None, "t": 1}, {"k": "sube", "t": 1, "g": None}, celda("A"), celda("B"), celda("A")]},
+                     {"name": "Bea", "cells": [celda("C"), celda("D"), celda("E")]}]},
+                 {"type": "race", "standings": [{"name": "Ana"}]}]
+        pedidas = []
+
+        def match(region, mid):
+            pedidas.append((region, mid))
+            if mid == "C":
+                raise RuntimeError("404")
+            return {"id": mid}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(update, "match_detail", lambda m, dd: m):
+            st = Store(str(Path(d) / "s.db"))
+            st.write_detail("A", {})
+            up = SimpleNamespace(store=st, riot=SimpleNamespace(match=match))
+            presupuesto = {"details": 3}
+            with self.assertLogs("soloq", "WARNING"):
+                ids = update.Updater.bingo_details(up, retos, {"Ana": "euw1", "Bea": "kr"}, {}, presupuesto)
+            self.assertEqual(ids, {"A", "B", "C", "D", "E"})  # todas se conservan, también la que aún no se ha bajado
+            self.assertEqual(pedidas, [("euw1", "B"), ("kr", "C"), ("kr", "D")])  # «A» ya estaba; «E», en otra pasada
+            self.assertEqual(st.list_details(), ["A", "B", "D"])
+            st.close()
 
     def test_bingo_completo_y_avisos(self):
         t = FROM + 10 * H
