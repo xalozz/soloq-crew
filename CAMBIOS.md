@@ -2,6 +2,9 @@
 
 Lo que cambia en SoloQ Crew, en palabras de quien la usa. Lo más nuevo, arriba.
 
+## 2026-12-20
+- Nuevo en el ranking: **MoReGankFr3man**.
+
 ## 2026-12-04
 - Nuevo reto: **Bingo navideño** (del 5 al 31 de diciembre). Cada uno tiene su cartón de 5×5 con hazañas (ganar sin morir, un cuádruple, remontar 5.000 de oro, 5 partidas en un día… y alguna casilla de la vergüenza) que se tachan solas con las partidas. Gana el primero en cantar bingo y se sigue hasta el 31 por el 2.º y el 3.º. Pulsa una casilla tachada para ver la partida.
 - Las líneas, los bingos y las casillas nuevas se avisan en Novedades y en Discord.
