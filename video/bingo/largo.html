@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Bingo · vídeo largo (prototipo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+#s{position:absolute;inset:0;overflow:hidden;color:#efe6d2;font-family:Cinzel,serif;font-weight:600}
+#s div,#s img,#s canvas{position:absolute}
+#mundo,#spl,#txt,#vin,#flash{inset:0}
+.im{inset:-60px;overflow:hidden;display:none}.im img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 0}
+#vin{background:radial-gradient(ellipse at 50% 50%,transparent 35%,#000d 100%)}
+#bar1,#bar2{left:0;right:0;height:132px;background:#000}#bar1{top:0}#bar2{bottom:0}
+#flash{background:radial-gradient(ellipse at 50% 52%,#ffe2b0,#ff9a4a90 38%,transparent 78%);opacity:0;mix-blend-mode:screen}
+.t{left:0;right:0;text-align:center;white-space:nowrap}
+.oro{font-weight:900;background:linear-gradient(180deg,#fff6d8 8%,#e9bd62 42%,#8c5a1c 56%,#f3d083 78%,#a9742c);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px #000)}
+.c3{width:150px;height:150px;border-radius:12px;border:2px solid #d8b06a70;background:#0c0f16e0;display:grid;place-items:center;font-size:70px}
+</style></head><body><div id="s"><div id="mundo"><div id="spl"></div><div id="tab" style="inset:0"></div><canvas id="fx" width="1920" height="1080"></canvas></div>
+<div id="vin"></div><canvas id="gr" width="1920" height="1080" style="opacity:.09;mix-blend-mode:overlay"></canvas><div id="flash"></div><div id="bar1"></div><div id="bar2"></div><div id="txt"></div></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),L=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-(1-x)**4,mix=(a,b,x)=>a+(b-a)*x;
+const H=(i,s)=>{const x=Math.sin(i*127.1+s*311.7)*43758.5;return x-Math.floor(x)};
+const ORO='#f0c469',FU='linear-gradient(150deg,#ff9a3c,#a01d12)',cdn='https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/';
+const pop=(v,a)=>{const u=L(v,a,a+.16);return`opacity:${u};transform:scale(${mix(2,1,eo(u))})`};
+const caja=(x,y,w,h,css,c='')=>`<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}">${c}</div>`;
+const rot=(x,y,z,c,css='')=>`<div style="left:${x}px;top:${y}px;font-size:${z}px;white-space:nowrap;text-shadow:0 2px 12px #000;${css}">${c}</div>`;
+
+// ---- Capítulo del campeón. Cortes en compases de «Demacia Rising» (1,8 s); la canción entra en su segundo 7,76
+const INTRO=7.2,CALLA=82.8,BINGO=86.4,NO=93.6,FINAL=NO+6*3.6,DUR=FINAL+7.2;
+// [clave de una de sus casillas, campeón, frase, compases]
+const GUION=[['tirada','Corki','Tres casillas de golpe. Y la partida, tirada con ArNOOBal',3],['cs8','Aphelios','La primera que gana. Ya venía de perder tres',2],['fb','Jinx','Primera sangre',2],['feed','Caitlyn','Quince kills, once muertes. Las dos casillas cuentan',3],
+ ['ka30','Caitlyn','Diecinueve kills. También perdida',2],['mochila','Ezreal','Con el equipo a la espalda',2],['maraton','Ezreal','Quinta del día. Más de cuarenta minutos',2],['kp','Yunara','La primera línea. Tres días después que ArNOOBal',2],['tresSeguidas','Jinx','Tres seguidas',2],['cinco','Yunara','Cinco seguidas',2],
+ ['quadra','Aphelios','Cuádruple. Empate a dieciséis',3],['remontada','Ezreal','Cinco días sin tachar nada. Y remonta 5.000 de oro',3],['tresDias','Yunara','Perder también vale. Empate a dieciocho',2],['sube','Aphelios','Sube de división. Y por primera vez, va delante',3],
+ ['duo','Aphelios','Ganan juntos. ArNOOBal también tacha: 10/0',2],['rapida','Aphelios','En menos de veinte minutos',2],['tresRoles','Milio','Un tirador jugando de support. Dos casillas',2],['asist25','Braum','Treinta y una asistencias. No quedan más',3]];
+let a0=INTRO;for(const g of GUION){g.push(a0);a0+=g[3]*1.8}
+if(Math.abs(a0-CALLA)>.01)throw Error('el guion acaba en '+a0);
+const FALLOS=[['ArNOOBal','Briar','✋','Cuádruple o penta','74 partidas. Ni uno',''],['El Desgracias v2','Galio','🏳️','Rendirse antes del 20','No le sale ni rendirse',''],['MoReGankFr3man','Fizz','🆕','Ganar con un campeón nuevo','Fizz no cuenta como nuevo',''],
+ ['xPeris','Pantheon','🔥','Tres victorias seguidas','Con dos se conforma',''],['FesAo 11','Heimerdinger','☠️','Quince kills','Se quedó en catorce',''],['xPATQ','Alistar','🌾','Ocho CS por minuto','Lleva uno. Faltan siete','']];
+let D;window.DUR=DUR;const IM={};
+window.prepara=async()=>{D=await(await fetch('largo.json')).json();const p=[];
+ for(const c of new Set([...GUION.map(g=>g[1]),...FALLOS.map(f=>f[1])])){const d=document.createElement('div');d.className='im';const i=new Image();i.src=`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c}_0.jpg`;d.appendChild(i);$('spl').appendChild(d);IM[c]=d;p.push(i.decode())}
+ GUION.forEach(g=>{g.p=D.partidas.find(x=>x.claves.includes(g[0]));if(!g.p||g.p.g&&g.p.g.champ!==g[1])throw Error('no cuadra '+g[0])});
+ const q=document.createElement('canvas');q.width=960;q.height=540;const k=q.getContext('2d'),d=k.createImageData(960,540);
+ for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=H(i,1)*255;d.data[i+3]=255}k.putImageData(d,0,0);window.RUIDO=q;
+ await Promise.all(p);await Promise.all(['600 40px Cinzel','900 40px Cinzel'].map(f=>document.fonts.load(f,'ÁÑáñ')));await document.fonts.ready};
+function plano(c,t,a,dur,{o=1,clip='',dx=0,z0=1.05,z1=1.22,i=0}={}){const e=IM[c],u=L(t,a,a+dur);e.style.display='block';e.style.opacity=o;e.style.clipPath=clip;
+ const s=mix(z0,z1,u)+.25*Math.exp(-(t-a)*9);e.firstChild.style.transform=`translate(${dx+(i%2?1:-1)*mix(-30,30,u)}px,120px) scale(${s})`;
+ e.firstChild.style.filter=`brightness(${.78+.7*Math.exp(-(t-a)*7)}) contrast(1.18) saturate(.82) sepia(.12)`}
+const T=(x,y,s,o,extra='',cls='')=>o>0?`<div class="t ${cls}" style="top:${y}px;font-size:${s}px;opacity:${o};${extra}">${x}</div>`:'';
+const vis=(t,a,b,f=.35)=>L(t,a,a+f)*(1-L(t,b-f,b));
+// Cartón: cada casilla se enciende cuando le toca
+function carton(t,x,y,p,ahora){return D.celdas.map((c,i)=>{const g=GUION.find(z=>z.p.claves.includes(c.k)),j=g?g.p.claves.indexOf(c.k):0,e=g?t-(g[4]+.35+j*.3):9,on=!c.k||e>=0,nueva=g===ahora&&on;
+ return caja(x+i%5*p,y+(i/5|0)*p,p-8,p-8,`border-radius:${p/10}px;border:2px solid ${on?'#ffd9a0':'#d8b06a55'};background:${on?FU:'#0c0f16d0'};display:grid;place-items:center;font-size:${p*.46}px;filter:brightness(${on&&!nueva&&ahora?.62:1});box-shadow:0 0 ${on?80*Math.exp(-e*3)+(nueva?18:4):0}px #ff7a1e;transform:scale(${on&&c.k?1+.7*Math.exp(-e*8):1});z-index:${nueva?2:1}`,c.ico)}).join('')}
+// Marcador del grupo, arriba: se reordena según avanza el mes
+function marcador(t,i){const A=GUION[i].p.marcador,B=i?GUION[i-1].p.marcador:Object.fromEntries(Object.keys(A).map(n=>[n,0])),u=eo(L(t,GUION[i][4]+.35,GUION[i][4]+1)),pos=M=>Object.keys(A).slice().sort((a,b)=>M[b]-M[a]||(a<b?-1:1)),pa=pos(A),pb=pos(B);
+ return Object.keys(A).map(n=>{const x=60+mix(pb.indexOf(n),pa.indexOf(n),u)*260,yo=n===D.n;return rot(x,34,21,n,`color:${yo?'#ffa865':'#cfc6b2'}`)+rot(x,60,40,Math.round(mix(B[n],A[n],u)),`font-weight:900;color:${yo?'#ffa865':ORO}`)}).join('')}
+window.pinta=t=>{for(const c in IM)IM[c].style.display='none';$('tab').innerHTML='';let h='',fuego=.4,golpes=[];
+ h+=T('El campeón',330,40,vis(t,.5,INTRO-.1,.4),'letter-spacing:.3em;color:#e0d4ba')+T(D.n,390,190,vis(t,1.2,INTRO-.1,.3),`letter-spacing:${mix(.2,.04,eo(L(t,1.2,2.6)))}em`,'oro')+T(`${D.jugadas} partidas. ${D.ganadas} ganadas. 24 casillas`,650,44,vis(t,3.1,INTRO-.1,.4),'letter-spacing:.1em');golpes.push([1.8,14]);
+ GUION.forEach((g,i)=>{const[k,c,f,n,a]=g,z=a+n*1.8,p=g.p;golpes.push([a,k==='sube'||k==='quadra'?24:12]);if(t<a||t>=z)return;fuego=k==='sube'||k==='quadra'?1:.6;
+  plano(c,t,a,z-a,{i,dx:330,z1:1.16});const u=L(t,a+.05,a+.25),tx=D.celdas.filter(x=>p.claves.includes(x.k));
+  h+=`<div style="left:0;top:132px;width:1300px;height:816px;background:linear-gradient(90deg,#050403f2 50%,#05040300)"></div>`+carton(t,90,190,104,g)
+  +rot(650,190,34,`${p.dia} de diciembre, ${p.hora}`,`opacity:${u}`)+(p.g?rot(648,232,86,`${p.g.k} / ${p.g.d} / ${p.g.a}`,`font-weight:900;color:${ORO};opacity:${u}`)+rot(650,340,32,p.g.win?'Ganada':'Perdida',`letter-spacing:.12em;color:${p.g.win?'#9fe0a0':'#ff7a5c'};opacity:${u}`):rot(648,250,64,'Esmeralda III',`font-weight:900;color:${ORO};opacity:${u}`))
+  +tx.map((x,j)=>`<div style="left:650px;top:${420+j*92}px;height:76px;padding:0 26px;border-radius:12px;background:${FU};border:2px solid #ffd9a0;box-shadow:0 0 30px #ff7a1e80;font-size:32px;line-height:72px;white-space:nowrap;transform-origin:0 50%;${pop(t,a+.35+j*.3)}">${x.ico} ${x.txt}</div>`).join('')
+  +T(f,820,46,L(t,a+.5,a+.75),'letter-spacing:.05em;text-shadow:0 0 24px #000,0 3px 12px #000')+marcador(t,i)});
+ if(t>=CALLA&&t<BINGO){fuego=.08;h+=T('Del 5 al 21 de diciembre',470,66,vis(t,CALLA+.3,BINGO-.1,.4),'letter-spacing:.12em')+T('Un cartón entero',570,42,vis(t,CALLA+1.4,BINGO-.1,.4),'letter-spacing:.1em;color:#e0d4ba')}
+ if(t>=BINGO&&t<NO){fuego=1.6;golpes.push([BINGO,34]);const e=t-BINGO;$('tab').innerHTML=`<div style="inset:0;background:radial-gradient(ellipse at 50% 55%,#c4501488,#3a0e0666 45%,transparent 75%)"></div><div style="inset:0;opacity:.5">${carton(t,560,140,160,null)}</div>`;
+  h+=T('Bingo',330,330,L(t,BINGO,BINGO+.08),`line-height:1.1;letter-spacing:.04em;transform:scale(${1+.6*Math.exp(-e*8)+e*.012})`,'oro')+T('¿Y los demás?',760,56,L(t,NO-2.7,NO-2.3),'letter-spacing:.12em;text-shadow:0 0 20px #000,0 0 40px #000')}
+ FALLOS.forEach(([n,c,ico,cas,f],i)=>{const a=NO+i*3.6,z=a+3.6;golpes.push([a,14]);if(t<a||t>=z)return;golpes.push([a+1.8,18]);const k=L(t,a+1.8,a+1.9);plano(c,t,a,z-a,{i,dx:330,z1:1.16});if(k)IM[c].firstChild.style.filter+=` grayscale(${k*.8})`;
+  h+=`<div style="left:0;top:132px;width:1300px;height:816px;background:linear-gradient(90deg,#050403f2 40%,#05040300)"></div>`+T('Lo que no',50,34,1,'letter-spacing:.3em;color:#e0d4ba')+rot(120,200,84,n,'font-weight:900;color:'+ORO)
+  +caja(120,350,210,210,`border-radius:20px;border:3px solid #d8b06a80;background:${k?'#15151a':'#0c0f16'};display:grid;place-items:center;font-size:110px;filter:grayscale(${k})`,ico)+rot(120,335,230,'✕',`width:210px;text-align:center;line-height:240px;color:#ff4a36;font-family:Arial;${pop(t,a+1.8)}`)
+  +rot(370,425,46,cas,`opacity:${L(t,a+.3,a+.6)}`)+T(f,820,54,L(t,a+1.95,a+2.2),'letter-spacing:.05em;text-shadow:0 0 24px #000,0 3px 12px #000')});
+ if(t>=FINAL){golpes.push([FINAL,20]);fuego=1;h+=T('Bingo navideño',400,150,L(t,FINAL,FINAL+.1),`transform:scale(${1+.4*Math.exp(-(t-FINAL)*8)})`,'oro')+T('SoloQ Crew. Diciembre de 2026',610,46,L(t,FINAL+1,FINAL+1.4),'letter-spacing:.14em')+T('Vídeo de fans creado bajo la política «Legal Jibber Jabber» de Riot Games con recursos de Riot Games, que no lo avala ni lo patrocina. Música: «Demacia Rising»',1000,19,L(t,FINAL+2,FINAL+2.4)*.6,'font-family:Arial,sans-serif;font-weight:400')}
+ const g=$('fx').getContext('2d');g.clearRect(0,0,1920,1080);g.globalCompositeOperation='lighter';
+ for(let i=0;i<260;i++){if(H(i,9)>fuego*.62)continue;const v=90+H(i,1)*260,r=(1.2+H(i,2)**3*7),y=1120-((H(i,3)*1240+t*v)%1240),x=(H(i,4)*2000+Math.sin(t*(1+H(i,5)*2)+i)*50+t*60)%2000-40,o=(.35+.65*Math.abs(Math.sin(t*5+i)))*cl(y/700,.15,1);
+  const q=g.createRadialGradient(x,y,0,x,y,r*4);q.addColorStop(0,`rgba(255,214,140,${o})`);q.addColorStop(.25,`rgba(255,120,30,${o*.6})`);q.addColorStop(1,'rgba(255,60,0,0)');g.fillStyle=q;g.fillRect(x-r*4,y-r*4,r*8,r*8)}
+ // humo: manchas grandes y lentas que cruzan el plano
+ g.globalCompositeOperation='screen';for(let i=0;i<9;i++){const w=700+H(i,21)*700,x=((H(i,22)*3400+t*(40+H(i,23)*70)*(i%2?1:-1))%3400+3400)%3400-740,y=620+H(i,24)*420,o=.10+.10*cl(fuego);
+  const q=g.createRadialGradient(x,y,0,x,y,w/2);q.addColorStop(0,`rgba(150,105,75,${o})`);q.addColorStop(1,'rgba(60,35,25,0)');g.fillStyle=q;g.fillRect(x-w/2,y-w/2,w,w)}
+ // en cada golpe: chispas que salen disparadas y destello de lente
+ g.globalCompositeOperation='lighter';g.lineCap='round';
+ golpes.forEach(([a,k],j)=>{const e=t-a;if(e<0||e>1.5)return;const cx=960,cy=640;
+  for(let i=0;i<k*6;i++){const an=H(i,31+j)*6.283,v=(300+H(i,32+j)**2*1900)*(k/20),d=v*(1-Math.exp(-e*2.6))/2.6*1.6,x=cx+Math.cos(an)*d,y=cy+Math.sin(an)*d*.7+260*e*e,l=v*Math.exp(-e*2.6)*.035+2,o=(1-e/1.5)**1.5;
+   g.strokeStyle=`rgba(255,${150+H(i,33)*90|0},${50+H(i,34)*90|0},${o})`;g.lineWidth=1.2+H(i,35)*3;g.beginPath();g.moveTo(x,y);g.lineTo(x-Math.cos(an)*l,y-Math.sin(an)*l*.7);g.stroke()}
+  const o=Math.exp(-e*4.5)*Math.min(1,k/22),q=g.createLinearGradient(0,0,1920,0);q.addColorStop(0,'rgba(255,140,50,0)');q.addColorStop(.5,`rgba(255,225,175,${o})`);q.addColorStop(1,'rgba(255,140,50,0)');
+  g.fillStyle=q;const hh=3+k*.35*Math.exp(-e*6);g.fillRect(0,cy-hh/2,1920,hh);
+  const q2=g.createRadialGradient(cx,cy,0,cx,cy,620);q2.addColorStop(0,`rgba(255,190,110,${o*.55})`);q2.addColorStop(1,'rgba(255,90,20,0)');g.fillStyle=q2;g.fillRect(340,cy-620,1240,1240)});
+ // sacudida, destello, grano
+ let x=0,y=0,f=0;for(const[a,k]of golpes)if(t>=a){const e=Math.exp(-(t-a)*7)*k;x+=Math.sin((t-a)*67)*e;y+=Math.cos((t-a)*79)*e*.7;f=Math.max(f,Math.exp(-(t-a)*11)*k/34)}
+ $('mundo').style.transform=`translate(${x}px,${y}px)`;$('flash').style.opacity=f*.75;$('txt').innerHTML=h;
+ const n=$('gr').getContext('2d'),fr=Math.round(t*30);n.drawImage(RUIDO,-H(fr,1)*400,-H(fr,2)*300,2400,1400);
+ $('s').style.opacity=1-L(t,DUR-1.2,DUR-.1);
+};
+</script></body></html>

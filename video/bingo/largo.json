@@ -1,0 +1,605 @@
+{
+ "n": "xALOzZ",
+ "celdas": [
+  {
+   "k": "remontada",
+   "ico": "🧗",
+   "txt": "Remontar 5k de oro"
+  },
+  {
+   "k": "tresDias",
+   "ico": "📅",
+   "txt": "3 días seguidos jugando"
+  },
+  {
+   "k": "fb",
+   "ico": "🩸",
+   "txt": "First blood"
+  },
+  {
+   "k": "rapida",
+   "ico": "⚡",
+   "txt": "Ganar en <20 min"
+  },
+  {
+   "k": "kp",
+   "ico": "🤝",
+   "txt": "Ganar con 70 % de KP"
+  },
+  {
+   "k": "sube",
+   "ico": "⬆️",
+   "txt": "Subir de división"
+  },
+  {
+   "k": "maraton",
+   "ico": "🛋️",
+   "txt": "5 partidas en un día"
+  },
+  {
+   "k": "tresRoles",
+   "ico": "🔄",
+   "txt": "Ganar en 3 roles"
+  },
+  {
+   "k": "nuevo",
+   "ico": "🆕",
+   "txt": "Ganar con un campeón nuevo"
+  },
+  {
+   "k": "tirada",
+   "ico": "🎁",
+   "txt": "Tirar una ganada"
+  },
+  {
+   "k": "feed",
+   "ico": "💀",
+   "txt": "Perder con 10+ muertes"
+  },
+  {
+   "k": "cinco",
+   "ico": "🚀",
+   "txt": "5 victorias seguidas"
+  },
+  {
+   "k": null,
+   "ico": "🎄",
+   "txt": "Libre"
+  },
+  {
+   "k": "mochila",
+   "ico": "🎒",
+   "txt": "Ganar con 30 % del daño"
+  },
+  {
+   "k": "ka30",
+   "ico": "💥",
+   "txt": "30+ kills + asistencias"
+  },
+  {
+   "k": "larga",
+   "ico": "⏳",
+   "txt": "Ganar 40+ min"
+  },
+  {
+   "k": "tresSeguidas",
+   "ico": "🔥",
+   "txt": "3 victorias seguidas"
+  },
+  {
+   "k": "quadra",
+   "ico": "✋",
+   "txt": "Cuádruple o penta"
+  },
+  {
+   "k": "quince",
+   "ico": "☠️",
+   "txt": "15+ kills"
+  },
+  {
+   "k": "cs8",
+   "ico": "🌾",
+   "txt": "Ganar con 8+ CS/min"
+  },
+  {
+   "k": "diezKills",
+   "ico": "🔪",
+   "txt": "10+ kills"
+  },
+  {
+   "k": "asist25",
+   "ico": "🫶",
+   "txt": "25+ asistencias"
+  },
+  {
+   "k": "cortaRacha",
+   "ico": "🌤️",
+   "txt": "Cortar racha de 3 derrotas"
+  },
+  {
+   "k": "duo",
+   "ico": "👯",
+   "txt": "Ganar en dúo con el grupo"
+  },
+  {
+   "k": "triple",
+   "ico": "🔱",
+   "txt": "Triple kill"
+  }
+ ],
+ "partidas": [
+  {
+   "t": 1796469855950,
+   "dia": 5,
+   "hora": "12:24",
+   "claves": [
+    "tirada",
+    "diezKills",
+    "triple"
+   ],
+   "g": {
+    "id": "EUW1_8066329747",
+    "champ": "Corki",
+    "k": 13,
+    "d": 7,
+    "a": 8,
+    "win": false
+   },
+   "tambien": [
+    "ArNOOBal"
+   ],
+   "marcador": {
+    "xALOzZ": 3,
+    "ArNOOBal": 5,
+    "El Desgracias v2": 0,
+    "MoReGankFr3man": 0,
+    "xPeris": 0,
+    "FesAo 11": 0,
+    "xPATQ": 0
+   }
+  },
+  {
+   "t": 1796551495003,
+   "dia": 6,
+   "hora": "11:04",
+   "claves": [
+    "cs8",
+    "cortaRacha"
+   ],
+   "g": {
+    "id": "EUW1_8067452854",
+    "champ": "Aphelios",
+    "k": 7,
+    "d": 2,
+    "a": 2,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 5,
+    "ArNOOBal": 11,
+    "El Desgracias v2": 5,
+    "MoReGankFr3man": 4,
+    "xPeris": 6,
+    "FesAo 11": 2,
+    "xPATQ": 0
+   }
+  },
+  {
+   "t": 1796556536048,
+   "dia": 6,
+   "hora": "12:28",
+   "claves": [
+    "fb"
+   ],
+   "g": {
+    "id": "EUW1_8067492698",
+    "champ": "Jinx",
+    "k": 10,
+    "d": 1,
+    "a": 8,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 6,
+    "ArNOOBal": 11,
+    "El Desgracias v2": 6,
+    "MoReGankFr3man": 4,
+    "xPeris": 6,
+    "FesAo 11": 2,
+    "xPATQ": 0
+   }
+  },
+  {
+   "t": 1796559121701,
+   "dia": 6,
+   "hora": "13:12",
+   "claves": [
+    "feed",
+    "quince"
+   ],
+   "g": {
+    "id": "EUW1_8067512087",
+    "champ": "Caitlyn",
+    "k": 15,
+    "d": 11,
+    "a": 7,
+    "win": false
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 8,
+    "ArNOOBal": 11,
+    "El Desgracias v2": 6,
+    "MoReGankFr3man": 4,
+    "xPeris": 6,
+    "FesAo 11": 2,
+    "xPATQ": 0
+   }
+  },
+  {
+   "t": 1796732759654,
+   "dia": 8,
+   "hora": "13:25",
+   "claves": [
+    "ka30"
+   ],
+   "g": {
+    "id": "EUW1_8069767807",
+    "champ": "Caitlyn",
+    "k": 19,
+    "d": 5,
+    "a": 13,
+    "win": false
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 9,
+    "ArNOOBal": 16,
+    "El Desgracias v2": 8,
+    "MoReGankFr3man": 10,
+    "xPeris": 7,
+    "FesAo 11": 4,
+    "xPATQ": 3
+   }
+  },
+  {
+   "t": 1796766369241,
+   "dia": 8,
+   "hora": "22:46",
+   "claves": [
+    "mochila"
+   ],
+   "g": {
+    "id": "EUW1_8070396662",
+    "champ": "Ezreal",
+    "k": 14,
+    "d": 3,
+    "a": 8,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 10,
+    "ArNOOBal": 16,
+    "El Desgracias v2": 8,
+    "MoReGankFr3man": 10,
+    "xPeris": 7,
+    "FesAo 11": 7,
+    "xPATQ": 3
+   }
+  },
+  {
+   "t": 1796769831247,
+   "dia": 8,
+   "hora": "23:43",
+   "claves": [
+    "maraton",
+    "larga"
+   ],
+   "g": {
+    "id": "EUW1_8070446851",
+    "champ": "Ezreal",
+    "k": 13,
+    "d": 10,
+    "a": 17,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 12,
+    "ArNOOBal": 16,
+    "El Desgracias v2": 8,
+    "MoReGankFr3man": 10,
+    "xPeris": 7,
+    "FesAo 11": 7,
+    "xPATQ": 3
+   }
+  },
+  {
+   "t": 1796840095136,
+   "dia": 9,
+   "hora": "19:14",
+   "claves": [
+    "kp"
+   ],
+   "g": {
+    "id": "EUW1_8071105108",
+    "champ": "Yunara",
+    "k": 18,
+    "d": 7,
+    "a": 16,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 13,
+    "ArNOOBal": 16,
+    "El Desgracias v2": 12,
+    "MoReGankFr3man": 10,
+    "xPeris": 7,
+    "FesAo 11": 11,
+    "xPATQ": 3
+   }
+  },
+  {
+   "t": 1796842062833,
+   "dia": 9,
+   "hora": "19:47",
+   "claves": [
+    "tresSeguidas"
+   ],
+   "g": {
+    "id": "EUW1_8071147938",
+    "champ": "Jinx",
+    "k": 5,
+    "d": 3,
+    "a": 6,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 14,
+    "ArNOOBal": 16,
+    "El Desgracias v2": 12,
+    "MoReGankFr3man": 10,
+    "xPeris": 7,
+    "FesAo 11": 11,
+    "xPATQ": 3
+   }
+  },
+  {
+   "t": 1796849452366,
+   "dia": 9,
+   "hora": "21:50",
+   "claves": [
+    "cinco"
+   ],
+   "g": {
+    "id": "EUW1_8071322546",
+    "champ": "Yunara",
+    "k": 5,
+    "d": 5,
+    "a": 11,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 15,
+    "ArNOOBal": 16,
+    "El Desgracias v2": 12,
+    "MoReGankFr3man": 11,
+    "xPeris": 7,
+    "FesAo 11": 11,
+    "xPATQ": 3
+   }
+  },
+  {
+   "t": 1796853775942,
+   "dia": 9,
+   "hora": "23:02",
+   "claves": [
+    "quadra"
+   ],
+   "g": {
+    "id": "EUW1_8071432929",
+    "champ": "Aphelios",
+    "k": 16,
+    "d": 5,
+    "a": 11,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 16,
+    "ArNOOBal": 16,
+    "El Desgracias v2": 12,
+    "MoReGankFr3man": 11,
+    "xPeris": 7,
+    "FesAo 11": 11,
+    "xPATQ": 3
+   }
+  },
+  {
+   "t": 1797295004960,
+   "dia": 15,
+   "hora": "01:36",
+   "claves": [
+    "remontada"
+   ],
+   "g": {
+    "id": "EUW1_8076996964",
+    "champ": "Ezreal",
+    "k": 6,
+    "d": 9,
+    "a": 4,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 17,
+    "ArNOOBal": 18,
+    "El Desgracias v2": 14,
+    "MoReGankFr3man": 11,
+    "xPeris": 13,
+    "FesAo 11": 11,
+    "xPATQ": 8
+   }
+  },
+  {
+   "t": 1797450108439,
+   "dia": 16,
+   "hora": "20:41",
+   "claves": [
+    "tresDias"
+   ],
+   "g": {
+    "id": "EUW1_8078564427",
+    "champ": "Yunara",
+    "k": 9,
+    "d": 9,
+    "a": 5,
+    "win": false
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 18,
+    "ArNOOBal": 18,
+    "El Desgracias v2": 16,
+    "MoReGankFr3man": 11,
+    "xPeris": 13,
+    "FesAo 11": 11,
+    "xPATQ": 8
+   }
+  },
+  {
+   "t": 1797460927196,
+   "dia": 16,
+   "hora": "23:42",
+   "claves": [
+    "sube"
+   ],
+   "g": null,
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 19,
+    "ArNOOBal": 18,
+    "El Desgracias v2": 16,
+    "MoReGankFr3man": 12,
+    "xPeris": 13,
+    "FesAo 11": 11,
+    "xPATQ": 8
+   }
+  },
+  {
+   "t": 1797693633573,
+   "dia": 19,
+   "hora": "16:20",
+   "claves": [
+    "duo"
+   ],
+   "g": {
+    "id": "EUW1_8081292307",
+    "champ": "Aphelios",
+    "k": 7,
+    "d": 1,
+    "a": 7,
+    "win": true
+   },
+   "tambien": [
+    "ArNOOBal"
+   ],
+   "marcador": {
+    "xALOzZ": 20,
+    "ArNOOBal": 19,
+    "El Desgracias v2": 17,
+    "MoReGankFr3man": 14,
+    "xPeris": 13,
+    "FesAo 11": 11,
+    "xPATQ": 8
+   }
+  },
+  {
+   "t": 1797696625911,
+   "dia": 19,
+   "hora": "17:10",
+   "claves": [
+    "rapida"
+   ],
+   "g": {
+    "id": "EUW1_8081364144",
+    "champ": "Aphelios",
+    "k": 7,
+    "d": 1,
+    "a": 1,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 21,
+    "ArNOOBal": 19,
+    "El Desgracias v2": 17,
+    "MoReGankFr3man": 14,
+    "xPeris": 13,
+    "FesAo 11": 11,
+    "xPATQ": 8
+   }
+  },
+  {
+   "t": 1797798770899,
+   "dia": 20,
+   "hora": "21:32",
+   "claves": [
+    "tresRoles",
+    "nuevo"
+   ],
+   "g": {
+    "id": "EUW1_8082744070",
+    "champ": "Milio",
+    "k": 0,
+    "d": 3,
+    "a": 18,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 23,
+    "ArNOOBal": 20,
+    "El Desgracias v2": 18,
+    "MoReGankFr3man": 15,
+    "xPeris": 13,
+    "FesAo 11": 11,
+    "xPATQ": 8
+   }
+  },
+  {
+   "t": 1797812206313,
+   "dia": 21,
+   "hora": "01:16",
+   "claves": [
+    "asist25"
+   ],
+   "g": {
+    "id": "EUW1_8083065468",
+    "champ": "Braum",
+    "k": 3,
+    "d": 6,
+    "a": 31,
+    "win": true
+   },
+   "tambien": [],
+   "marcador": {
+    "xALOzZ": 24,
+    "ArNOOBal": 20,
+    "El Desgracias v2": 18,
+    "MoReGankFr3man": 15,
+    "xPeris": 13,
+    "FesAo 11": 11,
+    "xPATQ": 8
+   }
+  }
+ ],
+ "jugadas": 62,
+ "ganadas": 33
+}
