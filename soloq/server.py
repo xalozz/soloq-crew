@@ -52,9 +52,9 @@ STATIC = {
 }
 # Web nueva (web/dist): sin app.js ni style.css sueltos (van en assets/ con hash) y con viewport.js
 DIST_STATIC = {k: v for k, v in STATIC.items() if k not in ("app.js", "style.css")} | {"viewport.js": "text/javascript; charset=utf-8"}
-ASSET = re.compile(r"^[\w-]+\.(js|css|png|svg|webp|woff2?)$")
+ASSET = re.compile(r"^[\w-]+\.(js|css|png|svg|webp|glb|woff2?)$")
 ASSET_TYPES = {"js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8", "png": "image/png",
-               "svg": "image/svg+xml", "webp": "image/webp", "woff": "font/woff", "woff2": "font/woff2"}
+               "svg": "image/svg+xml", "webp": "image/webp", "glb": "model/gltf-binary", "woff": "font/woff", "woff2": "font/woff2"}
 IMMUTABLE = "public, max-age=31536000, immutable"   # assets/ lleva el hash del contenido en el nombre
 MATCH_ID = re.compile(r"^[A-Z0-9]{2,6}_\d{1,15}$")
 _hosts = {"port": None}

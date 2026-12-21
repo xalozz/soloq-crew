@@ -1,0 +1,23 @@
+partdown 2
+part "Cartón" {
+  material "360 brass"
+  color "#f0bd3e"
+  made by machine then grind
+  or made by print, material "PLA"
+  param casilla: length = 15 in 13..16 "Lado de la casilla"
+  // Marco que se clava en la nieve de la copa.
+  sketch marco_plano on xz { marco = rect(95, 134, center: [0, 239], corner: 5) }
+  marco = extrude(marco_plano, 9, both: true)
+  canto = fillet(edges(marco.front, marco.sides) + edges(marco.back, marco.sides), 1.5)
+  // Huecos de las 25 casillas y de la cabecera.
+  sketch huecos_plano on marco.front {
+    huecos = repeat(rect(casilla + 0.6, casilla + 0.6, corner: 2), at: grid(center: [0, 244], count: [5, 5], step: [17, 17]))
+    cabecera = rect(83.6, 14.6, center: [0, 295.5], corner: 2)
+  }
+  huecos = cut(huecos_plano, depth: 2)
+  // Hueco trasero para el panel verde.
+  sketch detras_plano on xz { panel = rect(83.6, 100.6, center: [0, 252], corner: 3) }
+  detras = cut(detras_plano, depth: 2, from: 2.5)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

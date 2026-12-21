@@ -65,6 +65,17 @@
 .np-nophoto { display: grid; place-items: center; aspect-ratio: 1; font: 900 60px 'Playfair Display', serif; background: #ccc; line-height: 1; }
 .np-photo figcaption { font-size: 12px; font-style: italic; line-height: 1.3; margin-top: 4px; color: var(--ink-2); }
 
+/* El trofeo: foto en blanco y negro que coge color al pasar por encima */
+.np-cup { display: grid; grid-template-columns: minmax(220px, 1.1fr) 1fr; gap: 22px; align-items: center; margin: 16px 0 0; padding-top: 14px; border-top: 3px solid var(--rule); }
+.np-cup .np-halftone { height: clamp(300px, 44vw, 440px); background: radial-gradient(circle at 50% 45%, #fff, #c9c4b6); }
+.np-cup .trofeo { filter: grayscale(1) contrast(1.35) brightness(.9); transition: filter .5s; }
+.np-cup .np-halftone:hover .trofeo, .np-cup .np-halftone:active .trofeo { filter: none; }
+.np-cup .np-halftone::after { opacity: .7; transition: opacity .5s; }
+.np-cup .np-halftone:hover::after, .np-cup .np-halftone:active::after { opacity: 0; }
+.np-cup h4 { margin: 0 0 8px; font: 900 clamp(22px, 3vw, 32px)/1.05 'Playfair Display', Georgia, serif; }
+.np-cup p { margin: 0 0 8px; }
+.np-cup small { font-style: italic; color: var(--ink-2); }
+
 /* Recuadros */
 .np-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 16px; padding-top: 14px; border-top: 3px solid var(--rule); }
 .np-row-low { border-top: 1px solid var(--rule); }
@@ -117,10 +128,18 @@
   border: 1px solid #f3efe4; background: #f3efe4; color: #141414; font-family: 'Playfair Display', Georgia, serif;
 }
 .palm-read:hover { background: transparent; color: #f3efe4; }
+.palm-cups { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 16px; }
+.palm-cup {
+  flex: 1 1 260px; max-width: 420px; margin: 0; border-radius: 14px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 38%, rgba(245, 197, 66, .2), transparent 62%), var(--panel-3, rgba(255, 255, 255, .04));
+}
+.palm-cup .trofeo { height: 380px; }
+.palm-cup figcaption { display: flex; flex-direction: column; text-align: center; padding: 4px 12px 14px; }
 .palm-shelf { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 14px; }
 .palm-trophies { font-weight: 800; }
 @media (max-width: 720px) {
   .palm-row { grid-template-columns: 1fr; }
   .np { rotate: none; }
+  .np-cup { grid-template-columns: 1fr; }
   .np-shame .np-photo { width: 84px; }
 }

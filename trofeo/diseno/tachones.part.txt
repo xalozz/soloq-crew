@@ -1,0 +1,25 @@
+partdown 2
+part "Tachones dorados" {
+  material "360 brass"
+  color "#ffd766"
+  made by laser then grind
+  or made by print, material "PLA"
+  // Una cruz por casilla: cartón lleno.
+  sketch cruces_plano on xz(5.1) {
+    cruces = repeat(stroke([[-4.6, -4.6], [4.6, 4.6]], width: 2.4) + stroke([[-4.6, 4.6], [4.6, -4.6]], width: 2.4), at: [[-34, 278], [-17, 278], [0, 278], [17, 278], [34, 278], [-34, 261], [-17, 261], [0, 261], [17, 261], [34, 261], [-34, 244], [-17, 244], [17, 244], [34, 244], [-34, 227], [-17, 227], [0, 227], [17, 227], [34, 227], [-34, 210], [-17, 210], [0, 210], [17, 210], [34, 210]])
+  }
+  cruces = extrude(cruces_plano, 1.2)
+  // Estrella de la casilla libre.
+  sketch libre_plano on xz(5.1) { estrella = polygon(plot(k, from: 0, to: 9, count: 10, at: [(4.9 + 2 * cos(180 deg * k)) * sin(36 deg * k), 243.6 + (4.9 + 2 * cos(180 deg * k)) * cos(36 deg * k)])) }
+  libre = extrude(libre_plano, 1.4)
+  // Mensaje de la cara de atrás.
+  sketch dorso_plano on place(origin: [0, 4.6, 0], z: [0, 1, 0], x: [-1, 0, 0]) {
+    cifra = text("24/24", height: 17.5, font: bold, at: [0, 256], align: center)
+    lema = text("CARTÓN LLENO", height: 6.8, font: bold, at: [0, 238], align: center)
+    raya = rect(60, 1.6, center: [0, 250])
+    grupo = text("SOLOQ CREW", height: 5.5, font: sans, at: [0, 224], align: center)
+  }
+  dorso = extrude(dorso_plano, 1.4)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

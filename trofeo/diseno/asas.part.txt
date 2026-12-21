@@ -1,0 +1,21 @@
+partdown 2
+part "Asas de reno" {
+  material "360 brass"
+  color "#e0a92f"
+  made by cast then grind
+  or made by print, material "PLA"
+  // Dos cornamentas de reno que hacen de asas.
+  asas = sculpt([
+    ball([56, 0, 172], d: [9, 17, 22], pair: true),
+    limb([[54, 0, 172], [72, 0, 164], [90, -2, 178], [98, -3, 206], [92, -2, 238], [96, 0, 262]], d: [12, 11, 10, 9, 7.5, 3], pair: true, blend: 3),
+    limb([[88, -2, 175], [106, -8, 180], [119, -11, 198]], d: [8, 7, 2.8], pair: true, blend: 4),
+    limb([[97, -3, 203], [114, -5, 214], [124, -4, 234]], d: [8, 6.8, 2.8], pair: true, blend: 4),
+    limb([[93, -2, 233], [106, 0, 246], [111, 2, 262]], d: [7, 5.6, 2.6], pair: true, blend: 4),
+    limb([[97, -3, 214], [85, -9, 226], [80, -11, 240]], d: [7, 5.4, 2.6], pair: true, blend: 4)
+  ], blend: 3, detail: 0.9)
+  // Encaje contra la banda de la copa.
+  sketch encaje_plano on xy(140) { hueco = circle(d: 111) }
+  encaje = cut(encaje_plano, depth: 260, both: true)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

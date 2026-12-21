@@ -2,6 +2,7 @@
 // Los datos (palmarés congelado + crónica) los añade el servidor a data.json: soloq/palmares.py y soloq/cronica.py.
 import { useApp } from '../ctx';
 import { Avatar, Corona } from '../components/ui';
+import { Trofeo, daTrofeo } from '../components/Trofeo';
 import type { Player } from '../lib/model';
 import type { Palmares } from '../types';
 import { rangeLabel } from '../lib/util';
@@ -61,6 +62,17 @@ export function Periodico({ p }: { p: Palmares }) {
         {c.cuerpo.map((t, i) => <p key={i}>{t}</p>)}
         {p.stake ? <p className="np-stake">{`En juego estaba: ${p.stake}. Que se cumpla.`}</p> : null}
       </div>
+
+      {daTrofeo(p) ? (
+        <figure className="np-cup">
+          <div className="np-halftone"><Trofeo p={p} /></div>
+          <figcaption>
+            <h4>La copa ya tiene dueño</h4>
+            <p>{`Dos astas de reno por asas, tres bolas que nadie sabe de dónde han salido y el nombre de ${p.winners!.join(' y ')} grabado en la peana, para que no haya discusiones. El reno no ha querido hacer declaraciones.`}</p>
+            <small>Arrástrala para darle la vuelta.</small>
+          </figcaption>
+        </figure>
+      ) : null}
 
       <div className="np-row">
         {c.despiece ? (
@@ -122,7 +134,8 @@ export function Hemeroteca() {
         <h3 className="card-title">Palmarés</h3>
         <p className="card-sub">Todos los retos terminados, con su ganador · el último campeón lleva 🏆 junto a su nombre en toda la web</p>
         <div className="palm-list">{list.map((p) => {
-          const last = p.standings.length > 1 ? p.standings[p.standings.length - 1] : null;
+          const jugaron = p.standings.filter((s) => s.ficha?.games); // quien no juega no es farolillo rojo
+          const last = jugaron.length > 1 ? jugaron[jugaron.length - 1] : null;
           const winners = p.winners ?? [];
           const w = winners.length ? p.standings.find((s) => s.name === winners[0]) : null;
           return (
@@ -141,6 +154,14 @@ export function Hemeroteca() {
             </div>
           );
         })}</div>
+        {list.some(daTrofeo) ? (
+          <div className="palm-cups">{list.filter(daTrofeo).map((p) => (
+            <figure key={p.id} className="palm-cup">
+              <Trofeo p={p} />
+              <figcaption><b>{p.winners!.join(' · ')}</b><small className="muted">{p.title}</small></figcaption>
+            </figure>
+          ))}</div>
+        ) : null}
         {vitrina.length ? (
           <div className="palm-shelf">
             <small className="muted">Vitrina</small>

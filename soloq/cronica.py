@@ -2,8 +2,10 @@
 palmarés (soloq/palmares.py). Se genera al servir data.json, así que mejorar estos textos cambia también las crónicas
 antiguas. Las frases se eligen de forma fija por reto: la misma crónica cada vez que se abre.
 
-Papeles que reparte: ganador, segundo, farolillo rojo (el último), fantasmas (no juegan), currante (el que más juega
-sin ganar), la peor partida, el mejor y el peor día. Con eso salen el titular, el cuerpo, el despiece del farolillo,
+Los bingos tienen sus propios textos (cronica_bingo.py).
+
+Papeles que reparte: ganador, segundo, farolillo rojo (el último de los que juegan), fantasmas (pierden LP
+sin jugar), currante (el que más juega sin ganar), la peor partida, el mejor y el peor día. Con eso salen el titular, el cuerpo, el despiece del farolillo,
 las cifras, las notas del redactor, los breves, los anuncios por palabras y el tiempo.
 """
 
@@ -87,8 +89,10 @@ def _papeles(p):
     otros = [s for s in st if s not in win]
     r = {"win": win, "st": st, "jugaron": jugaron}
     r["segundo"] = otros[0] if otros else None
-    r["farolillo"] = st[-1] if len(st) > 1 and st[-1] not in win else None
-    r["fantasmas"] = [s for s in st if not _ficha(s).get("games") and s not in win]
+    r["farolillo"] = jugaron[-1] if len(jugaron) > 1 and jugaron[-1] not in win else None
+    sin = [s for s in st if not _ficha(s).get("games") and s not in win]
+    r["fantasmas"] = [s for s in sin if (_lp(s) or 0) < 0]  # pierden LP sin jugar (decay): eso sí es noticia
+    r["ausentes"] = [s for s in sin if s not in r["fantasmas"]]  # una sola mención, en los breves
     mas = max(jugaron, key=lambda s: _ficha(s)["games"], default=None)
     r["currante"] = mas if mas and mas not in win else None
     peores = [(s, _ficha(s)["peor"]) for s in jugaron if _ficha(s).get("peor")]
@@ -108,10 +112,6 @@ def _titular(p, r, seed):
         return _pick(seed, "tit0", [f"DESIERTO: NADIE GANA «{t}»", "NI UNO SOLO: EL RETO SE QUEDA SIN DUEÑO",
                                     "BANCARROTA GENERAL EN LA GRIETA"])
     w = _y(s["name"] for s in win).upper()
-    if p["type"] == "bingo":
-        if win[0].get("bingoAt"):
-            return _pick(seed, "titBi", [f"¡BINGO! {w} CANTA PRIMERO", f"{w} COMPLETA EL CARTÓN", f"{w}, REY DEL BINGO"])
-        return _pick(seed, "titBn", [f"NADIE CANTA BINGO: {w} GANA A LOS PUNTOS", f"{w} GANA EL BINGO SIN BINGO"])
     if len(win) > 1:
         return _pick(seed, "titE", [f"EMPATE HISTÓRICO: {w} SE REPARTEN LA GLORIA", f"{w}, CAMPEONES A MEDIAS"])
     seg = r["segundo"]
@@ -134,10 +134,6 @@ def _subtitulo(p, r):
     if r["win"] and p["type"] == "race":
         w = r["win"][0]
         partes.append(f"{_s(w['value'])} LP en {_ficha(w).get('games', 0)} partidas")
-    elif r["win"] and p["type"] == "bingo":
-        w = r["win"][0]
-        partes.append(f"cartón completo el {_fecha(w['bingoAt'], dia_semana=False).rsplit(' de ', 1)[0]}" if w.get("bingoAt")
-                      else f"{w['value']} de 24 casillas")
     elif r["win"]:
         partes.append(r["win"][0]["label"])
     neg = sum(1 for s in st if (_lp(s) or 0) < 0)
@@ -193,8 +189,6 @@ def _cuerpo(p, r, seed):
                 "Preguntado por el secreto, se limitó a contestar «mutear a todos».",
                 "Sus junglas, según ha podido saber esta redacción, todavía no se lo creen.",
             ]))
-    if p["type"] == "bingo":
-        out += _bingo(p, r, seed)
     seg = r["segundo"]
     if seg and (seg.get("value") or 0) > 0 and p["type"] == "race":
         out.append(f"La plata es para {seg['name']} ({_s(seg['value'])} LP en {_ficha(seg).get('games', 0)} partidas), "
@@ -214,15 +208,11 @@ def _cuerpo(p, r, seed):
             out.append(f"El más trabajador fue {cur['name']}: {fc['games']} partidas y {round(fc['horas'])} horas para "
                        f"{_s(lp)} LP.")
     for g in r["fantasmas"]:
-        lp = _lp(g)
-        if lp and lp < 0:
-            out.append(f"Capítulo aparte para {g['name']}, que no jugó ni una partida y aun así perdió {abs(lp)} LP. "
-                       + _pick(seed, "fan" + g["name"], [
-                           "El decay, ese rival que nunca falla.",
-                           "Ha conseguido perder sin presentarse, algo que la ciencia aún no sabe explicar.",
-                           "Riot le cobró el alquiler de la división."]))
-        else:
-            out.append(f"{g['name']} no se presentó. Se le espera para el próximo reto, o eso dice su madre.")
+        out.append(f"Capítulo aparte para {g['name']}, que no jugó ni una partida y aun así perdió {abs(_lp(g))} LP. "
+                   + _pick(seed, "fan" + g["name"], [
+                       "El decay, ese rival que nunca falla.",
+                       "Ha conseguido perder sin presentarse, algo que la ciencia aún no sabe explicar.",
+                       "Riot le cobró el alquiler de la división."]))
     pd = r["peorDia"]
     if pd and pd[1]["lp"] <= -40:
         out.append(f"El peor día del reto lo firmó {pd[0]['name']} {_dia(pd[1]['d'])}: {_s(pd[1]['lp'])} LP en una sola "
@@ -237,57 +227,24 @@ def _cuerpo(p, r, seed):
     return out
 
 
-def _bingo(p, r, seed):
-    st = r["st"]
-    out = []
-    cantaron = [s for s in st if s.get("bingoAt")]
-    if len(cantaron) > 1:
-        out.append("Detrás cantaron bingo " + _y(f"{s['name']} ({s['label'].split('·')[-1].strip()})" for s in cantaron[1:])
-                   + ". " + _pick(seed, "biS", ["Tarde, pero cantaron.", "El premio de consolación es el orgullo, que no es poco."]))
-    if p.get("firstLine"):
-        s = next((x for x in st if x["name"] == p["firstLine"]), None)
-        if s and s.get("lineAt"):
-            out.append(f"La primera línea fue de {s['name']}, {_dia(s['lineAt'])}. "
-                       + _pick(seed, "biL", ["Lo gritó tan fuerte que se oyó en Discord.", "Se le vio venir desde la fase de líneas."]))
-    dificiles = [(s, c) for s in st for c in s.get("cells") or [] if c.get("lvl") == "d" and c.get("t")]
-    if dificiles:
-        s, c = min(dificiles, key=lambda x: x[1]["t"])
-        out.append(f"La casilla más cara del cartón cayó pronto: {c['txt'].lower()} de {s['name']} {_dia(c['t'])}.")
-    verg = [(s, sum(1 for c in s.get("cells") or [] if c.get("lvl") == "v" and c.get("t"))) for s in st]
-    verg = [v for v in verg if v[1]]
-    if verg:
-        s, n = max(verg, key=lambda v: v[1])
-        out.append(f"En el capítulo de la vergüenza, {s['name']} tachó {_num(n)} casilla{'s' if n > 1 else ''} de las que "
-                   "no se enseñan a la familia. " + _pick(seed, "biV", ["Cuentan igual, pero escuecen más.",
-                                                                       "Sumar es sumar, aunque sea así."]))
-    vacios = [s for s in st if not s.get("value")]
-    if vacios:
-        out.append(f"{_y(s['name'] for s in vacios)} no tachó ni una casilla. Se le recuerda que el bingo se juega jugando.")
-    return out
-
-
 def _despiece(p, r, seed):
     f_ = r["farolillo"]
     if not f_:
         return None
     f = _ficha(f_)
     lp = _lp(f_)
-    if not f.get("games"):
-        texto = (f"{f_['name']} cierra la tabla sin haber jugado. No ha perdido ni una partida, lo cual es técnicamente "
-                 "su mejor resultado en años.")
-    else:
-        datos = f"{_s(lp or 0)} LP, {f['wins']} victorias y {f['losses']} derrotas ({f['wr']:.0f} %)"
-        top = (f.get("top") or [None])[0]
-        champ = (f" Su campeón más usado, {top['champ']} ({top['wins']}-{top['games'] - top['wins']}), ha pedido el traspaso."
-                 if top else "")
-        baja = (f" Empezó en {_tier(f_['startLabel'])} y termina en {_tier(f_['endLabel'])}."
-                if _tier(f_["startLabel"]) != _tier(f_["endLabel"]) else "")
-        texto = (f"{f_['name']} se lleva el farolillo rojo con {datos}.{baja}{champ} "
-                 + _pick(seed, "far", [
-                     "Desde esta redacción le deseamos una pronta recuperación del elo y, sobre todo, de la dignidad.",
-                     "Su entorno pide respeto y, en la medida de lo posible, que deje de jugar ranked.",
-                     "Se baraja la posibilidad de que estuviese jugando con el monitor apagado.",
-                     "La comunidad científica estudia su caso como ejemplo de caída libre sin rozamiento."]))
+    datos = f"{_s(lp or 0)} LP, {f['wins']} victorias y {f['losses']} derrotas ({f['wr']:.0f} %)"
+    top = (f.get("top") or [None])[0]
+    champ = (f" Su campeón más usado, {top['champ']} ({top['wins']}-{top['games'] - top['wins']}), ha pedido el traspaso."
+             if top else "")
+    baja = (f" Empezó en {_tier(f_['startLabel'])} y termina en {_tier(f_['endLabel'])}."
+            if _tier(f_["startLabel"]) != _tier(f_["endLabel"]) else "")
+    texto = (f"{f_['name']} se lleva el farolillo rojo con {datos}.{baja}{champ} "
+             + _pick(seed, "far", [
+                 "Desde esta redacción le deseamos una pronta recuperación del elo y, sobre todo, de la dignidad.",
+                 "Su entorno pide respeto y, en la medida de lo posible, que deje de jugar ranked.",
+                 "Se baraja la posibilidad de que estuviese jugando con el monitor apagado.",
+                 "La comunidad científica estudia su caso como ejemplo de caída libre sin rozamiento."]))
     return {"titulo": "Farolillo rojo", "name": f_["name"], "texto": texto,
             "pie": _pick(seed, "pie", [f"{f_['name']}, en una imagen de archivo, minutos antes de pulsar «Buscar partida».",
                                        f"{f_['name']} explica a la prensa que «ha sido culpa del jungla».",
@@ -324,6 +281,8 @@ def _notas(p, r, seed):
     for s in st:
         f = _ficha(s)
         n_ = s["name"]
+        if s in r["ausentes"]:
+            continue
         if not f.get("games"):
             out.append({"name": n_, "nota": "NP", "texto": _pick(seed, "np" + n_, [
                 "No presentado. Ni a la revisión.", "Visto por última vez en el menú principal.",
@@ -382,6 +341,9 @@ def _breves(p, r, seed):
     if s and _ficha(s).get("rendiciones", 0) >= 5:
         out.append({"titulo": "Bandera blanca", "texto": f"{s['name']} perdió {_ficha(s)['rendiciones']} partidas por "
                                                          "rendición. Aquí no se juzga a nadie. Bueno, un poco sí."})
+    if r["ausentes"]:
+        out.append({"titulo": "Ausencias", "texto": f"{_y(x['name'] for x in r['ausentes'])} no "
+                                                    f"{'ha' if len(r['ausentes']) == 1 else 'han'} jugado este reto."})
     return out
 
 
@@ -424,7 +386,7 @@ def escribir(p, numero=1):
     seed = p["id"]
     r = _papeles(p)
     win = r["win"]
-    return {
+    c = {
         "periodico": "The SoloQ Times",
         "lema": "«Todas las derrotas que merecen ser publicadas»",
         "fecha": _fecha(p["to"]),
@@ -448,6 +410,10 @@ def escribir(p, numero=1):
         "anuncios": _anuncios(p, r, seed),
         "tiempo": _tiempo(p, r, seed),
     }
+    if p["type"] == "bingo":
+        from .cronica_bingo import piezas  # aquí, porque usa las utilidades de este módulo
+        c.update(piezas(p))
+    return c
 
 
 def publicar(guardado):

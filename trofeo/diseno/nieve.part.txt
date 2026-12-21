@@ -1,0 +1,29 @@
+partdown 2
+part "Nieve" {
+  material "Resin" (density: 0.00118 g/mm3)
+  color "#f4f8ff"
+  made by print
+  or made by cast, material "Plaster" (density: 0.0012 g/mm3)
+  // Montón de nieve que llena la copa y sujeta el cartón y las bolas.
+  nieve = sculpt([
+    ball([0, 0, 186], d: [101, 101, 22]),
+    ball([-38, 8, 189], d: [24, 30, 16]),
+    ball([36, 14, 190], d: [28, 30, 17]),
+    ball([14, 32, 190], d: [34, 24, 15]),
+    ball([16, -40, 187], d: [22, 14, 12]),
+    ball([-15, -40, 187], d: [20, 14, 12]),
+    cut(ball([-29, -21, 198], d: 24.6), blend: 0),
+    cut(ball([0, -26, 200], d: 24.6), blend: 0),
+    cut(ball([29, -21, 198], d: 24.6), blend: 0),
+    cut(ball([-22, 24, 199], d: 24.6), blend: 0),
+    cut(ball([20, 24, 199], d: 24.6), blend: 0)
+  ], blend: 6, detail: 0.9)
+  // Borde ajustado al interior de la copa.
+  sketch borde_plano on xy(172) { borde = circle(d: 102.6) }
+  borde = cut(borde_plano, outside: true)
+  // Ranura del cartón.
+  sketch ranura_plano on xy(172) { ranura = rect(95.6, 9.6) }
+  ranura = cut(ranura_plano, depth: 60, both: true)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

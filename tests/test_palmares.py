@@ -72,6 +72,35 @@ class TestPalmares(unittest.TestCase):
         # Siempre la misma crónica
         self.assertEqual(cronica.publicar(self.store.get_state(palmares.K_PALMARES))["palmares"][0]["cronica"], c)
 
+    def test_bingo_reparte_el_protagonismo(self):
+        """Quien no juega sale una sola vez (ni farolillo, ni nota, ni anuncio) y quienes juegan salen todos."""
+        defs = [{"id": f"bingo-{i}", "title": "Bingo", "type": "bingo", "from": "2026-11-01", "to": "2026-11-30",
+                 "players": "all"} for i in range(8)]
+        t = FROM + 86400_000
+        m = [
+            {"name": "Ana", "games": partidas(40, 30, t, "Ahri", d=0), "points": [[FROM - H, 1200], [t + 30 * H, 1400]]},
+            {"name": "Bea", "games": partidas(30, 6, t, "MissFortune", d=12), "points": [[FROM - H, 2000], [t + 40 * H, 1750]]},
+            {"name": "Dani", "games": partidas(3, 1, t, "Fizz"), "points": [[FROM - H, 900], [t + 40 * H, 910]]},
+            {"name": "Cris", "games": [], "points": [[FROM - H, 2600]]},
+        ]
+        for c in compute_challenges(defs, {"players": m}, TO + H):
+            foto = palmares.congelar(c, m)
+            texto = json.dumps(cronica.escribir(foto), ensure_ascii=False)
+            self.assertEqual(texto.count("Cris"), 1, texto)
+            self.assertNotEqual(cronica.escribir(foto)["despiece"]["name"], "Cris")
+            for n in ("Ana", "Bea", "Dani"):
+                self.assertIn(n, texto)
+            self.assertNotIn("MissFortune", texto)
+            # Con el cartón lleno (Ana lo canta) y sin que haya jugado nadie tampoco se rompe
+            for cell in foto["standings"][0]["cells"]:
+                cell["t"] = cell["t"] or t + 3 * H
+            foto["standings"][0].update(bingoAt=t + 3 * H, value=24)
+            self.assertIn("BINGO", cronica.escribir(foto)["titular"])
+            vacio = palmares.congelar({**c, "winners": [], "firstLine": None}, [])
+            for s in vacio["standings"]:
+                s["value"] = 0
+            self.assertIsNone(cronica.escribir(vacio)["despiece"])
+
     def test_sin_palmares(self):
         self.assertEqual(cronica.publicar(None), {"palmares": [], "campeon": None, "titulos": {}, "insignias": {}})
 

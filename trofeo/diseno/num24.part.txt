@@ -1,0 +1,16 @@
+partdown 2
+part "Número 24" {
+  material "Enamel" (density: 0.0025 g/mm3)
+  color "#8a2323"
+  made by cast then coat
+  or made by print, material "PLA"
+  // Molde esférico, igual que la bola.
+  sketch perfil on xz { media = path([0, -12], arc([0, 12], through: [12, 0])) }
+  bola = revolve(perfil, axis: y)
+  // Número en relieve.
+  sketch numero_plano on xz { numero = text("24", height: 9, font: bold, at: [0, -4.5], align: center) }
+  numero = extrude(numero_plano, 0.6, wrap: bola.sides)
+  // Se retira el molde: solo queda el número.
+  vaciado = cut(perfil, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

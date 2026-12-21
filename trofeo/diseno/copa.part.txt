@@ -1,0 +1,43 @@
+partdown 2
+part "Copa" {
+  material "360 brass"
+  color "#f0bd3e"
+  made by cast then grind then coat
+  or made by print(process: "SLA"), material "Resin" (density: 0.00118 g/mm3)
+  param gajos: count = 12 in 8..16 "Gajos del cuenco"
+  param giro: angle = 40 in 0..60 "Giro del cuenco"
+  // Pie torneado.
+  sketch pie_perfil on xz {
+    pie = path([0, 58], line([42, 58]), line([42, 62]), arc([38, 65], radius: 4, way: ccw), arc([12, 80], radius: 34, way: cw), line([0, 80]))
+  }
+  pie = revolve(pie_perfil, axis: y)
+  // Fuste retorcido.
+  let lobulos = formula(r, k, n, is: spline(plot(t, from: 0, to: 1 - 1 / (8 * n), count: 8 * n, at: [r * (1 + k * cos(360 deg * t * n)) * cos(360 deg * t), r * (1 + k * cos(360 deg * t * n)) * sin(360 deg * t)])))
+  sketch f0 on xy(74) { c = lobulos(13, 0.14, 6) }
+  sketch f1 on xy(83) { c = turn(lobulos(11, 0.14, 6), 24 deg) }
+  sketch f2 on xy(92) { c = turn(lobulos(10, 0.14, 6), 48 deg) }
+  sketch f3 on xy(101) { c = turn(lobulos(11, 0.14, 6), 72 deg) }
+  sketch f4 on xy(110) { c = turn(lobulos(13, 0.14, 6), 96 deg) }
+  fuste = loft([f0, f1, f2, f3, f4])
+  // Anillo que remata el pie.
+  sketch anillo_perfil on xz { anillo = path([0, 73], line([15, 73]), arc([15, 81], radius: 4.2, way: ccw), line([0, 81])) }
+  anillo = revolve(anillo_perfil, axis: y)
+  // Nudo entre el fuste y el cuenco.
+  sketch nudo_perfil on xz { nudo = path([0, 106], line([14, 106]), arc([14, 118], radius: 6.5, way: ccw), line([0, 118])) }
+  nudo = revolve(nudo_perfil, axis: y)
+  // Cuenco de gajos en espiral.
+  sketch c0 on xy(115) { c = lobulos(13, 0.03, gajos) }
+  sketch c1 on xy(123) { c = turn(lobulos(29, 0.05, gajos), giro * 0.25) }
+  sketch c2 on xy(136) { c = turn(lobulos(42, 0.045, gajos), giro * 0.5) }
+  sketch c3 on xy(152) { c = turn(lobulos(50, 0.035, gajos), giro * 0.75) }
+  sketch c4 on xy(168) { c = turn(lobulos(53, 0.02, gajos), giro) }
+  cuenco = loft([c0, c1, c2, c3, c4])
+  // Banda lisa para el nombre y labio de la copa.
+  sketch banda_perfil on xz { banda = polygon([[0, 165], [55.5, 165], [55.5, 190], [59, 192], [59, 195], [0, 195]]) }
+  banda = revolve(banda_perfil, axis: y)
+  // Interior hueco.
+  sketch hueco_perfil on xz { hueco = polygon([[0, 138], [28, 142], [42, 155], [51.5, 168], [51.5, 200], [0, 200]]) }
+  hueco = cut(hueco_perfil, axis: y)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

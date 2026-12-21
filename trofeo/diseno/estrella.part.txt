@@ -1,0 +1,17 @@
+partdown 2
+part "Estrella" {
+  material "360 brass"
+  color "#ffd24d"
+  made by cast then grind
+  or made by print, material "PLA"
+  param radio: length = 24 in 18..30 "Radio de la estrella"
+  // Estrella facetada por las dos caras.
+  sketch plano on xz { punta = polygon(plot(k, from: 0, to: 9, count: 10, at: [radio * (0.71 + 0.29 * cos(180 deg * k)) * sin(36 deg * k), 325.4 + radio * (0.71 + 0.29 * cos(180 deg * k)) * cos(36 deg * k)])) }
+  nucleo = extrude(plano, 3, both: true)
+  sketch delante on xz(1.5) { p = polygon(plot(k, from: 0, to: 9, count: 10, at: [radio * (0.71 + 0.29 * cos(180 deg * k)) * sin(36 deg * k), 325.4 + radio * (0.71 + 0.29 * cos(180 deg * k)) * cos(36 deg * k)])) }
+  cara = loft([delante], to: [0, -9, 325.4])
+  sketch atras on xz(-1.5) { p = polygon(plot(k, from: 0, to: 9, count: 10, at: [radio * (0.71 + 0.29 * cos(180 deg * k)) * sin(36 deg * k), 325.4 + radio * (0.71 + 0.29 * cos(180 deg * k)) * cos(36 deg * k)])) }
+  dorso = loft([atras], to: [0, 9, 325.4])
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

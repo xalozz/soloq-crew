@@ -28,11 +28,12 @@ function soloq(): Plugin {
       });
     },
     // Al compilar: los ficheros de la raíz y el service worker con la lista de lo que guardar sin conexión
+    // (menos el trofeo 3D, que pesa: se guarda la primera vez que se ve)
     async generateBundle(_opts, bundle) {
       for (const f of ROOT_FILES) this.emitFile({ type: 'asset', fileName: f, source: readFileSync(join(REPO, f)) });
       const files = Object.keys(bundle).filter((f) => f.startsWith('assets/'));
       const version = createHash('sha256').update(files.sort().join('\n')).digest('hex').slice(0, 12);
-      const precache = ['./', 'viewport.js', 'data/data.json', 'manifest.webmanifest', 'favicon.svg', 'apple-touch-icon.png', ...files];
+      const precache = ['./', 'viewport.js', 'data/data.json', 'manifest.webmanifest', 'favicon.svg', 'apple-touch-icon.png', ...files.filter((f) => !f.includes('/trofeo'))];
       const src = readFileSync(join(WEB, 'sw', 'sw.ts'), 'utf8');
       const out = await transformWithEsbuild(src, 'sw.ts', {
         loader: 'ts', format: 'esm', target: 'es2020',

@@ -1,0 +1,16 @@
+partdown 2
+part "Placa" {
+  material "360 brass"
+  color "#e6b43c"
+  made by machine then engrave
+  or made by laser, material "360 brass"
+  // Placa dorada al frente de la peana.
+  sketch placa_plano on xz(58) { contorno = rect(94, 28, center: [0, 31], corner: 3) }
+  placa = extrude(placa_plano, 2)
+  borde = chamfer(edges(placa.front, placa.sides), 0.8)
+  // Listón dorado que rodea la peana.
+  sketch liston_plano on xy(12) { liston = rect(120, 120, corner: 10) - rect(116, 116, corner: 8) }
+  liston = extrude(liston_plano, 3)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

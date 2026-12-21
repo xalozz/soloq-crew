@@ -1,0 +1,23 @@
+partdown 2
+part "Casillas rojas" {
+  material "Enamel" (density: 0.0025 g/mm3)
+  color "#c8323c"
+  made by cast then coat
+  or made by print, material "PLA"
+  // Casillas alternas de esmalte.
+  sketch plano on xz(2.5) {
+    casillas = repeat(rect(15, 15, corner: 1.7), at: [[-34, 278], [0, 278], [34, 278], [-17, 261], [17, 261], [-34, 244], [34, 244], [-17, 227], [17, 227], [-34, 210], [0, 210], [34, 210]])
+  }
+  casillas = extrude(plano, 2.6)
+  // Letras de la cabecera, una por columna.
+  sketch letras_plano on xz(4.6) {
+    b = text("B", height: 9.5, font: bold, at: [-34, 290.8], align: center)
+    i = text("I", height: 9.5, font: bold, at: [-17, 290.8], align: center)
+    n = text("N", height: 9.5, font: bold, at: [0, 290.8], align: center)
+    g = text("G", height: 9.5, font: bold, at: [17, 290.8], align: center)
+    q = text("O", height: 9.5, font: bold, at: [34, 290.8], align: center)
+  }
+  letras = extrude(letras_plano, 1.4)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

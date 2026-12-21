@@ -1,0 +1,11 @@
+partdown 2
+part "Bola 24" {
+  material "Resin" (density: 0.00118 g/mm3)
+  color "#f6efdf"
+  made by print
+  or made by cast
+  // Bola de bingo.
+  sketch perfil on xz { media = path([0, -12], arc([0, 12], through: [12, 0])) }
+  bola = revolve(perfil, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Cabecera" {
+  material "Enamel" (density: 0.0025 g/mm3)
+  color "#f6efdf"
+  made by cast then coat
+  or made by print, material "PLA"
+  // Fondo claro para que se lea BINGO.
+  sketch plano on xz(2.5) { fondo = rect(83, 14, center: [0, 295.5], corner: 1.7) }
+  fondo = extrude(plano, 2.1)
+  // Casilla central, la libre.
+  sketch libre_plano on xz(2.5) { libre = rect(15, 15, center: [0, 244], corner: 1.7) }
+  libre = extrude(libre_plano, 2.6)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

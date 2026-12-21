@@ -1,0 +1,20 @@
+partdown 2
+part "Peana" {
+  material "Green marble" (density: 0.0027 g/mm3)
+  color "#1f6b50"
+  made by machine then grind
+  or made by print, material "PLA"
+  param ancho: length = 116 in 100..130 "Ancho de la peana"
+  // Zócalo que da estabilidad.
+  sketch zocalo_plano on xy { contorno = rect(ancho + 26, ancho + 26, corner: 12) }
+  zocalo = extrude(zocalo_plano, 12)
+  // Cuerpo donde va la placa.
+  sketch cuerpo_plano on xy(12) { contorno = rect(ancho, ancho, corner: 8) }
+  cuerpo = extrude(cuerpo_plano, 38)
+  // Cornisa que recoge la copa.
+  sketch cornisa_plano on xy(50) { contorno = rect(ancho + 12, ancho + 12, corner: 10) }
+  cornisa = extrude(cornisa_plano, 8)
+  biseles = chamfer(edges(zocalo.top, zocalo.sides) + edges(cornisa.top, cornisa.sides) + edges(cornisa.bottom, cornisa.sides), 3)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

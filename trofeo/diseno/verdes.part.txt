@@ -1,0 +1,17 @@
+partdown 2
+part "Casillas verdes" {
+  material "Enamel" (density: 0.0025 g/mm3)
+  color "#2f9a63"
+  made by cast then coat
+  or made by print, material "PLA"
+  // Casillas alternas de esmalte.
+  sketch plano on xz(2.5) {
+    casillas = repeat(rect(15, 15, corner: 1.7), at: [[-17, 278], [17, 278], [-34, 261], [0, 261], [34, 261], [-17, 244], [17, 244], [-34, 227], [0, 227], [34, 227], [-17, 210], [17, 210]])
+  }
+  casillas = extrude(plano, 2.6)
+  // Panel de la cara de atrás.
+  sketch panel_plano on xz(-4.6) { panel = rect(83, 100, center: [0, 252], corner: 2.7) }
+  panel = extrude(panel_plano, 2.1)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

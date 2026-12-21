@@ -1,0 +1,23 @@
+partdown 2
+part "Letras" {
+  material "Enamel" (density: 0.0025 g/mm3)
+  color "#8a2323"
+  made by cast then coat
+  or made by print, material "PLA"
+  // Nombre del grupo, curvado sobre la banda de la copa.
+  sketch molde_perfil on xz { molde = rect(55.5, 26, center: [27.75, 178]) }
+  molde = revolve(molde_perfil, axis: y)
+  sketch nombre on xz { nombre = text("SOLOQ CREW", height: 10, font: bold, at: [0, 173], align: center) }
+  relieve = extrude(nombre, 1, wrap: molde.sides.near([0, -55.5, 178]))
+  // Se retira el molde: solo quedan las letras.
+  sketch vaciado_perfil on xz { vaciado = rect(55.5, 40, center: [27.75, 178]) }
+  vaciado = cut(vaciado_perfil, axis: y)
+  // Textos en relieve.
+  sketch textos on xz(60) {
+    titulo = text("BINGO NAVIDEÑO", height: 7, font: bold, at: [0, 33], align: center)
+    pie = text("CAMPEÓN · 2026", height: 5, font: sans, at: [0, 22.5], align: center)
+  }
+  letras = extrude(textos, 0.8)
+  // Común a todas las piezas: el centro del suelo.
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
