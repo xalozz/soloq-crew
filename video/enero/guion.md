@@ -34,8 +34,7 @@ Datos a 21 de diciembre: 6.483 partidas = 3.251 victorias + 3.232 derrotas de la
 según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
 
 ## Por dónde seguimos (22 de diciembre de 2026)
-- Primera versión montada: `video/out/enero-previa.mp4` (voz local de prueba y efectos, sin música). Para verla con la música: `python video/enero/ver.py` y
-  abrir http://localhost:8124/enero/ver.html (la música suena desde YouTube, sincronizada).
+- Versión con música: `video/out/enero-v1.mp4` (1080p) y `enero-v1-whatsapp.mp4` (720p). Voz local de prueba. La pista la aportó Álvaro: `video/out/musica/enero.mp3`.
 - Rehacerla: `cd video/enero && node render.cjs trailer video`, renombrar `out/trailer-mudo.mp4` a `out/enero-mudo.mp4`, y
-  `python enero/sonido.py out/enero-voz out/enero-sonido.wav`. Las frases locales salen de `voz_local.py`.
-- Falta: opinión de Álvaro, las frases con Arconte (unos 250 créditos por ronda), el audio de la pista en `video/out/musica/` y cerrar las reglas del reto.
+  `python enero/sonido.py out/enero-voz out/enero-mezcla.wav out/musica/enero.wav` (baja la música cuando habla la voz). Las frases locales salen de `voz_local.py`.
+- Falta: opinión de Álvaro, las frases con Arconte (unos 250 créditos por ronda) y cerrar las reglas del reto.

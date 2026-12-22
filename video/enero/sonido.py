@@ -1,4 +1,4 @@
-"""Voz y efectos del tráiler, sin música (la pone la pista instrumental). Uso: python sonido.py <carpeta de voces> <salida.wav>"""
+"""Sonido del tráiler. Uso: python sonido.py <carpeta de voces> <salida.wav> [musica.wav a 48 kHz]  (con música, la baja mientras habla la voz)"""
 import sys
 from pathlib import Path
 
@@ -31,4 +31,14 @@ for f in sorted(Path(sys.argv[1]).glob("*.wav")):
     k = f.name[:2]; print(k, round(CUANDO[k] + len(x) / SR, 1)); pon(voz, x, CUANDO[k], .45 if k == "12" else .75)
 r = T(1.6); sala = lambda: F(rng.standard_normal(len(r)), 3500, "low") * np.exp(-r * 3.4)
 y = np.stack([fx * .55 + voz + .03 * fftconvolve(voz + fx * .3, sala())[:N] for _ in range(2)], 1); y = np.tanh(y)
+if len(sys.argv) > 3:
+    sr, m = wavfile.read(sys.argv[3]); assert sr == SR and m.ndim == 2, "la música, a 48 kHz y en estéreo"
+    m = m[:N] / 32768; m = np.pad(m, ((0, N - len(m)), (0, 0)))
+    habla = np.zeros(N)  # 1 mientras hay voz, con entrada y salida suaves
+    for i in np.flatnonzero(np.abs(voz[::480]) > .01): habla[max(0, i * 480 - 9600):i * 480 + 19200] = 1
+    w = np.hanning(14400); habla = np.clip(fftconvolve(habla, w / w.sum(), "same"), 0, 1)
+    fuerte = np.interp(t, [0, 40, 41, 80, 84, 112, 112.5, 132], [0, 0, 1, 1, 2, 2, 0, 0])  # con la orquesta hay que bajar más
+    baja = 10 ** (-(3 + 7 * fuerte) * habla / 20)
+    y = .85 * m * baja[:, None] + np.stack([fx * .3 + voz * (.8 + .25 * fuerte) + .03 * fftconvolve(voz, sala())[:N] for _ in range(2)], 1); y = np.where(np.abs(y) > .8, np.sign(y) * (.8 + .2 * np.tanh((np.abs(y) - .8) / .2)), y)
+    for b, a in ((42.9, 45), (51.3, 53), (87.3, 88.5), (101, 102.5)): i, j = int(b * SR), int(a * SR); v = lambda q: 20 * np.log10(np.sqrt((q[i:j] ** 2).mean()) + 1e-9); print(b, "voz", round(v(voz * (.8 + .25 * fuerte)), 1), "música", round(v(.85 * m[:, 0] * baja), 1))
 wavfile.write(sys.argv[2], SR, (y / np.abs(y).max() * .85 * 32767).astype(np.int16))
