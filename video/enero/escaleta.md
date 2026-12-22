@@ -22,7 +22,7 @@ Es el tráiler entero: en el vídeo oficial, desde 2:20 solo hay una pantalla de
 | 0:24-0:40 | La cola parada en 00:00; contador que sube hasta 6.483 | «Demasiadas fiestas... para tan poca SoloQ. Pero esta season... lo hemos dado todo.» · 6.483 partidas |
 | 0:40-0:56 | Nacho: la curva sube, Diamante a pantalla completa... y cae | «Algunos tocaron el cielo... y se cayeron de él.» |
 | 0:56-1:06 | Ráfaga de campeones de todos | (nada: manda la música) |
-| 1:06-1:18 | Teyeno, Master. Fede, de Plata a Platino | «Master. 400 LP» · «Platino, por fin» |
+| 1:06-1:18 | Teyeno, Master. Fede, de Plata a Platino | «Master. 785 LP» · «Platino, por fin» |
 | 1:18-1:28 | Segunda ráfaga: kills, muertes, derrotas | (nada) |
 | 1:28-1:52 | xPATQ, Álvaro, Borja, xPeris y Morgan; al final, todos los emblemas a la vez | «Otros... lo intentaron.» |
 | 1:52-1:54 | Negro. Se rompen todos los emblemas | (silencio) |
@@ -33,7 +33,7 @@ Es el tráiler entero: en el vídeo oficial, desde 2:20 solo hay una pantalla de
 - 6.483: suma de victorias y derrotas de las ocho cuentas principales esta temporada, a 21 de diciembre.
 - Nacho: pico de Diamante IV 93 LP el 18 de octubre; hoy Esmeralda IV. Fede: Plata II el 29 de septiembre, pico de Platino IV 46 LP.
 - xPATQ: pico de Esmeralda I 54 LP. Álvaro: Esmeralda II 82. Borja: Platino II 82. xPeris: Esmeralda II 4. Morgan: Platino III 56.
-- La web solo guarda LP desde el 29 de septiembre: los picos anteriores no constan. El Master 400 y pico de Teyeno lo dice Álvaro (en la web, 2 LP).
+- La web solo guarda LP desde el 29 de septiembre: los picos anteriores no constan. El pico de Teyeno, Master 785 LP, sale de OP.GG (en la web, 2 LP).
 
 ## Música y permisos
 - El tráiler oficial lleva diálogos encima: hace falta una versión instrumental de la misma duración. El archivo lo pone Álvaro en

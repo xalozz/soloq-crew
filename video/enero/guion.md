@@ -16,7 +16,7 @@ en la toma 2 sonó «sisón» y no vale. «Hierro cuatro» va susurrado (`[whisp
 | 0:46 | Crece | Emblema de Diamante a toda pantalla | | Diamante |
 | 0:50 | Crece | La curva se desploma | «...y se cayeron de él.» | Esmeralda IV |
 | 0:56,5 | Ráfaga | Los campeones de los ocho, un corte por golpe | | |
-| 1:04,7 | Se abre | Teyeno con Cho'Gath y el emblema de Master | | Master. 400 LP |
+| 1:04,7 | Se abre | Teyeno con Cho'Gath y el emblema de Master | | Master. 785 LP |
 | 1:11 | Se abre | Fede con Heimerdinger: de Plata a Platino | | Platino, por fin |
 | 1:18 | Ráfaga | Números de toda la season | | 3.251 victorias · 3.232 derrotas · Balance: +19 |
 | 1:26,6 | Emotiva | xPATQ, Álvaro, Borja, xPeris y Morgan, uno a uno | «Otros...» | A 46 LP de Diamante · Esmeralda II · 1.316 partidas y sin Esmeralda · De Esmeralda a Platino · Platino, con Fizz |
@@ -30,13 +30,12 @@ en la toma 2 sonó «sisón» y no vale. «Hierro cuatro» va susurrado (`[whisp
 
 En total habla unos 25 segundos de los 132. El resto es música e imagen.
 
-Datos a 21 de diciembre: 6.483 partidas = 3.251 victorias + 3.232 derrotas de las ocho cuentas principales. El Master 400 de Teyeno lo dice Álvaro; en la web
-no consta.
+Datos a 21 de diciembre: 6.483 partidas = 3.251 victorias + 3.232 derrotas de las ocho cuentas principales. El Master 785 de Teyeno es su pico
+según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
 
 ## Por dónde seguimos (22 de diciembre de 2026)
 - Primera versión montada: `video/out/enero-previa.mp4` (voz local de prueba y efectos, sin música). Para verla con la música: `python video/enero/ver.py` y
   abrir http://localhost:8124/enero/ver.html (la música suena desde YouTube, sincronizada).
 - Rehacerla: `cd video/enero && node render.cjs trailer video`, renombrar `out/trailer-mudo.mp4` a `out/enero-mudo.mp4`, y
   `python enero/sonido.py out/enero-voz out/enero-sonido.wav`. Las frases locales salen de `voz_local.py`.
-- Ya corregido en el código pero sin renderizar: el contador llega antes a 6.483, para que dé tiempo a leerlo.
 - Falta: opinión de Álvaro, las frases con Arconte (unos 250 créditos por ronda), el audio de la pista en `video/out/musica/` y cerrar las reglas del reto.
