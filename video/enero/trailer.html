@@ -33,11 +33,10 @@ const R3=['Briar_0','Chogath_0','Heimerdinger_0','Alistar_0','Aphelios_0','Galio
 // la última ráfaga se acelera: de 0,9 s por plano a 0,18
 const C3=[];for(let t=CIMA,d=.9;t<CORTE;t+=d,d=Math.max(.18,d*.9))C3.push(t);
 const IM={};let LP;const NAC=[];
-window.prepara=async()=>{window.MUNDO=await import('./mundo.js');await document.fonts.load('600 40px Cinzel','Áñ');await MUNDO.crea(document.createElement('canvas'));const cs=new Set([...R1,...R2.map(r=>r[0]),...CINCO.map(c=>c[1]),...R3]),p=[];
- for(const c of cs){const d=document.createElement('div');d.className='im';const i=new Image();i.src=`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c}.jpg`;d.appendChild(i);$('spl').appendChild(d);IM[c]=d;p.push(i.decode())}
+window.prepara=async()=>{await Promise.all([600,900].map(w=>document.fonts.load(w+' 40px Cinzel','Áñ')));LP=await(await fetch('lp.json')).json();const h=LP.ArNOOBal,pico=h.indexOf(Math.max(...h));NAC.push(h.slice(0,pico+1),h.slice(pico));
+ window.MUNDO=await import('./mundo.js');await MUNDO.crea(document.createElement('canvas'),NAC);window.CENTRO=await import('./centro.js');await CENTRO.crea('/out/capas/');const p=[];
  window.G=[];for(const u of[...GENTE.map(g=>cdn+g[1]+'.png'),...['iron','silver','platinum','emerald','diamond','master'].map(r=>`img/${r}.png`)]){const i=new Image();i.src=u;p.push(i.decode());G.push(i)}
- LP=await(await fetch('lp.json')).json();const h=LP.ArNOOBal,pico=h.indexOf(Math.max(...h));NAC.push(h.slice(0,pico+1),h.slice(pico));
- const q=document.createElement('canvas');q.width=960;q.height=540;const k=q.getContext('2d'),d=k.createImageData(960,540);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=H(i,1)*255;d.data[i+3]=255}k.putImageData(d,0,0);window.RUIDO=q;
+  const q=document.createElement('canvas');q.width=960;q.height=540;const k=q.getContext('2d'),d=k.createImageData(960,540);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=H(i,1)*255;d.data[i+3]=255}k.putImageData(d,0,0);window.RUIDO=q;
  await Promise.all(p);await Promise.all(['500 40px Cinzel','600 40px Cinzel','900 40px Cinzel'].map(f=>document.fonts.load(f,'ÁÑáñ')));if(!document.fonts.check('900 40px Cinzel'))throw Error('sin Cinzel');await document.fonts.ready};
 // un plano: ilustración con movimiento de cámara lento. frio = cuánto se enfría el color
 function plano(c,t,a,d,{o=1,clip='',dx=0,dy=0,z0=1.04,z1=1.16,i=0,frio=.35,luz=.85,golpe=.12}={}){const e=IM[c],u=L(t,a,a+d);e.style.display='block';e.style.opacity=o;e.style.clipPath=clip;e.style.zIndex=1;
@@ -51,31 +50,19 @@ const curva=(P,m,x0,y0,w,h,lo,hi,col)=>{const X=i=>x0+i/(P.length-1)*w,Y=v=>y0+h
 const num=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
 window.pinta=t=>{for(const c in IM)IM[c].style.display='none';let h='',tab='',golpes=[],nieve=.5,frio=0;
  // 1. El mundo 3D: arranque, título y final (los planos y la cámara están en mundo.js)
- const en3d=MUNDO.activo(t);$('tres').style.display=en3d?'block':'none';if(en3d){MUNDO.pinta(t,$('tres').getContext('2d'),window.MUESTRAS??(t<12.1?16:t<17.3||t>119?10:8));nieve=0;$('tres').style.opacity=t<41?L(t,3.6,7.4):1}
+ const en3d=MUNDO.activo(t)||CENTRO.activo(t);$('tres').style.display=en3d?'block':'none';if(en3d&&CENTRO.activo(t)){nieve=0;$('tres').style.opacity=1;CENTRO.pinta(t,$('tres').getContext('2d'),window.MUESTRAS??10)}else if(en3d){MUNDO.pinta(t,$('tres').getContext('2d'),window.MUESTRAS??(t<12.1||t>45&&t<65.1?16:t<17.3||t>119?10:8));nieve=0;$('tres').style.opacity=t<41?L(t,3.6,7.4):1}
  h+=T('SoloQ Crew',500,40,vis(t,1.2,5.2,1),`letter-spacing:${mix(.5,.72,L(t,1.2,5.2))}em;font-weight:500`);
  {const o=vis(t,29.3,33.3,.7,.5);if(o>0)h+=T(num(1+6482*(1-(1-L(t,29.3,31.4))**3)),265,150,o,`font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.04em`)+T('partidas',445,38,o,'letter-spacing:.6em;font-weight:500')}
- // 3. Nacho: arriba y abajo, con su curva real
- if(t>=ORQ&&t<RAF1){golpes.push([ORQ,34],[46.1,20],[50.1,14]);const cae=t>=50.1;plano(cae?'Briar_0':'Diana_0',t,cae?50.1:ORQ,cae?RAF1-50.1:9.55,{i:+cae,dx:cae?230:110,luz:cae?.62:.95,frio:cae?.9:.3,z1:1.14});
-  const m=t<50.1?es(L(t,ORQ+.7,46.4))*(NAC[0].length-1):0;tab+=`<div style="inset:0;background:linear-gradient(90deg,#03060be8,#03060b80 55%,transparent)"></div>`;
-  if(!cae){tab+=curva(NAC[0],m,140,250,900,520,1850,2520,'#7fd0ff');const e=L(t,46.05,46.25);h+=T('ArNOOBal',800,84,L(t,ORQ+.2,ORQ+.6)*(1-L(t,45.9,46.1)),'')+(e?emb('diamond',960,mix(300,270,L(t,46,50)),mix(620,720,L(t,46,50))*(1+.5*Math.exp(-(t-46.05)*8)),`opacity:${e};filter:drop-shadow(0 0 60px #4aa8ff)`)+T('Diamante',790,84,e,'letter-spacing:.14em','hielo'):'')}
-  else{const u=L(t,50.4,54.6);tab+=curva(NAC[1],u*(NAC[1].length-1),140,230,1300,560,1850,2520,'#ff7a6a');const e=L(t,54.3,54.7);h+=emb('emerald',1500,560,330,`opacity:${e*.95};filter:grayscale(.4)`)+T('Esmeralda IV',830,54,e,'letter-spacing:.1em;left:1060px')}}
- // 4. Primera ráfaga
- if(t>=RAF1&&t<TEY){const p=(TEY-RAF1)/R1.length,i=Math.floor((t-RAF1)/p),a=RAF1+i*p;plano(R1[i],t,a,p,{i,z0:1.12,z1:1.2,luz:.95,frio:.2});for(let j=0;j<=i;j++)golpes.push([RAF1+j*p,j%4?7:15])}
- // 5. Teyeno y Fede
- if(t>=TEY&&t<FEDE){golpes.push([TEY,24]);plano('Chogath_0',t,TEY,FEDE-TEY,{dx:200,z1:1.17,frio:.15,luz:.8});const e=L(t,TEY+1.6,TEY+1.9);if(e)golpes.push([TEY+1.6,14]);h+=T('Teyeno tuniña',780,96,L(t,TEY+.2,TEY+.7))+emb('master',480,330,520*(1+.4*Math.exp(-(t-TEY-1.6)*8)),`opacity:${e};filter:drop-shadow(0 0 60px #b04aff)`)+T('Master. 785 LP',890,38,L(t,TEY+2,TEY+2.4),'letter-spacing:.2em')}
- if(t>=FEDE&&t<RAF2){golpes.push([FEDE,18]);plano('Heimerdinger_0',t,FEDE,RAF2-FEDE,{i:1,dx:130,z1:1.12,frio:.1,luz:.8});const u=L(t,FEDE+2.4,FEDE+2.6);if(u)golpes.push([FEDE+2.4,18]);h+=T('FesAo 11',780,96,L(t,FEDE+.2,FEDE+.7))+emb('silver',470,350,420,`opacity:${L(t,FEDE+.6,FEDE+1)*(1-u)}`)+emb('platinum',470,320,500*(1+.5*Math.exp(-(t-FEDE-2.4)*8)),`opacity:${u};filter:drop-shadow(0 0 60px #39e0c0)`)+T('Platino, por fin',890,38,L(t,FEDE+2.7,FEDE+3.1),'letter-spacing:.2em')}
- // 6. Los números de la season
- if(t>=RAF2&&t<OTROS){const p=(OTROS-RAF2)/R2.length,i=Math.floor((t-RAF2)/p);plano(R2[i][0],t,RAF2+i*p,p,{i,z0:1.08,z1:1.18,luz:R2[i][1]?.55:.95,frio:.35});for(let j=0;j<=i;j++)golpes.push([RAF2+j*p,R2[j][1]?16:9]);if(R2[i][1])h+=T(R2[i][1],i===7?360:460,i===7?300:150,1,`transform:scale(${1+.25*Math.exp(-(t-RAF2-i*p)*10)})`,'hielo')}
- // 7. Los demás
- CINCO.forEach(([n,c,r,x],i)=>{const a=cinco(i),z=cinco(i+1);if(t<a||t>=z)return;golpes.push([a,12]);plano(c,t,a,z-a,{i,dx:[200,180,130,220,-150][i],z1:1.13,frio:.6,luz:.72,golpe:.06});h+=emb(r,400,420,330,`opacity:${L(t,a+.3,a+.8)}`)+T(n,770,n.length>12?78:92,L(t,a+.1,a+.5))+T(x,885,38,L(t,a+.8,a+1.2),'letter-spacing:.12em')});
- if(t>=JUNTOS&&t<CIMA)CINCO.forEach(([,c],i)=>tab+=`<div style="inset:0;filter:saturate(.45) brightness(.75)">${panel(c,i*385,380,[.6,.56,.65,.53,.83][i],L(t,JUNTOS+i*.14,JUNTOS+i*.14+.25),L(t,JUNTOS,CIMA))}</div>`);
- // 8. Lo más alto: la ráfaga que se acelera
- if(t>=CIMA&&t<CORTE){let i=C3.findLastIndex(a=>t>=a);const a=C3[i],z=C3[i+1]??CORTE;plano(R3[i%R3.length],t,a,z-a,{i,z0:1.1,z1:1.2,luz:.8,frio:.25});C3.slice(0,i+1).forEach((x,j)=>golpes.push([x,j%2?8:14]));
-  [['Nuevos objetivos',CIMA,CIMA+2.8],['Nuevas metas',CIMA+2.8,CIMA+5.6],['Nuevos retos',CIMA+5.6,CORTE]].forEach(([x,b,c])=>h+=T(x,450,140,t>=b&&t<c?1:0,`letter-spacing:${mix(.02,.08,L(t,b,c))}em;transform:scale(${1+.2*Math.exp(-(t-b)*9)})`,'hielo'))}
- // 9. Corte: los emblemas se rompen y caen
- if(t>=CORTE&&t<TITULO){nieve=0;const v=t-CORTE,E=['diamond','master','platinum','emerald','emerald','platinum','platinum','platinum'];E.forEach((r,i)=>{for(let k=0;k<4;k++){const x=270+i*197+(k%2?1:-1)*v*(30+H(i*4+k,3)*70),y=440+v*v*(90+H(i*4+k,5)*120)+(k>1?v*30:-v*25),g=(H(i*4+k,7)-.5)*v*110;tab+=emb(r,x,y,180,`clip-path:${['polygon(0 0,52% 0,45% 55%,0 48%)','polygon(52% 0,100% 0,100% 45%,45% 55%)','polygon(0 48%,45% 55%,50% 100%,0 100%)','polygon(45% 55%,100% 45%,100% 100%,50% 100%)'][k]};transform:rotate(${g}deg);opacity:${.9*(1-L(v,1.3,2.5))};filter:grayscale(${L(v,0,1)}) brightness(${mix(1.3,.5,L(v,0,1.4))})`)}})}
+ // 2. Rótulos de la parte central. Los tiempos son los golpes de la canción (ver centro.js y mundo.js)
+ const K=CENTRO.T;
+ h+=T('ArNOOBal',790,96,vis(t,45.6,49,.6),`letter-spacing:${mix(.05,.09,L(t,45.6,49))}em`)+T('Diamante',800,110,vis(t,57.4,60.8,.25,.5),`letter-spacing:${mix(.10,.2,L(t,57.4,61))}em`,'hielo')+T('Esmeralda IV',800,64,vis(t,66.1,68.9,.6,.4),'letter-spacing:.12em');
+ h+=T('Teyeno tuniña',745,100,vis(t,K.TEY2+.25,K.FEDE,.3,.01),`letter-spacing:${mix(.02,.07,L(t,K.TEY2,K.FEDE))}em`)+T('Master. 785 LP',866,38,vis(t,K.TEY2+1.02,K.FEDE,.3,.01),'letter-spacing:.2em');
+ h+=T('FesAo 11',745,100,vis(t,K.FEDE+.3,K.CINCO,.4,.01),`letter-spacing:${mix(.02,.07,L(t,K.FEDE,K.CINCO))}em`)+T('Platino, por fin',866,38,vis(t,K.FEDE2+.3,K.CINCO,.25,.01),'letter-spacing:.2em');
+ CINCO.forEach(([n,,,x],i)=>{const a=CENTRO.cinco(i),z=CENTRO.cinco(i+1);if(t<a||t>=z)return;h+=T(n,750,n.length>12?78:92,L(t,a+.08,a+.3),`letter-spacing:${mix(.02,.06,L(t,a,z))}em`)+T(x,862,38,L(t,a+.15,a+.35),'letter-spacing:.12em')});
+ if(t>=K.CIMA&&t<K.CORTE)[['Nuevos objetivos',K.CIMA,107.23],['Nuevas metas',107.23,109.23],['Nuevos retos',109.23,K.CORTE]].forEach(([x,b,c])=>h+=T(x,450,140,t>=b&&t<c?1:0,`letter-spacing:${mix(.02,.08,L(t,b,c))}em;transform:scale(${1+.2*Math.exp(-(t-b)*9)})`,'hielo'));
+ if(t>40)for(const[a,k]of[[40.6,24],[57.07,26],[65.09,30],[73.1,30],[77.07,8],[79.05,14],[81.06,12],[83.03,9],[85.02,11],[87.03,9],[89.05,12],[93.13,26],[101.24,16],[102.24,16],[103.24,16],[104.24,22],[105.23,14],[107.23,12],[109.23,12],[K.CORTE,20]])if(t>=a&&t<a+3)golpes.push([a,k]);
  // 10. Título
- if(t>=TITULO&&t<CUESTA+.3){golpes.push([TITULO,34]);const v=t-TITULO,o=1-L(t,CUESTA-.7,CUESTA+.2);nieve=0;h+=T('La cuesta de enero',400,164,o*L(v,0,.06),`transform:scale(${1+.35*Math.exp(-v*7)+v*.012})`,'hielo')+T('El despertar del nuevo año',640,44,o*L(v,1.1,1.7),`letter-spacing:${mix(.16,.22,L(v,1,4))}em;font-weight:500`)}
+ if(t>=TITULO&&t<CUESTA+.3){golpes.push([TITULO,30]);const v=t-TITULO,o=1-L(t,CUESTA-.7,CUESTA+.2);nieve=0;h+=T('La cuesta de enero',400,164,o*L(v,0,.06),`transform:scale(${1+.35*Math.exp(-v*7)+v*.012})`,'hielo')+T('El despertar del nuevo año',640,44,o*L(v,1.1,1.7),`letter-spacing:${mix(.16,.22,L(v,1,4))}em;font-weight:500`)}
  // 11. Al pie de la cuesta
  if(t>=CUESTA){const v=t-CUESTA;nieve=0;
   h+=T('7 de enero',770,84,L(v,9.1,9.8),'letter-spacing:.14em;right:980px')
@@ -84,9 +71,7 @@ window.pinta=t=>{for(const c in IM)IM[c].style.display='none';let h='',tab='',go
  // nieve en tres capas
  const g=$('fx').getContext('2d');g.clearRect(0,0,1920,1080);g.fillStyle='#fff';const den=nieve*L(t,.3,4);
  for(let i=0;i<420;i++){if(H(i,79)>den)continue;const r=.8+H(i,71)**2*4.4,x=((H(i,72)*2100-t*(24+r*26)+Math.sin(t*.9+i)*24)%2100+2100)%2100-90,y=(H(i,74)*1150+t*(34+r*30))%1150-30;g.globalAlpha=.2+H(i,75)*.55;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
- // chispas de hielo en los golpes fuertes
- g.lineCap='round';golpes.forEach(([a,k],j)=>{const e=t-a;if(e<0||e>1.3||k<18)return;for(let i=0;i<k*5;i++){const an=H(i,31+j)*6.283,v=(300+H(i,32+j)**2*1900)*(k/20),d=v*(1-Math.exp(-e*2.6))*.6,x=960+Math.cos(an)*d,y=520+Math.sin(an)*d*.7+200*e*e,l=v*Math.exp(-e*2.6)*.035+2;g.globalAlpha=(1-e/1.3)**1.5;g.strokeStyle=H(i,33)>.4?'#d6efff':'#8cc8ff';g.lineWidth=1+H(i,35)*2.6;g.beginPath();g.moveTo(x,y);g.lineTo(x-Math.cos(an)*l,y-Math.sin(an)*l*.7);g.stroke()}});g.globalAlpha=1;
- let x=0,y=0,f=0;for(const[a,k]of golpes)if(t>=a){const e=Math.exp(-(t-a)*7)*k*.6;x+=Math.sin((t-a)*67)*e;y+=Math.cos((t-a)*79)*e*.7;f=Math.max(f,Math.exp(-(t-a)*12)*k/40)}
- $('mundo').style.transform=`translate(${x}px,${y}px)`;$('flash').style.opacity=f*.7;
+ let x=0,y=0,f=0;for(const[a,k]of golpes)if(t>=a){const e=Math.exp(-(t-a)*7)*k*.6;x+=Math.sin((t-a)*67)*e;y+=Math.cos((t-a)*79)*e*.7;f=Math.max(f,Math.exp(-(t-a)*16)*k/40)}
+ $('mundo').style.transform=`translate(${x}px,${y}px) scale(1.022)`;$('flash').style.opacity=f*.22;
  const n=$('gr').getContext('2d'),fr=Math.round(t*30);n.drawImage(RUIDO,-H(fr,1)*400,-H(fr,2)*300,2400,1400);$('s').style.opacity=1-L(t,DUR-1.6,DUR-.2)};
 </script></body></html>

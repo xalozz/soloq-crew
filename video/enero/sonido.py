@@ -1,51 +1,56 @@
-"""Sonido del tráiler. Uso: python sonido.py <carpeta de voces> <salida.wav> [musica.wav a 48 kHz]  (con música, la baja mientras habla la voz)"""
+"""Mezcla del tráiler: la música a volumen constante, la voz seca (sin eco) y muy pocos efectos.
+Uso: python sonido.py <carpeta de voces> <salida.wav> <música.wav> [carpeta de efectos]
+Efectos (de ElevenLabs): hielo.wav, golpe.wav, viento.wav, fuego.wav. Si falta alguno, ese sonido no suena."""
 import sys
 from pathlib import Path
 
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
+from scipy.signal import butter, resample_poly, sosfiltfilt
 
 SR, DUR = 48000, 132
-rng = np.random.default_rng(7); N = SR * DUR; fx = np.zeros(N); voz = np.zeros(N)
-T = lambda d: np.arange(int(d * SR)) / SR
-F = lambda x, f, tipo: sosfilt(butter(2, f, tipo, fs=SR, output="sos"), x)
-def pon(b, s, t, g): i = int(t * SR); s = s[:N - i]; b[i:i + len(s)] += s * g
-def impacto(d=2.5):
-    t = T(d); return np.tanh(1.7 * (np.sin(2 * np.pi * np.cumsum(30 + 70 * np.exp(-t * 8)) / SR) * np.exp(-t * 2) + .5 * F(rng.standard_normal(len(t)), 450, "low") * np.exp(-t * 8)))
-def subida(d): t = T(d); return F(rng.standard_normal(len(t)), [500, 7000], "band") * (t / d) ** 3.5
-def cristal(d=1.6):  # hielo que se rompe: muchos timbres agudos cortos
-    x = np.zeros(int(d * SR)); t = T(.35)
-    for _ in range(46):
-        i = int(rng.random() ** 2 * (d - .4) * SR); x[i:i + len(t)] += np.sin(2 * np.pi * rng.uniform(1800, 8200) * t) * np.exp(-t * rng.uniform(12, 40)) * rng.uniform(.2, 1)
-    return x / np.abs(x).max()
-t = T(DUR); viento = F(rng.standard_normal(N), [220, 800], "band") * (.55 + .45 * np.sin(t * .8) * np.sin(t * .31))
-pon(fx, viento * (np.interp(t, [0, 3, 38, 41, 111, 112, 114, 119, 122, 129, 132], [0, 1, .8, 0, 0, .5, .3, .5, 1, 1, 0])), 0, .05)
-for x, g in ((40.55, .8), (46.1, .5), (50.1, .4), (64.75, .6), (71.1, .4), (73.5, .4), (103.4, .5), (106.2, .5), (109, .5), (114.92, 1.1)): pon(fx, impacto(), x, g)
-for j in range(16): pon(fx, impacto(.7), 56.8 + j * (64.75 - 56.8) / 16, .3 if j % 4 else .45)
-for j in range(8): pon(fx, impacto(.9), 78 + j * 8.6 / 8, .35)
-pon(fx, subida(4.6), 35.9, .5)
-for i in range(8):  # los fuegos se apagan uno a uno
-    q = T(.9); pon(fx, F(rng.standard_normal(len(q)), [300, 2600], "band") * np.minimum(1, q / .03) * np.exp(-q * 6), 19.1 + i * .56, .30)
-for i in range(9):  # cohetes lejanos
-    q = T(1.6); pon(fx, F(rng.standard_normal(len(q)), 240, "low") * np.exp(-q * 3.2), 14.6 + i * .45, .55)
-for i in range(26):  # el hielo cruje cada vez más
-    k = (i / 26) ** .6; q = T(.12); pon(fx, F(rng.standard_normal(len(q)), [900, 6500], "band") * np.exp(-q * 55), 35.8 + 4.5 * k + rng.uniform(0, .1), .15 + .45 * k)
-pon(fx, cristal(), 40.45, .5); pon(fx, subida(4), 107.95, .4); pon(fx, cristal(), 111.95, .35); pon(fx, impacto(1.2), 111.95, .6)
-CUANDO = {"01": 6.9, "02": 13.0, "03": 18.7, "04": 24.6, "05": 28.9, "06": 35.3, "07": 42.6, "08": 51.0, "09": 87.3, "10": 100.9, "11": 120.2, "12": 124.8}
+N = SR * DUR
+db = lambda q: 20 * np.log10(np.sqrt((np.asarray(q) ** 2).mean()) + 1e-9)
+
+
+def lee(f):
+    sr, x = wavfile.read(f); x = x / 32768 if x.dtype == np.int16 else x.astype(float); x = x[:, None] if x.ndim == 1 else x
+    x = np.repeat(x, 2, 1) if x.shape[1] == 1 else x[:, :2]
+    return x if sr == SR else resample_poly(x, SR, sr, axis=0)
+
+
+def pon(b, x, t, g=1.0):
+    i = int(t * SR); x = x[:N - i]; b[i:i + len(x)] += x * g
+
+
+def curva(x, puntos):
+    return x * np.interp(np.arange(len(x)) / SR, *zip(*puntos))[:, None]
+
+
+m = lee(sys.argv[3])[:N]; m = np.pad(m, ((0, N - len(m)), (0, 0))) * .70
+fx = np.zeros((N, 2)); E = Path(sys.argv[4]) if len(sys.argv) > 4 else None
+ef = {n: lee(E / f"{n}.wav") for n in ("hielo", "golpe", "viento", "fuego") if E and (E / f"{n}.wav").exists()}
+print("efectos:", ", ".join(ef) or "ninguno")
+if "viento" in ef:
+    v = ef["viento"] / (np.abs(ef["viento"]).max() + 1e-9); d = len(v) / SR
+    pon(fx, curva(v, [(0, 0), (3, 1), (d - 3, 1), (d, 0)]), 2.5, .10); pon(fx, curva(v, [(0, 0), (3, 1), (d - 3, 1), (d, 0)]), 2.5 + d - 3, .08); pon(fx, curva(v, [(0, 0), (3, 1), (11, 1), (13, 0), (d, 0)]), 118.5, .09)
+if "fuego" in ef:  # cada fuego que se apaga, un poco más lejos
+    f = ef["fuego"] / np.abs(ef["fuego"]).max()
+    for i in range(8): pon(fx, f, 19.02 + i * .56, .13 * (.9 ** abs(i - 4)))
+if "hielo" in ef:
+    h = ef["hielo"] / np.abs(ef["hielo"]).max(); d = len(h) / SR; pon(fx, curva(h, [(0, 0), (1, .35), (d - .4, 1), (d, 0)]), 40.5 - d, .34)
+if "golpe" in ef:  # solo donde la imagen golpea de verdad y la música ya lo pide
+    g = ef["golpe"] / np.abs(ef["golpe"]).max(); a = np.argmax(np.abs(g).max(1) > .25) / SR
+    for t, k in ((40.58, .55), (65.09, .42), (73.1, .34), (93.13, .34), (114.92, .60)): pon(fx, g, t - a, k)
+# voz: solo un corte de graves inútiles; nada de sala
+CUANDO = {"01": 6.9, "02": 13.0, "03": 18.7, "04": 24.6, "05": 28.9, "06": 35.3, "07": 53.0, "08": 59.25, "09": 97.6, "10": 99.35, "11": 120.2, "12": 124.8}
+# timbre medido en la voz del teaser de Star Wars (22 dic 2026): menos graves y más presencia que Arconte tal cual
+EQ = [(20, -9), (60, -5), (120, -4), (250, -2.5), (500, -.5), (900, .5), (1600, 2.5), (3000, 2.8), (5600, 2), (9000, 1.5), (16000, 0), (24000, 0)]
+def timbre(x):
+    F = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(F * (10 ** (np.interp(np.log(f + 1), [np.log(a + 1) for a, _ in EQ], [b for _, b in EQ]) / 20))[:, None], len(x), axis=0)
+voz = np.zeros((N, 2)); paso = butter(2, 65, "high", fs=SR, output="sos")
 for f in sorted(Path(sys.argv[1]).glob("*.wav")):
-    sr, x = wavfile.read(f); x = x.astype(float); x = x.mean(1) if x.ndim > 1 else x; x = resample_poly(x, SR, sr); x /= np.abs(x).max()
-    k = f.name[:2]; print(k, round(CUANDO[k] + len(x) / SR, 1)); pon(voz, x, CUANDO[k], .45 if k == "12" else .75)
-r = T(1.6); sala = lambda: F(rng.standard_normal(len(r)), 3500, "low") * np.exp(-r * 3.4)
-y = np.stack([fx * .55 + voz + .03 * fftconvolve(voz + fx * .3, sala())[:N] for _ in range(2)], 1); y = np.tanh(y)
-if len(sys.argv) > 3:
-    sr, m = wavfile.read(sys.argv[3]); assert sr == SR and m.ndim == 2, "la música, a 48 kHz y en estéreo"
-    m = m[:N] / 32768; m = np.pad(m, ((0, N - len(m)), (0, 0)))
-    habla = np.zeros(N)  # 1 mientras hay voz, con entrada y salida suaves
-    for i in np.flatnonzero(np.abs(voz[::480]) > .01): habla[max(0, i * 480 - 9600):i * 480 + 19200] = 1
-    w = np.hanning(14400); habla = np.clip(fftconvolve(habla, w / w.sum(), "same"), 0, 1)
-    fuerte = np.interp(t, [0, 40, 41, 80, 84, 112, 112.5, 132], [0, 0, 1, 1, 2, 2, 0, 0])  # con la orquesta hay que bajar más
-    baja = 10 ** (-(3 + 7 * fuerte) * habla / 20)
-    y = .85 * m * baja[:, None] + np.stack([fx * .3 + voz * (.8 + .25 * fuerte) + .03 * fftconvolve(voz, sala())[:N] for _ in range(2)], 1); y = np.where(np.abs(y) > .8, np.sign(y) * (.8 + .2 * np.tanh((np.abs(y) - .8) / .2)), y)
-    for b, a in ((42.9, 45), (51.3, 53), (87.3, 88.5), (101, 102.5)): i, j = int(b * SR), int(a * SR); v = lambda q: 20 * np.log10(np.sqrt((q[i:j] ** 2).mean()) + 1e-9); print(b, "voz", round(v(voz * (.8 + .25 * fuerte)), 1), "música", round(v(.85 * m[:, 0] * baja), 1))
-wavfile.write(sys.argv[2], SR, (y / np.abs(y).max() * .85 * 32767).astype(np.int16))
+    k = f.name[:2]; x = timbre(sosfiltfilt(paso, lee(f), axis=0)); t = CUANDO[k]; i = int(t * SR); z = np.abs(x[:, 0]) > .04 * np.abs(x).max() * 2; mu = db(m[i:i + len(x)]); obj = max(-22 if k == "12" else -20, mu + 3.5)
+    pon(voz, x, t, 10 ** ((obj - db(x[z, 0])) / 20)); print(k, f"{t:.1f}-{t + len(x) / SR:.1f}", "voz", round(obj, 1), "música", round(mu, 1))
+y = m + fx + voz; y = np.where(np.abs(y) > .82, np.sign(y) * (.82 + .15 * np.tanh((np.abs(y) - .82) / .15)), y)
+wavfile.write(sys.argv[2], SR, (y * 32767 * .97).astype(np.int16))
