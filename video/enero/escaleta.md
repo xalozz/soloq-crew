@@ -42,3 +42,9 @@ segundo, golpes y cortes). Voz grave, solo frases sueltas. Borrador sin aprobar.
   `video/out/musica/` (fuera del repositorio).
 - La política de Riot cubre las imágenes de LoL, no la música de Star Wars. Solo para el grupo, por WhatsApp; YouTube puede bloquearlo aunque sea oculto.
 - Nada de logotipos, letra ni imágenes de Star Wars: solo el ritmo y la estructura.
+
+## Voz (22 dic 2026)
+- Referencia de Álvaro: el primer teaser (youtu.be/erLk59H86ww), narrado por Andy Serkis: grave, susurrada, rasgada y con pausas largas. Se busca el estilo, no
+  copiar su voz.
+- Base: Gabo (`o0SveC0zgHFuCsEO3vHR`), Eleven v4, etiquetas `[very deep voice] [raspy] [ominously] [slowly]` y `[whispers]` al final. Para bajarlo:
+  `asetrate=48000*0.86` (unos 2,6 semitonos), graves +4 dB y sala corta. Alternativa: Osborne (`Vpv1YgvVd6CHIzOTiTt8`). Pendiente de elegir.

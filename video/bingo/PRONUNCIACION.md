@@ -11,6 +11,7 @@
 | El Desgracias v2 | el desgracias uve dos, o «el desgracias» | el Desgracias |
 
 Tono del narrador: directo, sin muletillas de locutor. «Debieron banearle a Fizz», no «suponemos que porque le banearon a Fizz».
+En pasado: «había que hacerse pentas», «se fue a dormir», «tenía que sacar 15 kills», nunca «le pedían». Los chistes no se explican (22 dic 2026).
 Voz elegida: Rodrigo, «Spanish Entertainment Host», de ElevenLabs (`Ol36Ik3IUXEnXKMyM7Sr`).
 
 ## Estilo (22 dic 2026)
