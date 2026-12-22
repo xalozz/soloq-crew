@@ -51,3 +51,17 @@ según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
   `F9RvWXhsVCMSO2HBCHQl` / `aVoCAzA7UMI8Z5EtVizI`, viento `QHZyDfkUh27j9s0IFawl`, fuego `7ToD9xuY0fWzn5V3ajnq` / `qsEjJ0Tf6IX8MgZnmehU`. Guardarlos en `out/sfx/`
   como hielo.wav, golpe.wav, viento.wav y fuego.wav. La versión 3 va sin ningún efecto.
 - Siguiente: personajes 3D del grupo a partir de fotos (con permiso), para las antorchas del final.
+
+## Efectos de sonido (22 de diciembre de 2026: elegidos los momentos, sin generar)
+Álvaro prefiere **esperar a ElevenLabs** antes que una biblioteca gratuita. Regla: acompañan a la canción sin taparla y ninguno está hecho por código.
+
+| Momento | Efecto | Archivo en `out/sfx/` |
+|---|---|---|
+| 1:51,2 | Golpe seco y añicos de hielo que caen a cámara lenta (la música deja más de 3 s casi en silencio) | `anicos.wav` |
+| 0:41-0:57 | Zumbido de energía grave que crece y se agudiza; se apaga justo antes del Diamante | `subida.wav` |
+| 1:01-1:05,1 | Silbido grave de caída y golpe contra el hielo | `caida.wav` y `golpe.wav` |
+| 0:36-0:40,5 | Crujidos graves de glaciar, flojitos y sin cristalitos | `hielo.wav` |
+| 0:19-0:23 | Un soplido por cada fuego que se apaga (opcional) | `fuego.wav` |
+
+De 1:21 a 1:45 no lleva efectos: la canción ya golpea en cada corte. `sonido.py` ya sabe colocar hielo, golpe, viento y fuego; faltan subida, caída y añicos.
+Entregar el tráiler con y sin efectos para comparar.
