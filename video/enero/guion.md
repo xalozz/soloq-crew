@@ -11,17 +11,20 @@ en la toma 2 sonó «sisón» y no vale. «Hierro cuatro» va susurrado (`[whisp
 | 0:24,0 | Nota | Travelling pegado a las losas: dentro de cada una, el emblema de cada jugador | «Ocho nombres. Una season.» | |
 | 0:28,1 | Nota | La cámara retrocede y sube: las ocho juntas bajo la montaña | «Seis mil cuatrocientas ochenta y tres partidas.» | 6.483 partidas |
 | 0:33,5 | Sube la tensión | Empuje hacia la losa de Nacho, que se resquebraja desde dentro y estalla en blanco | «Y lo dimos... todo.» | |
-| **0:40,5** | **Entra la orquesta** | Nacho. Su curva de LP de verdad, subiendo | «Algunos tocaron el cielo...» | ArNOOBal |
-| 0:46 | Crece | Emblema de Diamante a toda pantalla | | Diamante |
-| 0:50 | Crece | La curva se desploma | «...y se cayeron de él.» | Esmeralda IV |
-| 0:56,5 | Ráfaga | Los campeones de los ocho, un corte por golpe | | |
-| 1:04,7 | Se abre | Teyeno con Cho'Gath y el emblema de Master | | Master. 785 LP |
-| 1:11 | Se abre | Fede con Heimerdinger: de Plata a Platino | | Platino, por fin |
-| 1:18 | Ráfaga | Números de toda la season | | 3.251 victorias · 3.232 derrotas · Balance: +19 |
-| 1:26,6 | Emotiva | xPATQ, Álvaro, Borja, xPeris y Morgan, uno a uno | «Otros...» | A 46 LP de Diamante · Esmeralda II · 1.316 partidas y sin Esmeralda · De Esmeralda a Platino · Platino, con Fizz |
-| 1:40 | Emotiva | Los cinco a la vez | «...lo intentaron.» | |
-| 1:43,4 | Lo más alto | Cortes cada vez más rápidos y los emblemas de todos | | Nuevos objetivos · Nuevas metas · Nuevos retos |
-| **1:52** | **Se corta** | Los emblemas se rompen. Negro | | |
+| **0:40,6** | **Golpe**; luego grave y contenida, cargando 16 s | Nacho: de la losa rota sale un hilo de luz, su curva de LP real, que sube por la montaña cada vez más deprisa | «Algunos... tocaron el cielo.» (0:53) | ArNOOBal |
+| **0:57,1** | **Primera cima** | Atraviesa las nubes: el emblema de Diamante | «Y se cayeron de él.» (0:59) | Diamante |
+| 1:01,1 | Coge aire | La curva se vuelve roja y cae en picado | | |
+| **1:05,1** | **Golpe** | Se estrella en el hielo | | Esmeralda IV |
+| 1:09,1 | Sube 4 s | Cho'Gath a oscuras, muy de cerca: los dientes, el ojo | | |
+| **1:13,1** | **Segunda cima** | Se abre el plano y cae el emblema | | Teyeno tuniña · Master. 785 LP |
+| 1:17,1 | Golpe en 1:19 | Heimerdinger; en el golpe, Platino | | FesAo 11 · Platino, por fin |
+| 1:21-1:31 | Un golpe cada 2 s | xPATQ, xALOzZ, El Desgracias, xPeris y Morgan, uno por golpe | | |
+| 1:31,1 | Subida | Ocho caras en dos segundos | | |
+| **1:33,1** | **Tercera cima** | Los ocho juntos | | |
+| 1:37,1 | Se vacía | Se apagan los cinco que no llegaron a su meta | «Otros... lo intentaron.» | |
+| 1:41,2 | Cuatro golpes, uno por segundo | Letreros de hielo | | 3.251 victorias · 3.232 derrotas · Balance · +19 |
+| 1:45,2 | Carrera final | Cortes de 1 s, medio, un cuarto y un octavo | | Nuevos objetivos · Nuevas metas · Nuevos retos |
+| **1:51,8** | **Se corta** | Los emblemas estallan a cámara lenta | | |
 | **1:54,9** | **Último golpe** | Título en hielo | | La cuesta de enero · El despertar del nuevo año |
 | 1:59 | Se apaga | Los ocho, pequeños, en Hierro IV al pie de una cuesta enorme | «Un nuevo año... despierta.» | |
 | 2:04 | Se apaga | Echan a andar cuesta arriba | (susurrando) «Hierro cuatro... para todos.» | |
@@ -33,11 +36,14 @@ Datos a 21 de diciembre: 6.483 partidas = 3.251 victorias + 3.232 derrotas de la
 según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
 
 ## Por dónde seguimos (22 de diciembre de 2026, tarde)
-- **Versión 2**: `video/out/enero-v2.mp4`. Arranque (0:00-0:40), título y final (1:55-2:12) en 3D: `mundo.js` (three.js, con la gráfica). Lo que no le gustó de la 1:
-  enumerar las fiestas, «demasiadas fiestas para tan poca SoloQ» y el «pero» sin nada delante.
-- Rehacerla (unos 5 minutos): `cd video/enero && node render.cjs trailer video`, renombrar `out/trailer-mudo.mp4` a `out/enero-mudo.mp4`, y desde `out`
-  `python ../enero/sonido.py enero-voz2 enero-mezcla.wav musica/enero.wav`. Pruebas sueltas: `node render.cjs trailer fotos 8 31.5`.
-- Arconte: pedidas dos tomas (270 créditos) con todas las frases nuevas, se quedaron en cola en ElevenLabs. No volver a pedirlas sin mirar antes el flow
-  `PLS7lcC4vwvDUqNykKHm`, generaciones `lZtCtRehZWSjpPhgIdqa` y `CjBnMsAZyBWZz9ObhA7G`. Luego trocearlas en `out/enero-voz-arconte/01..12`.
-- Siguiente: dar profundidad y cámara a la parte central (0:40-1:52, aún ilustraciones planas) y personajes 3D del grupo a partir de fotos (con permiso), para
-  sustituir las ocho antorchas de la cuesta.
+- **Versión 3**: `video/out/enero-v3.mp4` y `enero-v3-whatsapp.mp4`. Todo en 3D: `mundo.js` (arranque, Nacho, título y final) y `centro.js` (el resto).
+- Lo que ha pedido Álvaro: voz **seca, sin eco**; la música **no baja** cuando habla la voz; nada de efectos sintéticos (el cristal de la losa era «ridículo»); los
+  momentos grandes de la imagen, en las cimas de la canción. **Repasar con ojo crítico antes de enseñar.**
+- Pulso de la canción: 60 por minuto justos (57,07 · 61,09 · 65,09 · 73,10 · 93,13...). Análisis en `out/tmp/analisis.py`.
+- Capas de las ilustraciones: `capas.py` (FLUX.2 klein en local) y `capas_final.py`, salen en `out/capas` desde `out/splash`.
+- Rehacerla (unos 6 minutos): `cd video/enero && node render.cjs trailer video`, renombrar `out/trailer-mudo.mp4` a `out/enero-mudo.mp4`, y desde `out`
+  `python ../enero/sonido.py enero-voz-arconte enero-mezcla.wav musica/enero.wav sfx`.
+- Efectos de ElevenLabs pedidos y en cola (71 créditos; flow `PLS7lcC4vwvDUqNykKHm`): hielo `cbpOeYwBQEajZL2sMaXT` / `9rpzXtjRPgtGedkgTUyE`, golpe
+  `F9RvWXhsVCMSO2HBCHQl` / `aVoCAzA7UMI8Z5EtVizI`, viento `QHZyDfkUh27j9s0IFawl`, fuego `7ToD9xuY0fWzn5V3ajnq` / `qsEjJ0Tf6IX8MgZnmehU`. Guardarlos en `out/sfx/`
+  como hielo.wav, golpe.wav, viento.wav y fuego.wav. La versión 3 va sin ningún efecto.
+- Siguiente: personajes 3D del grupo a partir de fotos (con permiso), para las antorchas del final.
