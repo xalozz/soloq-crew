@@ -48,3 +48,8 @@ segundo, golpes y cortes). Voz grave, solo frases sueltas. Borrador sin aprobar.
   copiar su voz.
 - Base: Gabo (`o0SveC0zgHFuCsEO3vHR`), Eleven v4, etiquetas `[very deep voice] [raspy] [ominously] [slowly]` y `[whispers]` al final. Para bajarlo:
   `asetrate=48000*0.86` (unos 2,6 semitonos), graves +4 dB y sala corta. Alternativa: Osborne (`Vpv1YgvVd6CHIzOTiTt8`). Pendiente de elegir.
+
+## Pista instrumental propuesta por Álvaro (youtu.be/7zciCXEcXog, 2:12)
+Limpia, sin diálogos. Medida el 22 de diciembre: notas sueltas en 6,7 · 12,1 · 17,3 · 24,0 · 28,1; la orquesta entra en 0:40-0:41 y sube hasta 1:51; se corta
+en 1:52, golpe en 1:54,9 y final muy tranquilo hasta 2:10. Dura 23 s menos que el tráiler y **no trae el golpe grande del final** (2:20 en el original): o el
+tráiler se recorta a 2:12 y el título sale en 1:54,9, o hace falta otra versión. La voz larga encaja de 0:24,6 a 0:40,4, justo antes de la orquesta.
