@@ -20,4 +20,4 @@ Voz elegida: Rodrigo, «Spanish Entertainment Host», de ElevenLabs (`Ol36Ik3IUX
   `[sarcastic]`; después silencios a 0,2 s y `atempo=1.07`. Salen unas 210 pal/min y un tono de 200 Hz (antes 141).
 - Se genera por el MCP de ElevenLabs: mitad de créditos hasta el 31 de diciembre de 2026.
 - Música: «Demacia Rising» no le pega a esta voz. Pruebas del 22 dic (Eleven Music v2.5, en `out/voz/`): funk de atraco y trap de vídeo de
-  juegos, pendientes de que elija. La música va a -24 LUFS y la voz a -16, con compresión lateral.
+  juegos, **elegido el funk** para narrar («Demacia Rising», solo para el duelo y el BINGO, propuesto). La música va a -24 LUFS y la voz a -16, con compresión lateral.
