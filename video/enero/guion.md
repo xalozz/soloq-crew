@@ -47,21 +47,20 @@ según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
 - Capas de las ilustraciones: `capas.py` (FLUX.2 klein en local) y `capas_final.py`, salen en `out/capas` desde `out/splash`.
 - Rehacerla (unos 6 minutos): `cd video/enero && node render.cjs trailer video`, renombrar `out/trailer-mudo.mp4` a `out/enero-mudo.mp4`, y desde `out`
   `python ../enero/sonido.py enero-voz-arconte enero-mezcla.wav musica/enero.wav sfx`.
-- Efectos de ElevenLabs pedidos y en cola (71 créditos; flow `PLS7lcC4vwvDUqNykKHm`): hielo `cbpOeYwBQEajZL2sMaXT` / `9rpzXtjRPgtGedkgTUyE`, golpe
-  `F9RvWXhsVCMSO2HBCHQl` / `aVoCAzA7UMI8Z5EtVizI`, viento `QHZyDfkUh27j9s0IFawl`, fuego `7ToD9xuY0fWzn5V3ajnq` / `qsEjJ0Tf6IX8MgZnmehU`. Guardarlos en `out/sfx/`
-  como hielo.wav, golpe.wav, viento.wav y fuego.wav. La versión 3 va sin ningún efecto.
+- Efectos: ver la tabla del final. `sonido.py` sin carpeta de efectos da la versión 5 exacta; con `sfx`, la versión 6.
 - Siguiente: personajes 3D del grupo a partir de fotos (con permiso), para las antorchas del final.
 
-## Efectos de sonido (22 de diciembre de 2026: elegidos los momentos, sin generar)
-Álvaro prefiere **esperar a ElevenLabs** antes que una biblioteca gratuita. Regla: acompañan a la canción sin taparla y ninguno está hecho por código.
+## Efectos de sonido (versión 6, 22 de diciembre de 2026)
+Generados con ElevenLabs (`eleven_text_to_sound_v3`, flow `PLS7lcC4vwvDUqNykKHm`, 259 créditos). Las 23 tomas están en `out/sfx/tomas/`; las elegidas, en `out/sfx/`.
+Regla: acompañan a la canción sin taparla y ninguno está hecho por código. Elegidos por medidas (nadie los ha escuchado antes de enviarlos): **falta el visto bueno de Álvaro**.
 
-| Momento | Efecto | Archivo en `out/sfx/` |
+| Momento | Efecto | Archivo (toma) |
 |---|---|---|
-| 1:51,2 | Golpe seco y añicos de hielo que caen a cámara lenta (la música deja más de 3 s casi en silencio) | `anicos.wav` |
-| 0:41-0:57 | Zumbido de energía grave que crece y se agudiza; se apaga justo antes del Diamante | `subida.wav` |
-| 1:01-1:05,1 | Silbido grave de caída y golpe contra el hielo | `caida.wav` y `golpe.wav` |
-| 0:36-0:40,5 | Crujidos graves de glaciar, flojitos y sin cristalitos | `hielo.wav` |
-| 0:19-0:23 | Un soplido por cada fuego que se apaga (opcional) | `fuego.wav` |
+| 0:19-0:23,8 | Un soplido por cada fuego que se apaga, dos tomas alternas | `fuego1` (1), `fuego2` (2) |
+| 0:37-0:40,3 | El hielo cruje por dentro, flojito | `hielo` (5) |
+| 0:43-0:57 | Energía que crece y se agudiza con la curva; se corta justo antes del Diamante | `subida` (3) |
+| 1:02-1:05,1 | Caída cada vez más fuerte, y golpe con crujido al chocar con el hielo | `caida` (4), `golpe` (1), `crujido` (añicos 3) |
+| 1:51,2-1:54,7 | Rotura seca y un grave que se pierde mientras flotan los trozos | `anicos` (5), `grave` (añicos 1) |
 
-De 1:21 a 1:45 no lleva efectos: la canción ya golpea en cada corte. `sonido.py` ya sabe colocar hielo, golpe, viento y fuego; faltan subida, caída y añicos.
-Entregar el tráiler con y sin efectos para comparar.
+De 1:21 a 1:45 no hay: la canción ya golpea en cada corte. Para quitar o cambiar uno solo hay que volver a mezclar (segundos), no hace falta sacar el vídeo de nuevo:
+`cd out`, `python ../enero/sonido.py enero-voz-arconte enero-mezcla-fx.wav musica/enero.wav sfx` y montar el audio sobre `enero-v5.mp4` con `-c:v copy`.
