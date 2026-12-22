@@ -19,7 +19,7 @@ Es el tráiler entero: en el vídeo oficial, desde 2:20 solo hay una pantalla de
 |---|---|---|
 | 0:00-0:06 | Nieve sobre la Grieta, de noche | (nada) |
 | 0:06-0:24 | Una fiesta por nota: Nochebuena, Navidad, Nochevieja, Reyes. Al lado, «Buscar partida» sin pulsar | «Nochebuena... Navidad... Nochevieja... Reyes.» |
-| 0:24-0:40 | La cola parada en 00:00; contador que sube hasta 6.483 | «Demasiadas fiestas... para tan poca SoloQ. Pero este año... hemos luchado.» · 6.483 partidas |
+| 0:24-0:40 | La cola parada en 00:00; contador que sube hasta 6.483 | «Demasiadas fiestas... para tan poca SoloQ. Pero esta season... lo hemos dado todo.» · 6.483 partidas |
 | 0:40-0:56 | Nacho: la curva sube, Diamante a pantalla completa... y cae | «Algunos tocaron el cielo... y se cayeron de él.» |
 | 0:56-1:06 | Ráfaga de campeones de todos | (nada: manda la música) |
 | 1:06-1:18 | Teyeno, Master. Fede, de Plata a Platino | «Master. 400 LP» · «Platino, por fin» |
@@ -44,7 +44,7 @@ Es el tráiler entero: en el vídeo oficial, desde 2:20 solo hay una pantalla de
 ## Voz (22 dic 2026)
 - Referencia de Álvaro: el primer teaser (youtu.be/erLk59H86ww), narrado por Andy Serkis: grave, susurrada, rasgada y con pausas largas. Se busca el estilo, no
   copiar su voz.
-- Forzar a Gabo más grave (bajándole el tono) no le gusta. Pendiente de elegir, sin forzar y con sala corta: Gabo (`o0SveC0zgHFuCsEO3vHR`), Arconte
-  (`QtPMrakdgePQIUwOX7Ut`), Bosco (`0vrPGvXHhDD3rbGURCk8`) u Osborne (`Vpv1YgvVd6CHIzOTiTt8`). Eleven v4, `[dramatically] [slowly]` y `[softly]` al final.
+- **Elegida: Arconte** (`QtPMrakdgePQIUwOX7Ut`), sin forzar el tono, sala corta. Eleven v4, `[dramatically] [slowly]` y `[softly]` al final.
+- «Season» se dice «sison» y así se escribe para la voz. Se usa en vez de «este año» para no repetir «año» con «un nuevo año... despierta».
 
 Pista: youtu.be/7zciCXEcXog, 2:12, sin diálogos. El archivo lo tiene que dejar Álvaro en `video/out/musica/`.
