@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Tráiler con la música puesta</title><style>
+body{margin:0;background:#05080d;color:#e6eef6;font:16px/1.5 system-ui}main{max-width:1200px;margin:auto;padding:18px}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
+.f{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:14px 0}button{font:inherit;padding:12px 22px;border-radius:9px;border:1px solid #5d8fbb;background:#13263a;color:inherit;cursor:pointer}
+label{display:flex;gap:8px;align-items:center}#yt{width:220px;height:200px;border:0;border-radius:8px}p{color:#a9bccd;margin:0}#seg{flex:1;min-width:240px}
+</style></head><body><main><video id="v" playsinline></video>
+<div class="f"><button id="b" disabled>Cargando…</button><input id="seg" type="range" min="0" max="131" step=".1" value="0"><span id="t">0:00</span></div>
+<div class="f"><label>Música <input id="vm" type="range" min="0" max="100" value="100"></label><label>Voz y efectos <input id="vv" type="range" min="0" max="100" value="70"></label></div>
+<div class="f"><div id="yt"></div><p>La música suena desde YouTube, sincronizada con el vídeo.<br>Si salta un anuncio, el vídeo espera a que acabe.</p></div></main><script>
+const v=document.getElementById('v'),b=document.getElementById('b'),seg=document.getElementById('seg'),q=new URLSearchParams(location.search).get('v')||'../out/enero-previa.mp4';let P,yo=false,vi=false,on=false,ult=0;
+const ya=()=>{if(yo&&vi){b.disabled=false;b.textContent='▶ Ver el tráiler'}};
+fetch(q).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>{v.src=URL.createObjectURL(x);v.volume=.7;v.onloadeddata=()=>{vi=true;ya()}}).catch(()=>b.textContent='No encuentro el vídeo');
+window.onYouTubeIframeAPIReady=()=>P=new YT.Player('yt',{videoId:'7zciCXEcXog',width:220,height:200,playerVars:{rel:0,playsinline:1},events:{onReady:()=>{yo=true;ya()},onError:e=>b.textContent='YouTube da el error '+e.data}});
+b.onclick=()=>{on=!on;if(on){P.setVolume(+vm.value);P.seekTo(+seg.value,true);P.playVideo();b.textContent='⏸ Pausa'}else{P.pauseVideo();v.pause();b.textContent='▶ Seguir'}};
+seg.oninput=()=>{v.currentTime=+seg.value;P.seekTo(+seg.value,true)};vm.oninput=()=>P.setVolume(+vm.value);vv.oninput=()=>v.volume=vv.value/100;
+setInterval(()=>{if(!on)return;const t=P.getCurrentTime(),anda=P.getPlayerState()===1&&t!==ult;ult=t;if(P.getPlayerState()===0||t>131.6){on=false;v.pause();seg.value=0;b.textContent='▶ Verlo otra vez';return}
+ if(anda){if(Math.abs(v.currentTime-t)>.15)v.currentTime=t+.03;if(v.paused)v.play()}else if(P.getPlayerState()!==1)v.pause();seg.value=t;document.getElementById('t').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')},100);
+</script><script src="https://www.youtube.com/iframe_api"></script></body></html>
