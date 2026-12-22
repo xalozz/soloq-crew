@@ -5,13 +5,12 @@ en la toma 2 sonó «sisón» y no vale. «Hierro cuatro» va susurrado (`[whisp
 
 | Tiempo | Música | Qué se ve | Voz de Arconte | Rótulos |
 |---|---|---|---|---|
-| 0:00 | Casi nada | Negro. Empieza a nevar | | SoloQ Crew |
-| 0:06,7 | Nota de piano | Gragas de Papá Noel, tras la cena | «Nochebuena...» | |
-| 0:12,1 | Nota | Amumu metido en un regalo, junto al árbol | «Navidad...» | |
-| 0:17,3 | Nota | Jinx con los petardos | «Nochevieja...» | |
-| 0:24,0 | Nota | Tres reyes: Garen, Darius y Rammus | «Reyes.» | |
-| 0:28,1 | Nota | Una cola parada en 0:00, a oscuras | «Demasiadas fiestas... para tan poca SoloQ.» | En cola · 0:00 |
-| 0:33,5 | Sube la tensión | El contador de partidas arranca y se dispara | «Pero esta season... lo hemos dado todo.» | 6.483 partidas |
+| 0:00 | Casi nada | Negro; vuelo rasante entre montañas nevadas de noche, con el pueblo y el lago helado al fondo | «Hay un momento... al final de cada año... en el que todo se para.» | SoloQ Crew |
+| 0:12,1 | Nota | Grúa que baja sobre el pueblo: las ventanas y el árbol se encienden, cohetes detrás | «Unas luces se encienden...» | |
+| 0:17,3 | Nota | A ras del lago helado, ocho fuegos ante ocho losas de hielo; se apagan uno a uno | «...y otras... se apagan.» | |
+| 0:24,0 | Nota | Travelling pegado a las losas: dentro de cada una, el emblema de cada jugador | «Ocho nombres. Una season.» | |
+| 0:28,1 | Nota | La cámara retrocede y sube: las ocho juntas bajo la montaña | «Seis mil cuatrocientas ochenta y tres partidas.» | 6.483 partidas |
+| 0:33,5 | Sube la tensión | Empuje hacia la losa de Nacho, que se resquebraja desde dentro y estalla en blanco | «Y lo dimos... todo.» | |
 | **0:40,5** | **Entra la orquesta** | Nacho. Su curva de LP de verdad, subiendo | «Algunos tocaron el cielo...» | ArNOOBal |
 | 0:46 | Crece | Emblema de Diamante a toda pantalla | | Diamante |
 | 0:50 | Crece | La curva se desploma | «...y se cayeron de él.» | Esmeralda IV |
@@ -33,8 +32,12 @@ En total habla unos 25 segundos de los 132. El resto es música e imagen.
 Datos a 21 de diciembre: 6.483 partidas = 3.251 victorias + 3.232 derrotas de las ocho cuentas principales. El Master 785 de Teyeno es su pico
 según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
 
-## Por dónde seguimos (22 de diciembre de 2026)
-- Versión con música: `video/out/enero-v1.mp4` (1080p) y `enero-v1-whatsapp.mp4` (720p). Voz local de prueba. La pista la aportó Álvaro: `video/out/musica/enero.mp3`.
-- Rehacerla: `cd video/enero && node render.cjs trailer video`, renombrar `out/trailer-mudo.mp4` a `out/enero-mudo.mp4`, y
-  `python enero/sonido.py out/enero-voz out/enero-mezcla.wav out/musica/enero.wav` (baja la música cuando habla la voz). Las frases locales salen de `voz_local.py`.
-- Falta: opinión de Álvaro, las frases con Arconte (unos 250 créditos por ronda) y cerrar las reglas del reto.
+## Por dónde seguimos (22 de diciembre de 2026, tarde)
+- **Versión 2**: `video/out/enero-v2.mp4`. Arranque (0:00-0:40), título y final (1:55-2:12) en 3D: `mundo.js` (three.js, con la gráfica). Lo que no le gustó de la 1:
+  enumerar las fiestas, «demasiadas fiestas para tan poca SoloQ» y el «pero» sin nada delante.
+- Rehacerla (unos 5 minutos): `cd video/enero && node render.cjs trailer video`, renombrar `out/trailer-mudo.mp4` a `out/enero-mudo.mp4`, y desde `out`
+  `python ../enero/sonido.py enero-voz2 enero-mezcla.wav musica/enero.wav`. Pruebas sueltas: `node render.cjs trailer fotos 8 31.5`.
+- Arconte: pedidas dos tomas (270 créditos) con todas las frases nuevas, se quedaron en cola en ElevenLabs. No volver a pedirlas sin mirar antes el flow
+  `PLS7lcC4vwvDUqNykKHm`, generaciones `lZtCtRehZWSjpPhgIdqa` y `CjBnMsAZyBWZz9ObhA7G`. Luego trocearlas en `out/enero-voz-arconte/01..12`.
+- Siguiente: dar profundidad y cámara a la parte central (0:40-1:52, aún ilustraciones planas) y personajes 3D del grupo a partir de fotos (con permiso), para
+  sustituir las ocho antorchas de la cuesta.

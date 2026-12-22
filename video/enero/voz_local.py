@@ -11,8 +11,8 @@ import torch
 from faster_qwen3_tts import FasterQwen3TTS
 
 N = Path(r"D:\Almacenamiento\General\codigos\eldescuadre\voz\narrador")
-FRASES = {"01-nochebuena": "Nochebuena.", "02-navidad": "Navidad.", "03-nochevieja": "Nochevieja.", "04-reyes": "Reyes.",
-          "05-fiestas": "Demasiadas fiestas... para tan poca solo kiu.", "06-season": "Pero esta síson... lo hemos dado todo.",
+FRASES = {"01-momento": "Hay un momento, al final de cada año, en el que todo se para.", "02-luces": "Unas luces se encienden.", "03-apagan": "Y otras... se apagan.",
+          "04-nombres": "Ocho nombres. Una síson.", "05-partidas": "Seis mil cuatrocientas ochenta y tres partidas.", "06-todo": "Y lo dimos... todo.",
           "07-cielo": "Algunos tocaron el cielo.", "08-cayeron": "Y se cayeron de él.", "09-otros": "Otros.", "10-intentaron": "Lo intentaron.",
           "11-despierta": "Un nuevo año... despierta.", "12-hierro": "Hierro cuatro... para todos."}
 S = Path(sys.argv[1]); S.mkdir(parents=True, exist_ok=True)

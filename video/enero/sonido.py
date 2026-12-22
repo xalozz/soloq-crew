@@ -24,8 +24,15 @@ pon(fx, viento * (np.interp(t, [0, 3, 38, 41, 111, 112, 114, 119, 122, 129, 132]
 for x, g in ((40.55, .8), (46.1, .5), (50.1, .4), (64.75, .6), (71.1, .4), (73.5, .4), (103.4, .5), (106.2, .5), (109, .5), (114.92, 1.1)): pon(fx, impacto(), x, g)
 for j in range(16): pon(fx, impacto(.7), 56.8 + j * (64.75 - 56.8) / 16, .3 if j % 4 else .45)
 for j in range(8): pon(fx, impacto(.9), 78 + j * 8.6 / 8, .35)
-pon(fx, subida(1.8), 38.7, .25); pon(fx, subida(4), 107.95, .4); pon(fx, cristal(), 111.95, .35); pon(fx, impacto(1.2), 111.95, .6)
-CUANDO = {"01": 7.5, "02": 13, "03": 18.2, "04": 25, "05": 28.9, "06": 34.4, "07": 42.9, "08": 51.3, "09": 87.3, "10": 101, "11": 120.3, "12": 124.6}
+pon(fx, subida(4.6), 35.9, .5)
+for i in range(8):  # los fuegos se apagan uno a uno
+    q = T(.9); pon(fx, F(rng.standard_normal(len(q)), [300, 2600], "band") * np.minimum(1, q / .03) * np.exp(-q * 6), 19.1 + i * .56, .30)
+for i in range(9):  # cohetes lejanos
+    q = T(1.6); pon(fx, F(rng.standard_normal(len(q)), 240, "low") * np.exp(-q * 3.2), 14.6 + i * .45, .55)
+for i in range(26):  # el hielo cruje cada vez más
+    k = (i / 26) ** .6; q = T(.12); pon(fx, F(rng.standard_normal(len(q)), [900, 6500], "band") * np.exp(-q * 55), 35.8 + 4.5 * k + rng.uniform(0, .1), .15 + .45 * k)
+pon(fx, cristal(), 40.45, .5); pon(fx, subida(4), 107.95, .4); pon(fx, cristal(), 111.95, .35); pon(fx, impacto(1.2), 111.95, .6)
+CUANDO = {"01": 6.9, "02": 13.0, "03": 18.7, "04": 24.6, "05": 28.9, "06": 35.3, "07": 42.6, "08": 51.0, "09": 87.3, "10": 100.9, "11": 120.2, "12": 124.8}
 for f in sorted(Path(sys.argv[1]).glob("*.wav")):
     sr, x = wavfile.read(f); x = x.astype(float); x = x.mean(1) if x.ndim > 1 else x; x = resample_poly(x, SR, sr); x /= np.abs(x).max()
     k = f.name[:2]; print(k, round(CUANDO[k] + len(x) / SR, 1)); pon(voz, x, CUANDO[k], .45 if k == "12" else .75)
