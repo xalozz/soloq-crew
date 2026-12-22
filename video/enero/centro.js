@@ -9,14 +9,14 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), L = (t, a, b) => cl((t - a) / (b - a)), mix = (a, b, k) => a + (b - a) * k;
 const suave = (x) => x * x * x * (x * (x * 6 - 15) + 10), sal = (x, n = 3) => 1 - (1 - x) ** n, H = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5; return x - Math.floor(x); };
 const AN = 17.8, AL = 10.54, D0 = 15; // tamaño de la ilustración y distancia a la que llena el plano
-export const T = { TEY: 69.1, TEY2: 73.1, FEDE: 77.07, FEDE2: 79.05, CINCO: 81.06, RAF: 91.09, OCHO: 93.13, VALLE: 97.06, NUM: 101.24, CIMA: 105.23, CORTE: 111.8, TITULO: 114.8 };
+export const T = { TEY: 69.1, TEY2: 73.1, FEDE: 77.07, FEDE2: 79.05, CINCO: 81.06, RAF: 91.09, OCHO: 93.13, VALLE: 97.06, NUM: 101.24, CIMA: 105.23, CORTE: 111.2, TITULO: 114.8 };
 export const NUMS = [['Yasuo_0', 'v'], ['LeeSin_0', 'd'], ['Vex_0', 'b'], ['Galio_0', 'm']];
 export const CINCO = [['Alistar_0', 'emerald', 1.1, 1.3], ['Aphelios_0', 'emerald', .6, 2.2], ['Malzahar_0', 'platinum', 1.8, 1.9], ['Pantheon_0', 'platinum', .4, 2.1], ['Fizz_0', 'platinum', 4.4, 2.2]];
 const R3 = ['Briar_0', 'Yunara_0', 'Zed_0', 'Ezreal_0', 'Braum_0', 'Thresh_0', 'Rengar_0', 'Ornn_0', 'Kennen_0', 'Caitlyn_0', 'Nocturne_0', 'Pyke_0', 'Diana_0', 'Chogath_0', 'Heimerdinger_0', 'Alistar_0', 'Aphelios_0', 'Malzahar_0', 'Pantheon_0', 'Fizz_0', 'Galio_0', 'Zac_24'];
 const OCHO = [['Pantheon_0', .53, 0], ['Heimerdinger_0', .70, 1], ['Aphelios_0', .55, 0], ['Diana_0', .68, 1], ['Chogath_0', .62, 1], ['Alistar_0', .605, 0], ['Malzahar_0', .63, 0], ['Fizz_0', .80, 0]]; // 1 = llegó a su meta
 // dónde está la cara de cada uno (unidades de la escena), para que la cámara la busque
 const CARA = { Diana_0: [3.2, 2.2], Briar_0: [.4, 2.2], Zed_0: [2, 1.5], Yunara_0: [3, 2.6], Alistar_0: [1.8, 1.6], Fizz_0: [5, 1.9], Galio_0: [.2, 3.6], Kennen_0: [2.5, 1], Thresh_0: [2, 2], Zac_24: [3, 2], Malzahar_0: [2.2, 2.9], Nocturne_0: [1, 1], Ornn_0: [1, 2], Ezreal_0: [1.5, 1.8], Pyke_0: [1, 1.5], Heimerdinger_0: [3, 1.2], Yasuo_0: [3, 1.2], Vex_0: [2.5, 1.5], Rengar_0: [1.5, 1.5], LeeSin_0: [1.5, 1.5], Braum_0: [3.6, 2.6], Caitlyn_0: [3.4, 2.6], Chogath_0: [2.6, 1.2], Aphelios_0: [.8, 2.9], Pantheon_0: [.5, 2.9] };
-export const C3 = [0, 1, 2, 2.5, 3, 3.5, 4, 4.25, 4.5, 4.75, 5, 5.25, 5.5, 5.75, 6, 6.125, 6.25, 6.375, 6.5].map((x) => 105.23 + x);
+export const C3 = [0, 1, 2, 2.5, 3, 3.5, 4, 4.25, 4.5, 4.75, 5, 5.25, 5.5, 5.625, 5.75, 5.875].map((x) => 105.23 + x);
 export const C2 = [0, .25, .5, .75, 1, 1.25, 1.5, 1.75].map((x) => 91.09 + x * 1.02);
 export const cinco = (i) => [81.06, 83.03, 85.02, 87.03, 89.05, 91.09][i];
 

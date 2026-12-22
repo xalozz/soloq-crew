@@ -14,17 +14,17 @@ en la toma 2 sonó «sisón» y no vale. «Hierro cuatro» va susurrado (`[whisp
 | **0:40,6** | **Golpe**; luego grave y contenida, cargando 16 s | Nacho: de la losa rota sale un hilo de luz, su curva de LP real, que sube por la montaña cada vez más deprisa | «Algunos... tocaron el cielo.» (0:53) | ArNOOBal |
 | **0:57,1** | **Primera cima** | Atraviesa las nubes: el emblema de Diamante | «Y se cayeron de él.» (0:59) | Diamante |
 | 1:01,1 | Coge aire | La curva se vuelve roja y cae en picado | | |
-| **1:05,1** | **Golpe** | Se estrella en el hielo | | Esmeralda IV |
+| **1:05,1** | **Golpe** | Se estrella en el hielo | | Platino II |
 | 1:09,1 | Sube 4 s | Cho'Gath a oscuras, muy de cerca: los dientes, el ojo | | |
-| **1:13,1** | **Segunda cima** | Se abre el plano y cae el emblema | | Teyeno tuniña · Master. 785 LP |
-| 1:17,1 | Golpe en 1:19 | Heimerdinger; en el golpe, Platino | | FesAo 11 · Platino, por fin |
-| 1:21-1:31 | Un golpe cada 2 s | xPATQ, xALOzZ, El Desgracias, xPeris y Morgan, uno por golpe | | |
+| **1:13,1** | **Segunda cima** | Se abre el plano y cae el emblema | | Teyeno tuniña · Master. 785 LP. Qué asco da |
+| 1:17,1 | Golpe en 1:19 | Heimerdinger; en el golpe, Platino | | FesAo 11 · Platino, por fin. 488 partidas ha tardado |
+| 1:21-1:31 | Un golpe cada 2 s | Los demás, uno por golpe | | xPATQ: A 46 LP de Diamante. A llorar a casa · xALOzZ: El «pro» que no llega ni a Diamante · El Desgracias: 1.316 partidas y sin Esmeralda · xPeris: 1.045 partidas para bajar a Platino · Morgan: 1.008 partidas y solo sabe jugar Fizz |
 | 1:31,1 | Subida | Ocho caras en dos segundos | | |
 | **1:33,1** | **Tercera cima** | Los ocho juntos | | |
 | 1:37,1 | Se vacía | Se apagan los cinco que no llegaron a su meta | «Otros... lo intentaron.» | |
 | 1:41,2 | Cuatro golpes, uno por segundo | Letreros de hielo | | 3.251 victorias · 3.232 derrotas · Balance · +19 |
 | 1:45,2 | Carrera final | Cortes de 1 s, medio, un cuarto y un octavo | | Nuevos objetivos · Nuevas metas · Nuevos retos |
-| **1:51,8** | **Se corta** | Los emblemas estallan a cámara lenta | | |
+| **1:51,2** | **Último golpe y se corta** | Los emblemas estallan a cámara lenta | | |
 | **1:54,9** | **Último golpe** | Título en hielo | | La cuesta de enero · El despertar del nuevo año |
 | 1:59 | Se apaga | Los ocho, pequeños, en Hierro IV al pie de una cuesta enorme | «Un nuevo año... despierta.» | |
 | 2:04 | Se apaga | Echan a andar cuesta arriba | (susurrando) «Hierro cuatro... para todos.» | |
@@ -36,6 +36,9 @@ Datos a 21 de diciembre: 6.483 partidas = 3.251 victorias + 3.232 derrotas de la
 según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
 
 ## Por dónde seguimos (22 de diciembre de 2026, tarde)
+- **Versión 4** (`out/enero-v4*.mp4`): más pausa tras «todo se para», «season» con la «o» entera (empalme en `season.py`), Nacho cae hasta Platino II (su suelo real,
+  15 dic), mofa para todos, las ocho losas se ven con nombre, y la explosión final en 1:51,2, con el último golpe de la orquesta (antes, 0,6 s tarde).
+- ElevenLabs rechazaba generaciones nuevas esa tarde («Query rejected»). Los originales de la voz están en `out/voz/`.
 - **Versión 3**: `video/out/enero-v3.mp4` y `enero-v3-whatsapp.mp4`. Todo en 3D: `mundo.js` (arranque, Nacho, título y final) y `centro.js` (el resto).
 - Lo que ha pedido Álvaro: voz **seca, sin eco**; la música **no baja** cuando habla la voz; nada de efectos sintéticos (el cristal de la losa era «ridículo»); los
   momentos grandes de la imagen, en las cimas de la canción. **Repasar con ojo crítico antes de enseñar.**

@@ -27,13 +27,13 @@ window.DUR=DUR;
 const GENTE=[['ArNOOBal','Briar'],['Teyeno tuniña','Chogath'],['FesAo 11','Heimerdinger'],['xPATQ','Alistar'],['xALOzZ','Aphelios'],['El Desgracias v2','Galio'],['xPeris','Pantheon'],['MoReGankFr3man','Fizz']];
 const R1=['Diana_0','Zed_0','Yunara_0','Alistar_0','Fizz_0','Galio_0','Kennen_0','Thresh_0','Zac_24','Malzahar_0','Nocturne_0','Ornn_0','Ezreal_0','Pyke_0','Briar_0','Heimerdinger_0'];
 const R2=[['Yasuo_0','3.251 victorias'],['Vex_0',''],['Rengar_0',''],['LeeSin_0','3.232 derrotas'],['Braum_0',''],['Caitlyn_0',''],['Chogath_0','Balance'],['Galio_0','+19']];
-const CINCO=[['xPATQ','Alistar_0','emerald','A 46 LP de Diamante'],['xALOzZ','Aphelios_0','emerald','Esmeralda II'],['El Desgracias v2','Malzahar_0','platinum','1.316 partidas y sin Esmeralda'],['xPeris','Pantheon_0','platinum','De Esmeralda a Platino'],['MoReGankFr3man','Fizz_0','platinum','Platino. Con Fizz, claro']];
+const CINCO=[['xPATQ','Alistar_0','emerald','A 46 LP de Diamante. A llorar a casa'],['xALOzZ','Aphelios_0','emerald','El «pro» que no llega ni a Diamante'],['El Desgracias v2','Malzahar_0','platinum','1.316 partidas y sin Esmeralda'],['xPeris','Pantheon_0','platinum','1.045 partidas para bajar a Platino'],['MoReGankFr3man','Fizz_0','platinum','1.008 partidas y solo sabe jugar Fizz']];
 const cinco=i=>OTROS+i*(JUNTOS-OTROS)/5;
 const R3=['Briar_0','Chogath_0','Heimerdinger_0','Alistar_0','Aphelios_0','Galio_0','Pantheon_0','Fizz_0','Diana_0','Yunara_0','Zed_0','Thresh_0','Ornn_0','Kennen_0','Malzahar_0','Braum_0','Ezreal_0','Nocturne_0'];
 // la última ráfaga se acelera: de 0,9 s por plano a 0,18
 const C3=[];for(let t=CIMA,d=.9;t<CORTE;t+=d,d=Math.max(.18,d*.9))C3.push(t);
 const IM={};let LP;const NAC=[];
-window.prepara=async()=>{await Promise.all([600,900].map(w=>document.fonts.load(w+' 40px Cinzel','Áñ')));LP=await(await fetch('lp.json')).json();const h=LP.ArNOOBal,pico=h.indexOf(Math.max(...h));NAC.push(h.slice(0,pico+1),h.slice(pico));
+window.prepara=async()=>{await Promise.all([600,900].map(w=>document.fonts.load(w+' 40px Cinzel','Áñ')));LP=await(await fetch('lp.json')).json();const h=LP.ArNOOBal,pico=h.indexOf(Math.max(...h));const baja=h.slice(pico),suelo=baja.indexOf(Math.min(...baja));NAC.push(h.slice(0,pico+1),baja.slice(0,suelo+1));
  window.MUNDO=await import('./mundo.js');await MUNDO.crea(document.createElement('canvas'),NAC);window.CENTRO=await import('./centro.js');await CENTRO.crea('/out/capas/');const p=[];
  window.G=[];for(const u of[...GENTE.map(g=>cdn+g[1]+'.png'),...['iron','silver','platinum','emerald','diamond','master'].map(r=>`img/${r}.png`)]){const i=new Image();i.src=u;p.push(i.decode());G.push(i)}
   const q=document.createElement('canvas');q.width=960;q.height=540;const k=q.getContext('2d'),d=k.createImageData(960,540);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=H(i,1)*255;d.data[i+3]=255}k.putImageData(d,0,0);window.RUIDO=q;
@@ -55,9 +55,9 @@ window.pinta=t=>{for(const c in IM)IM[c].style.display='none';let h='',tab='',go
  {const o=vis(t,29.3,33.3,.7,.5);if(o>0)h+=T(num(1+6482*(1-(1-L(t,29.3,31.4))**3)),265,150,o,`font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.04em`)+T('partidas',445,38,o,'letter-spacing:.6em;font-weight:500')}
  // 2. Rótulos de la parte central. Los tiempos son los golpes de la canción (ver centro.js y mundo.js)
  const K=CENTRO.T;
- h+=T('ArNOOBal',790,96,vis(t,45.6,49,.6),`letter-spacing:${mix(.05,.09,L(t,45.6,49))}em`)+T('Diamante',800,110,vis(t,57.4,60.8,.25,.5),`letter-spacing:${mix(.10,.2,L(t,57.4,61))}em`,'hielo')+T('Esmeralda IV',800,64,vis(t,66.1,68.9,.6,.4),'letter-spacing:.12em');
- h+=T('Teyeno tuniña',745,100,vis(t,K.TEY2+.25,K.FEDE,.3,.01),`letter-spacing:${mix(.02,.07,L(t,K.TEY2,K.FEDE))}em`)+T('Master. 785 LP',866,38,vis(t,K.TEY2+1.02,K.FEDE,.3,.01),'letter-spacing:.2em');
- h+=T('FesAo 11',745,100,vis(t,K.FEDE+.3,K.CINCO,.4,.01),`letter-spacing:${mix(.02,.07,L(t,K.FEDE,K.CINCO))}em`)+T('Platino, por fin',866,38,vis(t,K.FEDE2+.3,K.CINCO,.25,.01),'letter-spacing:.2em');
+ h+=T('ArNOOBal',790,96,vis(t,45.6,49,.6),`letter-spacing:${mix(.05,.09,L(t,45.6,49))}em`)+T('Diamante',800,110,vis(t,57.4,60.8,.25,.5),`letter-spacing:${mix(.10,.2,L(t,57.4,61))}em`,'hielo')+T('Platino II',800,72,vis(t,66.1,68.9,.6,.4),'letter-spacing:.12em');
+ h+=T('Teyeno tuniña',745,100,vis(t,K.TEY2+.25,K.FEDE,.3,.01),`letter-spacing:${mix(.02,.07,L(t,K.TEY2,K.FEDE))}em`)+T('Master. 785 LP. Qué asco da',866,38,vis(t,K.TEY2+1.02,K.FEDE,.3,.01),'letter-spacing:.2em');
+ h+=T('FesAo 11',745,100,vis(t,K.FEDE+.3,K.CINCO,.4,.01),`letter-spacing:${mix(.02,.07,L(t,K.FEDE,K.CINCO))}em`)+T('Platino, por fin. 488 partidas ha tardado',866,38,vis(t,K.FEDE2+.3,K.CINCO,.25,.01),'letter-spacing:.2em');
  CINCO.forEach(([n,,,x],i)=>{const a=CENTRO.cinco(i),z=CENTRO.cinco(i+1);if(t<a||t>=z)return;h+=T(n,750,n.length>12?78:92,L(t,a+.08,a+.3),`letter-spacing:${mix(.02,.06,L(t,a,z))}em`)+T(x,862,38,L(t,a+.15,a+.35),'letter-spacing:.12em')});
  if(t>=K.CIMA&&t<K.CORTE)[['Nuevos objetivos',K.CIMA,107.23],['Nuevas metas',107.23,109.23],['Nuevos retos',109.23,K.CORTE]].forEach(([x,b,c])=>h+=T(x,450,140,t>=b&&t<c?1:0,`letter-spacing:${mix(.02,.08,L(t,b,c))}em;transform:scale(${1+.2*Math.exp(-(t-b)*9)})`,'hielo'));
  if(t>40)for(const[a,k]of[[40.6,24],[57.07,26],[65.09,30],[73.1,30],[77.07,8],[79.05,14],[81.06,12],[83.03,9],[85.02,11],[87.03,9],[89.05,12],[93.13,26],[101.24,16],[102.24,16],[103.24,16],[104.24,22],[105.23,14],[107.23,12],[109.23,12],[K.CORTE,20]])if(t>=a&&t<a+3)golpes.push([a,k]);

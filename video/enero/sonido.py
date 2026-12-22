@@ -43,7 +43,7 @@ if "golpe" in ef:  # solo donde la imagen golpea de verdad y la música ya lo pi
     g = ef["golpe"] / np.abs(ef["golpe"]).max(); a = np.argmax(np.abs(g).max(1) > .25) / SR
     for t, k in ((40.58, .55), (65.09, .42), (73.1, .34), (93.13, .34), (114.92, .60)): pon(fx, g, t - a, k)
 # voz: solo un corte de graves inútiles; nada de sala
-CUANDO = {"01": 6.9, "02": 13.0, "03": 18.7, "04": 24.6, "05": 28.9, "06": 35.3, "07": 53.0, "08": 59.25, "09": 97.6, "10": 99.35, "11": 120.2, "12": 124.8}
+CUANDO = {"01": 6.2, "02": 13.9, "03": 18.7, "04": 24.6, "05": 28.9, "06": 35.6, "07": 53.0, "08": 59.25, "09": 97.6, "10": 99.35, "11": 120.2, "12": 124.8}
 # timbre medido en la voz del teaser de Star Wars (22 dic 2026): menos graves y más presencia que Arconte tal cual
 EQ = [(20, -9), (60, -5), (120, -4), (250, -2.5), (500, -.5), (900, .5), (1600, 2.5), (3000, 2.8), (5600, 2), (9000, 1.5), (16000, 0), (24000, 0)]
 def timbre(x):
