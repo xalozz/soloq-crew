@@ -1,35 +1,33 @@
-# «El despertar del nuevo año» · tráiler de «La cuesta de enero» (2:35)
+# «El despertar del nuevo año» · tráiler de «La cuesta de enero» (2:12)
 
 Montado sobre la música del tráiler de «El despertar de la Fuerza» (youtu.be/sGbxmsDFVnE), medida el 22 de diciembre de 2026 (intensidad por
 segundo, golpes y cortes). Voz grave, solo frases sueltas. Borrador sin aprobar.
 
-## Cómo va la música
+## Cómo va la música (pista instrumental, 2:12)
+Es el tráiler entero: en el vídeo oficial, desde 2:20 solo hay una pantalla de «más vídeos» (lo vio Álvaro; antes estaba mal apuntado aquí como golpe final).
+
 | Tramo | Qué hace |
 |---|---|
-| 0:00-0:45 | Casi vacía, notas sueltas. Golpes en 0:08,9 · 0:14,8 · 0:17,5 · 0:20,2 · 0:25,4 · 0:32,1 · 0:40,0 |
-| 0:45-1:58 | Entra la orquesta y ya no baja. Cortes cada 2 décimas en 1:04-1:13, 1:18-1:20 y 1:26-1:34 |
-| 1:59-2:03 | Se corta. Golpe suelto en 2:03 |
-| 2:03-2:16 | Tranquila |
-| 2:18-2:20 | Silencio total |
-| 2:20,3 | El golpe grande. De ahí al final, a tope |
+| 0:00-0:40 | Casi vacía, notas sueltas en 0:06,7 · 0:12,1 · 0:17,3 · 0:24,0 · 0:28,1 |
+| 0:40-1:52 | Entra la orquesta y va subiendo hasta el corte |
+| 1:52-1:54 | Se corta en seco |
+| 1:54,9 | Último golpe |
+| 1:55-2:12 | Final muy suave que se apaga |
 
 ## Plano a plano
 | Tiempo | Imagen | Voz / rótulo |
 |---|---|---|
-| 0:00-0:09 | Nieve sobre la Grieta, de noche. Una lámpara encendida | (nada) |
-| 0:09-0:20 | Cada golpe, una fiesta: mesa de Nochebuena, regalos de Navidad, uvas, Reyes. Al lado, el botón de «Buscar partida» sin pulsar | «Nochebuena... Navidad... Nochevieja... Reyes.» |
-| 0:20-0:32 | El cliente apagado, la cola parada en 00:00 | «Demasiadas fiestas... para tan poca SoloQ.» |
-| 0:32-0:45 | Contador que sube hasta 6.483 | «Pero este año... hemos luchado.» · Rótulo: 6.483 partidas |
-| 0:45-1:04 | Nacho: la curva de LP sube, emblema de Diamante a pantalla completa... y cae a Esmeralda IV | «Algunos tocaron el cielo... y se cayeron de él.» |
-| 1:04-1:13 | Ráfaga de campeones de todos, un corte por golpe | (nada: manda la música) |
-| 1:13-1:26 | Teyeno: Master. Fede: de Plata a Platino | Rótulos: «Master. 400 LP» · «Platino, por fin» |
-| 1:26-1:34 | Segunda ráfaga: kills, muertes, derrotas | (nada) |
-| 1:34-1:58 | xPATQ a 46 LP de Diamante, Álvaro sin llegar, Borja sin Esmeralda, xPeris de Esmeralda II a Platino IV, Morgan en Platino | «Otros... lo intentaron.» |
-| 1:59-2:03 | Negro. Todos los emblemas se rompen a la vez | (silencio) |
-| 2:03-2:16 | Ocho emblemas de Hierro IV en la nieve, al pie de una cuesta enorme | «El seis de enero... todos volvemos a empezar.» · Rótulo: Hierro IV |
-| 2:18-2:20 | Negro absoluto | «Un nuevo año... despierta.» |
-| 2:20-2:30 | Los ocho echan a correr cuesta arriba, caen facturas, kills en pareja, campeones nuevos | Rótulos: «Nuevos objetivos» · «Nuevas metas» · «Nuevos retos» |
-| 2:30-2:35 | Título en hielo | «La cuesta de enero» · 7 de enero |
+| 0:00-0:06 | Nieve sobre la Grieta, de noche | (nada) |
+| 0:06-0:24 | Una fiesta por nota: Nochebuena, Navidad, Nochevieja, Reyes. Al lado, «Buscar partida» sin pulsar | «Nochebuena... Navidad... Nochevieja... Reyes.» |
+| 0:24-0:40 | La cola parada en 00:00; contador que sube hasta 6.483 | «Demasiadas fiestas... para tan poca SoloQ. Pero este año... hemos luchado.» · 6.483 partidas |
+| 0:40-0:56 | Nacho: la curva sube, Diamante a pantalla completa... y cae | «Algunos tocaron el cielo... y se cayeron de él.» |
+| 0:56-1:06 | Ráfaga de campeones de todos | (nada: manda la música) |
+| 1:06-1:18 | Teyeno, Master. Fede, de Plata a Platino | «Master. 400 LP» · «Platino, por fin» |
+| 1:18-1:28 | Segunda ráfaga: kills, muertes, derrotas | (nada) |
+| 1:28-1:52 | xPATQ, Álvaro, Borja, xPeris y Morgan; al final, todos los emblemas a la vez | «Otros... lo intentaron.» |
+| 1:52-1:54 | Negro. Se rompen todos los emblemas | (silencio) |
+| 1:54,9 | Título en hielo: «La cuesta de enero» | (golpe) |
+| 1:58-2:12 | Los ocho en Hierro IV, pequeños, al pie de una cuesta enorme, y echan a andar | «Un nuevo año... despierta. Hierro cuatro... para todos.» · 7 de enero |
 
 ## Datos
 - 6.483: suma de victorias y derrotas de las ocho cuentas principales esta temporada, a 21 de diciembre.
@@ -46,10 +44,7 @@ segundo, golpes y cortes). Voz grave, solo frases sueltas. Borrador sin aprobar.
 ## Voz (22 dic 2026)
 - Referencia de Álvaro: el primer teaser (youtu.be/erLk59H86ww), narrado por Andy Serkis: grave, susurrada, rasgada y con pausas largas. Se busca el estilo, no
   copiar su voz.
-- Base: Gabo (`o0SveC0zgHFuCsEO3vHR`), Eleven v4, etiquetas `[very deep voice] [raspy] [ominously] [slowly]` y `[whispers]` al final. Para bajarlo:
-  `asetrate=48000*0.86` (unos 2,6 semitonos), graves +4 dB y sala corta. Alternativa: Osborne (`Vpv1YgvVd6CHIzOTiTt8`). Pendiente de elegir.
+- Forzar a Gabo más grave (bajándole el tono) no le gusta. Pendiente de elegir, sin forzar y con sala corta: Gabo (`o0SveC0zgHFuCsEO3vHR`), Arconte
+  (`QtPMrakdgePQIUwOX7Ut`), Bosco (`0vrPGvXHhDD3rbGURCk8`) u Osborne (`Vpv1YgvVd6CHIzOTiTt8`). Eleven v4, `[dramatically] [slowly]` y `[softly]` al final.
 
-## Pista instrumental propuesta por Álvaro (youtu.be/7zciCXEcXog, 2:12)
-Limpia, sin diálogos. Medida el 22 de diciembre: notas sueltas en 6,7 · 12,1 · 17,3 · 24,0 · 28,1; la orquesta entra en 0:40-0:41 y sube hasta 1:51; se corta
-en 1:52, golpe en 1:54,9 y final muy tranquilo hasta 2:10. Dura 23 s menos que el tráiler y **no trae el golpe grande del final** (2:20 en el original): o el
-tráiler se recorta a 2:12 y el título sale en 1:54,9, o hace falta otra versión. La voz larga encaja de 0:24,6 a 0:40,4, justo antes de la orquesta.
+Pista: youtu.be/7zciCXEcXog, 2:12, sin diálogos. El archivo lo tiene que dejar Álvaro en `video/out/musica/`.
