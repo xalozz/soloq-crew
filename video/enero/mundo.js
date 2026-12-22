@@ -11,7 +11,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), L = (t, a, b) => cl((t - a) / (b - a)), mix = (a, b, k) => a + (b - a) * k;
 const suave = (x) => x * x * x * (x * (x * 6 - 15) + 10), H1 = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5; return x - Math.floor(x); };
 export const LOSAS = [['xPeris', 'emerald'], ['FesAo 11', 'platinum'], ['xALOzZ', 'emerald'], ['ArNOOBal', 'diamond'], ['Teyeno tuniña', 'master'], ['xPATQ', 'emerald'], ['El Desgracias v2', 'platinum'], ['MoReGankFr3man', 'platinum']];
-const PX = (i) => (i - 3.5) * 7, PZ = (i) => -0.035 * PX(i) ** 2 + 3, PUEBLO = [175, 45], LADO = 1200, N = 1024;
+const PX = (i) => (i - 3.5) * 7, PZ = (i) => -0.012 * PX(i) ** 2 + 3, PUEBLO = [175, 45], LADO = 1200, N = 1024;
 
 // ---- Relieve
 const P = new Uint8Array(512); { const p = [...Array(256).keys()]; for (let i = 255; i > 0; i--) { const j = Math.floor(H1(i, 5) * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
@@ -78,7 +78,7 @@ function losa(i, tex) {
   const im = tex.image, an = 2.35, em = new THREE.Mesh(new THREE.PlaneGeometry(an, an * im.height / im.width), new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false })); em.position.set(0, .55, 0); em.renderOrder = -1; em.material.transparent = false; em.material.alphaTest = .28; gr.add(em);
   const ha = new THREE.Sprite(new THREE.SpriteMaterial({ map: brillo, blending: THREE.AdditiveBlending, depthWrite: false, color: { emerald: 0x2fe08a, platinum: 0x35d6cf, diamond: 0x5a8bff, master: 0xb757ff }[LOSAS[i][1]] })); ha.scale.set(6, 6, 1); ha.position.set(0, .5, -1.2); gr.add(ha);
   const fr = new THREE.Mesh(em.geometry, new THREE.MeshBasicMaterial({ map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); fr.position.set(0, .55, 1.12); fr.renderOrder = 3; gr.add(fr);
-  const no = new THREE.Mesh(new THREE.PlaneGeometry(4.3, .67), new THREE.MeshBasicMaterial({ map: texto(LOSAS[i][0]), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); no.position.set(0, -1.75, 1.34); gr.add(no); S.add(gr);
+  const no = new THREE.Mesh(new THREE.PlaneGeometry(4.3, .67), new THREE.MeshBasicMaterial({ map: texto(LOSAS[i][0]), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); no.position.set(0, -1.75, 1.34); { const g2 = document.createElement('canvas').getContext('2d'); g2.font = '600 90px Cinzel'; no.userData.w = Math.min(980, g2.measureText(LOSAS[i][0]).width) / 1024 * 4.3 / 2 + .06; } gr.add(no); S.add(gr);
   return { gr, m, em, ha, no, fr };
 }
 
@@ -152,11 +152,11 @@ const PLANOS = [
   // grúa que baja sobre el pueblo mientras se encienden las ventanas
   [12.1, 17.3, (k) => { const e = mix(k, suave(k), .4), a = mix(.35, 1.05, e), r = mix(74, 33, e), x = PUEBLO[0] + Math.cos(a) * r, z = PUEBLO[1] + Math.sin(a) * r; return { p: V3(x, Math.max(mix(52, 15.5, e), sobre(x, z, 2)), z), m: V3(PUEBLO[0], mix(11, 27, suave(L(k, .35, 1))), PUEBLO[1]), fov: 38, giro: mix(-.03, .03, e) }; }],
   // a ras de hielo, los fuegos se apagan uno a uno
-  [17.3, 24, (k) => { const e = mix(k, suave(k), .3); return { p: V3(mix(-30, 15.5, e), mix(.8, 2.4, e), mix(10.5, 12.5, e)), m: V3(mix(-10, 21, e), mix(2.4, 2.85, e), mix(4.5, -8, e)), fov: 35, giro: mix(.025, -.015, e) }; }],
+  [17.3, 24, (k) => { const e = mix(k, suave(k), .3); return { p: V3(mix(-30, 15.5, e), mix(.8, 2.4, e), mix(10.5, 12.5, e)), m: V3(mix(-10, 22, e), mix(2.4, 2.85, e), mix(4.5, -3, e)), fov: 35, giro: mix(.025, -.015, e) }; }],
   // travelling pegado a las losas
-  [24, 28.1, (k) => { const e = mix(k, suave(k), .35), x = mix(-24.2, -10.2, e), z = -.035 * x * x + 3; return { p: V3(x + mix(2.6, -2.2, e), mix(2.1, 2.7, e), z + 11.1), m: V3(x, 2.92, z), fov: 31, giro: mix(-.03, .02, e) }; }],
+  [24, 28.1, (k) => { const e = mix(k, suave(k), .35), x = mix(-24.2, -10.2, e), z = -.012 * x * x + 3; return { p: V3(x + mix(2.6, -2.2, e), mix(2.1, 2.7, e), z + 11.1), m: V3(x, 2.92, z), fov: 31, giro: mix(-.03, .02, e) }; }],
   // retroceso con grúa: aparecen las ocho y, detrás, la montaña
-  [28.1, 33.5, (k) => { const e = 1 - (1 - k) ** 2.2; return { p: V3(mix(1.5, 0, e), mix(1.5, 8.6, e), mix(9.5, 37.5, e)), m: V3(0, mix(4.2, 14, e), mix(0, -40, e)), fov: mix(30, 41, e), giro: 0 }; }],
+  [28.1, 33.5, (k) => { const e = 1 - (1 - k) ** 2.6; return { p: V3(0, mix(1.8, 8.6, e), mix(14.5, 43.5, e)), m: V3(0, mix(2.9, 6.2, e), mix(0, -40, e)), fov: mix(36, 41, e), giro: 0 }; }],
   // empuje hacia la losa de Nacho, que se resquebraja desde dentro
   [33.5, 40.6, (k, t) => { const e = k ** 2.1, i = 3, te = Math.max(0, t - 37.6) / 3, s = te * te * .055; return { p: V3(PX(i) + mix(3.0, .1, e) + Math.sin(t * 41) * s, mix(2.3, 3.9, e) + Math.sin(t * 53) * s, PZ(i) + mix(12.6, 3.9, e)), m: V3(PX(i) + Math.sin(t * 37) * s, mix(2.62, 3.9, e), PZ(i)), fov: mix(31, 30, e), giro: mix(.04, 0, e) + Math.sin(t * 47) * s * .2 }; }],
   // Nacho: la cámara persigue su curva hasta atravesar las nubes
@@ -194,6 +194,9 @@ function estado(t, tc) {
   cohetes.material.uniforms.uC.value = tc < 24 ? 13.4 : 1e6; cohetes.visible = en || pl[0] === 17.3;
   // losas
   losas.forEach(({ m, em, ha, no, fr }, i) => { const g = i === 3 && tc < 41 ? L(t, 35.6, 40.3) ** 2 : 0, pasa = Math.exp(-((((C.position.x + (pl[0] === 24 ? mix(-2.6, 2.2, k) : 0)) - PX(i)) / 4.2) ** 2)), base = tc < 24 ? .30 : pl[0] === 24 ? .28 + 1.3 * pasa : pl[0] === 28.1 ? mix(.3, 1.15, L(t, 28.5 + Math.abs(i - 3.5) * .5, 29.2 + Math.abs(i - 3.5) * .5)) : i === 3 ? .8 + g * 1.7 : .5; m.userData.g.value = g; fr.material.color.setScalar(cl(base, 0, 3) * 1.15); em.material.color.setScalar(base * 1.25 + .1); ha.material.opacity = cl(base * .22 + g * .4); ha.scale.setScalar(6 + g * 6); no.material.opacity = pl[0] === 17.3 ? .7 : pl[0] === 24 ? cl(.45 + pasa) : pl[0] === 33.5 && i === 3 ? 1 : cl(base * .95); });
+  { // ningún nombre a medias: se desvanece antes de tocar el borde del cuadro o de quedar tapado por otra losa
+    const am = pl[0] === 28.1 ? mix(1, 1.45, L(k, 0, .5)) : 1, pr = losas.map(({ gr, no }) => { const es = Math.min(am, Math.max(1, 1.95 / no.userData.w), pl[0] === 28.1 ? 1.95 / no.userData.w : 9); no.scale.setScalar(es); gr.updateMatrixWorld(); const w = no.userData.w * es, q = [[-w, .3], [w, .3], [-w, -.3], [w, -.3]].map(([x, y]) => V3(x, y - 1.75, 1.34).applyMatrix4(gr.matrixWorld)), z = q.map((v) => -v.clone().applyMatrix4(C.matrixWorldInverse).z), n = q.map((v) => v.clone().project(C)), c = [-1.95, 1.95].map((x) => V3(x, -1.75, 0).applyMatrix4(gr.matrixWorld).project(C).x); return { z: Math.min(...z), x0: Math.min(...n.map((v) => v.x)), x1: Math.max(...n.map((v) => v.x)), y0: Math.min(...n.map((v) => v.y)), y1: Math.max(...n.map((v) => v.y)), c0: Math.min(...c), c1: Math.max(...c) }; });
+    losas.forEach(({ no }, i) => { const a = pr[i]; let m = a.z < .5 ? 0 : Math.min(L(Math.min(a.x0 + 1, 1 - a.x1), .012, .06), L(Math.min(a.y0 + .755, .755 - a.y1), .012, .06)); pr.forEach((b, j) => { if (j !== i && losas[j].gr.visible && b.z > .5 && b.z < a.z) m = Math.min(m, L(Math.max(a.x0 - b.c1, b.c0 - a.x1), 0, .025), Math.max(a.y0 - b.y1, b.y0 - a.y1) > 0 ? 1 : L(Math.max(a.x0 - b.x1, b.x0 - a.x1), .01, .04)); }); if (pl[0] === 17.3) m *= L(t, APAGA(i) + .1, APAGA(i) + .5); if (nac && tc >= ND) m = 0; no.material.opacity *= m; no.visible = m > 0; }); }
   nieve.material.uniforms.uCa.value.copy(C.position); nieve.material.uniforms.uDen.value = tc < 12.1 ? .22 : nac && tc > 45 && tc < ND ? .07 : en ? .5 : .75;
   // la curva de Nacho
   losas[3].gr.visible = tc < NA; if (joya) { const [a, b] = linea, sb = tc >= NA && tc < NC, bj = tc >= NC && tc < ND; a.m.visible = sb; b.m.visible = b.c.visible = bj; joya.visible = rayos.visible = tc > 53 && tc < ND; nubes.visible = nac && tc > 45; caida.visible = tc >= ND && tc < NE;

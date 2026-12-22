@@ -36,6 +36,7 @@ Datos a 21 de diciembre: 6.483 partidas = 3.251 victorias + 3.232 derrotas de la
 según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
 
 ## Por dónde seguimos (22 de diciembre de 2026, tarde)
+- **Versión 5** (`out/enero-v5*.mp4`): las ocho losas más separadas y una regla en `mundo.js` que desvanece cualquier nombre antes de que lo corte el cuadro o lo tape otra losa.
 - **Versión 4** (`out/enero-v4*.mp4`): más pausa tras «todo se para», «season» con la «o» entera (empalme en `season.py`), Nacho cae hasta Platino II (su suelo real,
   15 dic), mofa para todos, las ocho losas se ven con nombre, y la explosión final en 1:51,2, con el último golpe de la orquesta (antes, 0,6 s tarde).
 - ElevenLabs rechazaba generaciones nuevas esa tarde («Query rejected»). Los originales de la voz están en `out/voz/`.

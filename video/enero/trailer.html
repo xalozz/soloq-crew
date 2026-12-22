@@ -52,7 +52,7 @@ window.pinta=t=>{for(const c in IM)IM[c].style.display='none';let h='',tab='',go
  // 1. El mundo 3D: arranque, título y final (los planos y la cámara están en mundo.js)
  const en3d=MUNDO.activo(t)||CENTRO.activo(t);$('tres').style.display=en3d?'block':'none';if(en3d&&CENTRO.activo(t)){nieve=0;$('tres').style.opacity=1;CENTRO.pinta(t,$('tres').getContext('2d'),window.MUESTRAS??10)}else if(en3d){MUNDO.pinta(t,$('tres').getContext('2d'),window.MUESTRAS??(t<12.1||t>45&&t<65.1?16:t<17.3||t>119?10:8));nieve=0;$('tres').style.opacity=t<41?L(t,3.6,7.4):1}
  h+=T('SoloQ Crew',500,40,vis(t,1.2,5.2,1),`letter-spacing:${mix(.5,.72,L(t,1.2,5.2))}em;font-weight:500`);
- {const o=vis(t,29.3,33.3,.7,.5);if(o>0)h+=T(num(1+6482*(1-(1-L(t,29.3,31.4))**3)),265,150,o,`font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.04em`)+T('partidas',445,38,o,'letter-spacing:.6em;font-weight:500')}
+ {const o=vis(t,29.3,33.3,.7,.5);if(o>0)h+=T(num(1+6482*(1-(1-L(t,29.3,31.4))**3)),205,150,o,`font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.04em`)+T('partidas',380,38,o,'letter-spacing:.6em;font-weight:500')}
  // 2. Rótulos de la parte central. Los tiempos son los golpes de la canción (ver centro.js y mundo.js)
  const K=CENTRO.T;
  h+=T('ArNOOBal',790,96,vis(t,45.6,49,.6),`letter-spacing:${mix(.05,.09,L(t,45.6,49))}em`)+T('Diamante',800,110,vis(t,57.4,60.8,.25,.5),`letter-spacing:${mix(.10,.2,L(t,57.4,61))}em`,'hielo')+T('Platino II',800,72,vis(t,66.1,68.9,.6,.4),'letter-spacing:.12em');
