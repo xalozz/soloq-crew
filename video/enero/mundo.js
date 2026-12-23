@@ -26,7 +26,7 @@ export function altura(x, z) {
   h += (ruido(x * 0.05, z * 0.05) + 0.5) * 2.4 * sm(33, 62, r); h = mix(h, 9 + ruido(x * 0.06, z * 0.06) * 2.5, 1 - sm(26, 74, rp)); return h - 0.5 * (1 - sm(30, 44, r));
 }
 
-let R, S, C, K, comp, bloom, final, U, losas = [], fuegos = [], luces = [], agua, ventanas, arbol, nieve, llamas, cohetes, senda, andan = [], linea = [], nubes, joya, caida, rayos, acum, actx;
+let R, S, C, K, comp, bloom, final, U, losas = [], fuegos = [], luces = [], agua, ventanas, arbol, nieve, llamas, cohetes, senda, andan = [], linea = [], luna, nubes, joya, caida, rayos, acum, actx;
 const T0 = { value: 0 };
 
 const COMUN = /* glsl */`
@@ -93,7 +93,7 @@ export async function crea(lienzo, lp) {
   S.add(terreno(th));
   const ci = new THREE.Mesh(new THREE.SphereGeometry(2000, 48, 32), new THREE.ShaderMaterial({ uniforms: U, side: THREE.BackSide, depthWrite: false, vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: COMUN + 'varying vec3 d; void main(){ gl_FragColor=vec4(cielo(normalize(d),1.),1.); }' })); S.add(ci);
   { const s2 = new THREE.Scene(); s2.add(ci.clone()); U.uAurora.value = .25; const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(s2, 0, .1, 2500).texture; S.environmentIntensity = 1.3; U.uAurora.value = 0; }
-  const lu = new THREE.DirectionalLight(0xbcd4ff, 2.6); lu.position.copy(U.uLuna.value).multiplyScalar(60); S.add(lu); S.add(new THREE.HemisphereLight(0x33507f, 0x0a1220, .7));
+  const lu = luna = new THREE.DirectionalLight(0xbcd4ff, 2.6); lu.position.copy(U.uLuna.value).multiplyScalar(60); S.add(lu); S.add(new THREE.HemisphereLight(0x33507f, 0x0a1220, .7));
   // lago helado que refleja
   agua = new Reflector(new THREE.CircleGeometry(41, 96), { textureWidth: 1920, textureHeight: 1080, clipBias: .002, multisample: 4, shader: { name: 'hielo', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, uT: T0 }, vertexShader: 'uniform mat4 textureMatrix; varying vec4 vU; varying vec3 w; void main(){ vU=textureMatrix*vec4(position,1.); w=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: `uniform sampler2D tDiffuse; varying vec4 vU; varying vec3 w; float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);} float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);} float fb(vec2 p){return vn(p)*.5+vn(p*2.1+3.)*.3+vn(p*4.7+9.)*.2;}
@@ -151,8 +151,8 @@ const PLANOS = [
   [0, 12.1, (k, t) => { const u = L(t, 3.5, 12.3), e = mix(u, suave(u), .35), q = camino([[330, 0, 380], [285, 0, 300], [215, 0, 235], [165, 0, 165]], e); q.y = mix(150, 62, e); q.y = Math.max(q.y, sobre(q.x, q.z, 14)); return { p: q, m: V3(mix(70, 40, e), mix(70, 40, e), mix(-90, -160, e)), fov: 42, giro: mix(.10, -.05, e) }; }],
   // grúa que baja sobre el pueblo mientras se encienden las ventanas
   [12.1, 17.3, (k) => { const e = mix(k, suave(k), .4), a = mix(.35, 1.05, e), r = mix(74, 33, e), x = PUEBLO[0] + Math.cos(a) * r, z = PUEBLO[1] + Math.sin(a) * r; return { p: V3(x, Math.max(mix(52, 15.5, e), sobre(x, z, 2)), z), m: V3(PUEBLO[0], mix(11, 27, suave(L(k, .35, 1))), PUEBLO[1]), fov: 38, giro: mix(-.03, .03, e) }; }],
-  // a ras de hielo, los fuegos se apagan uno a uno
-  [17.3, 24, (k) => { const e = mix(k, suave(k), .3); return { p: V3(mix(-30, 15.5, e), mix(.8, 2.4, e), mix(10.5, 12.5, e)), m: V3(mix(-10, 22, e), mix(2.4, 2.85, e), mix(4.5, -3, e)), fov: 35, giro: mix(.025, -.015, e) }; }],
+  // desde el primer fuego la cámara retrocede: los ocho a la vista mientras la oscuridad se los lleva de izquierda a derecha
+  [17.3, 24, (k) => { const e = mix(k, suave(k), .6); return { p: V3(mix(-35, -19.7, e), mix(2.2, 9, e), mix(14, 30, e)), m: V3(mix(-14.8, -8.7, e), mix(2.5, 1.75, e), mix(-1.75, 5.7, e)), fov: mix(42, 48, e), giro: mix(.025, -.01, e) }; }],
   // travelling pegado a las losas
   [24, 28.1, (k) => { const e = mix(k, suave(k), .35), x = mix(-24.2, -10.2, e), z = -.012 * x * x + 3; return { p: V3(x + mix(2.6, -2.2, e), mix(2.1, 2.7, e), z + 11.1), m: V3(x, 2.92, z), fov: 31, giro: mix(-.03, .02, e) }; }],
   // retroceso con grúa: aparecen las ocho y, detrás, la montaña
@@ -181,12 +181,13 @@ const PLANOS = [
 ];
 export const activo = (t) => PLANOS.some(([a, b]) => t >= a && t < b);
 const sal2 = (x) => 1 - (1 - cl(x)) ** 3;
-const APAGA = (i) => 19.1 + i * .56;
+const APAGA = (i) => 20 + i * .5; // el primero, con «se apagan»
 
 function estado(t, tc) {
   T0.value = t; const pl = PLANOS.find(([a, b]) => tc >= a && tc < b), k = L(t, pl[0], pl[1]), c = pl[2](k, t), pulso = (a, s) => (Math.sin(t * a + s) + Math.sin(t * a * 1.73 + s * 2.1)) * .5;
   C.position.copy(c.p).add(V3(pulso(1.1, 1), pulso(.9, 2), pulso(1, 3)).multiplyScalar(.018)); C.up.set(Math.sin(c.giro), Math.cos(c.giro), 0); C.fov = c.fov; C.updateProjectionMatrix(); C.lookAt(c.m); C.updateMatrixWorld();
   const fin = tc > 100, nac = tc >= NA && tc < NE; U.uAurora.value = fin ? mix(.12, .95, L(t, 114.85, 116.4)) * mix(1, .75, L(t, 121, 131)) : tc < 12.1 ? .16 : nac ? mix(.10, .6, L(t, 54, 57.3)) * (1 - L(t, 61.5, 64.5) * .85) : .10; U.uLunaI.value = fin ? .9 : 1;
+  luna.intensity = pl[0] === 17.3 ? .35 : 2.6; // sin destellos en el canto de las losas mientras se apagan los fuegos
   // fuegos
   const I = llamas.material.uniforms.uI.value; fuegos.forEach(({ l, i }) => { const v = fin || nac ? 0 : 1 - L(t, APAGA(i), APAGA(i) + .28), f = v * (.82 + .18 * Math.sin(t * 11 + i * 5) * Math.sin(t * 7.3 + i)); I[i] = v; l.intensity = f * 60; U.uF.value[i].w = f * 1.3; });
   // pueblo
@@ -210,3 +211,8 @@ function estado(t, tc) {
 }
 // desenfoque de movimiento: media de varias muestras dentro del obturador (180°)
 export function pinta(t, ctx, muestras = 6) { for (let i = 0; i < muestras; i++) { estado(t + (i / muestras) / 60, t); comp.render(); actx.globalAlpha = 1 / (i + 1); actx.drawImage(R.domElement, 0, 0); } ctx.globalAlpha = 1; ctx.drawImage(acum, 0, 0); }
+// para el sonido: posición en pantalla y distancia de los fuegos y de la punta de la curva (mismo cálculo que la imagen, sin pintarla)
+export function sonda(t) {
+  estado(t, t); const en = (p) => { const z = -p.clone().applyMatrix4(C.matrixWorldInverse).z, n = p.clone().project(C); return [z > 0 ? n.x : Math.sign(p.clone().applyMatrix4(C.matrixWorldInverse).x) * 9, n.y, C.position.distanceTo(p) * (z > 0 ? 1 : -1)]; }, f = llamas.material.uniforms.uI.value;
+  const c = t < NC ? linea[0]?.cu.getPoint(SUBE(t)) : t < ND ? linea[1]?.cu.getPoint(BAJA(t)) : null; return { fuegos: fuegos.map(({ i }) => [...en(V3(PX(i), 1.9, PZ(i) + 4.6)), f[i]]), punta: c && t >= NA && t < ND ? [...en(c), c.y] : null };
+}

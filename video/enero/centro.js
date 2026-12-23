@@ -9,15 +9,16 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), L = (t, a, b) => cl((t - a) / (b - a)), mix = (a, b, k) => a + (b - a) * k;
 const suave = (x) => x * x * x * (x * (x * 6 - 15) + 10), sal = (x, n = 3) => 1 - (1 - x) ** n, H = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5; return x - Math.floor(x); };
 const AN = 17.8, AL = 10.54, D0 = 15; // tamaño de la ilustración y distancia a la que llena el plano
-export const T = { TEY: 69.1, TEY2: 73.1, FEDE: 77.07, FEDE2: 79.05, CINCO: 81.06, RAF: 91.09, OCHO: 93.13, VALLE: 97.06, NUM: 101.24, CIMA: 105.23, CORTE: 111.2, TITULO: 114.8 };
+export const T = { TEY: 69.1, TEY2: 73.1, FEDE: 77.07, FEDE2: 79.05, CINCO: 81.06, RAF: 91.09, OCHO: 93.13, VALLE: 97.06, NUM: 101.24, CIMA: 105.2, CORTE: 111.16, TITULO: 114.8 };
 export const NUMS = [['Yasuo_0', 'v'], ['LeeSin_0', 'd'], ['Vex_0', 'b'], ['Galio_0', 'm']];
 export const CINCO = [['Alistar_0', 'emerald', 1.1, 1.3], ['Aphelios_0', 'emerald', .6, 2.2], ['Malzahar_0', 'platinum', 1.8, 1.9], ['Pantheon_0', 'platinum', .4, 2.1], ['Fizz_0', 'platinum', 4.4, 2.2]];
 const R3 = ['Briar_0', 'Yunara_0', 'Zed_0', 'Ezreal_0', 'Braum_0', 'Thresh_0', 'Rengar_0', 'Ornn_0', 'Kennen_0', 'Caitlyn_0', 'Nocturne_0', 'Pyke_0', 'Diana_0', 'Chogath_0', 'Heimerdinger_0', 'Alistar_0', 'Aphelios_0', 'Malzahar_0', 'Pantheon_0', 'Fizz_0', 'Galio_0', 'Zac_24'];
 const OCHO = [['Pantheon_0', .53, 0], ['Heimerdinger_0', .70, 1], ['Aphelios_0', .55, 0], ['Diana_0', .68, 1], ['Chogath_0', .62, 1], ['Alistar_0', .605, 0], ['Malzahar_0', .63, 0], ['Fizz_0', .80, 0]]; // 1 = llegó a su meta
 // dónde está la cara de cada uno (unidades de la escena), para que la cámara la busque
 const CARA = { Diana_0: [3.2, 2.2], Briar_0: [.4, 2.2], Zed_0: [2, 1.5], Yunara_0: [3, 2.6], Alistar_0: [1.8, 1.6], Fizz_0: [5, 1.9], Galio_0: [.2, 3.6], Kennen_0: [2.5, 1], Thresh_0: [2, 2], Zac_24: [3, 2], Malzahar_0: [2.2, 2.9], Nocturne_0: [1, 1], Ornn_0: [1, 2], Ezreal_0: [1.5, 1.8], Pyke_0: [1, 1.5], Heimerdinger_0: [3, 1.2], Yasuo_0: [3, 1.2], Vex_0: [2.5, 1.5], Rengar_0: [1.5, 1.5], LeeSin_0: [1.5, 1.5], Braum_0: [3.6, 2.6], Caitlyn_0: [3.4, 2.6], Chogath_0: [2.6, 1.2], Aphelios_0: [.8, 2.9], Pantheon_0: [.5, 2.9] };
-export const C3 = [0, 1, 2, 2.5, 3, 3.5, 4, 4.25, 4.5, 4.75, 5, 5.25, 5.5, 5.625, 5.75, 5.875].map((x) => 105.23 + x);
-export const C2 = [0, .25, .5, .75, 1, 1.25, 1.5, 1.75].map((x) => 91.09 + x * 1.02);
+// los cortes van con los tambores: dos golpes de orquesta y luego tres tambores por segundo (medidos en la pista, 23 dic 2026)
+export const C3 = [105.2, 106.22, 107.2, 107.53, 107.86, 108.16, 108.5, 108.85, 109.15, 109.49, 109.82, 110.12, 110.46, 110.79];
+export const C2 = [91.09, 91.31, 91.9, 92.1, 92.49, 92.62, 92.78, 92.95]; // el redoble que lleva a la tercera cima
 export const cinco = (i) => [81.06, 83.03, 85.02, 87.03, 89.05, 91.09][i];
 
 let R, S, C, comp, bloom, final, acum, actx, cartas = {}, emb = {}, polvo, ascuas, textos = {}, panel = [], anicos, luz, halo; const U = { uT: { value: 0 }, uC: { value: new THREE.Color(1, 1, 1) } };
@@ -98,9 +99,11 @@ function estado(t, tc) {
     if (!v) cam(V3(mix(-1.2, 0, e), mix(-3.1, 2.2, e * .8 + k * .2), mix(6.2, 20.5, e)), V3(0, mix(1.2, -.5, e), 0), mix(.07, 0, e), mix(52, 38, e)); else cam(V3(mix(7.5, -2.5, suave(cl(k))), mix(-1.8, -.6, k), mix(12.6, 14.6, k)), V3(mix(4.2, -.5, suave(cl(k))), mix(.5, -.2, k), 0), mix(-.05, .01, k), 38); final.uniforms.uFr.value = v ? mix(.15, .5, k) : .05; bloom.strength = .5 + x * .6; polvo.visible = true; }
   else if (tc < T.CIMA) { // cuatro golpes, cuatro letreros
     const i = Math.min(3, Math.floor(tc - T.NUM + .005)), k = t - T.NUM - i, [n, w] = NUMS[i], s = i % 2 ? 1 : -1, e = sal(cl(k), 3), x = Math.exp(-k * 7); ver(n, { luz: .5 + x * .5, lado: 2, filo: 1.3 }); const l = textos[w]; l.visible = true; l.position.set(0, [.3, .3, .35, .25][i], 3.2); l.rotation.y = s * mix(.42, .05, e); l.scale.setScalar([.78, .78, .66, .86][i]); cam(V3(s * mix(3.6, .5, e), mix(-1.4, .2, e), mix(9.6, 13.6, e) - k * .5), V3(0, .3, 1), s * mix(.08, .01, e), 40); }
-  else if (tc < T.CORTE) { const i = C3.findLastIndex((a) => tc >= a), a = C3[i], z = C3[i + 1] ?? T.CORTE; golpe(R3[i % R3.length], i * 5 + 1, (t - a) / (z - a), z - a, mix(1, 1.35, L(tc, T.CIMA, T.CORTE))); cartas[R3[i % R3.length]].u.uL.value = mix(.85, 1.45, L(tc, 107.5, T.CORTE)); }
+  else if (tc < T.CORTE) { const i = C3.findLastIndex((a) => tc >= a), a = C3[i], z = C3[i + 1] ?? T.CORTE; golpe(R3[i % R3.length], i * 5 + 1, (t - a) / (z - a), z - a, mix(1, 1.35, L(tc, T.CIMA, T.CORTE))); const g = tc >= 107.2 ? Math.exp(-(t - a) * 13) : 0; cartas[R3[i % R3.length]].u.uL.value = mix(.85, 1.3, L(tc, 107.5, T.CORTE)) * (1 + .4 * g); C.fov *= 1 - .085 * g; C.updateProjectionMatrix(); bloom.strength = .42 + .15 * g; }
   else { // corte: los emblemas estallan a cámara lenta hacia nosotros
     const v = t - T.CORTE, w = (1 - Math.exp(-v * 1.6)) / 1.6 + v * .22; anicos.visible = true; polvo.visible = v < 2; U.uC.value.setScalar(.5 * (1 - L(v, .5, 2))); anicos.children.forEach((m, i) => { const { p, v: ve, r } = m.userData; m.position.copy(p).addScaledVector(ve, w * 1.35); m.position.y -= v * v * .42; m.rotation.set(r.x * w * 1.3, r.y * w * 1.3, r.z * w); const b = mix(4.2, 1.0, L(v, 0, 1.6)) * (.55 + .9 * Math.abs(Math.sin(r.x * w * 2 + i))); m.material.color.setRGB(b * .86, b * .95, b * 1.1); }); cam(V3(mix(-.8, .5, L(v, 0, 3)), mix(-.5, .2, L(v, 0, 3)), 15.5 - v * .5), V3(0, 0, 0), .02 * v, 40); final.uniforms.uN.value = L(v, 1.7, 2.75); bloom.strength = .7; final.uniforms.uFr.value = .35; }
   const p = 1.0; C.position.x += (Math.sin(t * 1.3) + Math.sin(t * 2.9 + 1)) * .02 * p; C.position.y += (Math.sin(t * 1.1 + 2) + Math.sin(t * 3.3)) * .016 * p; C.updateMatrixWorld();
 }
 export function pinta(t, ctx, n = 8) { for (let i = 0; i < n; i++) { estado(t + (i / n) / 60, t); comp.render(); actx.globalAlpha = 1 / (i + 1); actx.drawImage(R.domElement, 0, 0); } ctx.globalAlpha = 1; ctx.drawImage(acum, 0, 0); }
+// para el sonido: dónde están los añicos más cercanos (x en pantalla, distancia a la cámara)
+export function sonda(t) { estado(t, t); C.updateMatrixWorld(); const r = []; anicos.children.forEach((m, i) => { const q = m.position.clone().applyMatrix4(C.matrixWorldInverse); r.push([i, Math.atan2(q.x, Math.abs(q.z)) / (Math.PI / 2), Math.sign(-q.z) * q.length()]); }); return r; }

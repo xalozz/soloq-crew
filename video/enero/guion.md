@@ -7,7 +7,7 @@ en la toma 2 sonó «sisón» y no vale. «Hierro cuatro» va susurrado (`[whisp
 |---|---|---|---|---|
 | 0:00 | Casi nada | Negro; vuelo rasante entre montañas nevadas de noche, con el pueblo y el lago helado al fondo | «Hay un momento... al final de cada año... en el que todo se para.» | SoloQ Crew |
 | 0:12,1 | Nota | Grúa que baja sobre el pueblo: las ventanas y el árbol se encienden, cohetes detrás | «Unas luces se encienden...» | |
-| 0:17,3 | Nota | A ras del lago helado, ocho fuegos ante ocho losas de hielo; se apagan uno a uno | «...y otras... se apagan.» | |
+| 0:17,3 | Nota | La cámara retrocede ante ocho fuegos y ocho losas de hielo; se apagan uno a uno, de izquierda a derecha | «...y otras... se apagan.» | |
 | 0:24,0 | Nota | Travelling pegado a las losas: dentro de cada una, el emblema de cada jugador | «Ocho nombres. Una season.» | |
 | 0:28,1 | Nota | La cámara retrocede y sube: las ocho juntas bajo la montaña | «Seis mil cuatrocientas ochenta y tres partidas.» | 6.483 partidas |
 | 0:33,5 | Sube la tensión | Empuje hacia la losa de Nacho, que se resquebraja desde dentro y estalla en blanco | «Y lo dimos... todo.» | |
@@ -47,20 +47,27 @@ según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
 - Capas de las ilustraciones: `capas.py` (FLUX.2 klein en local) y `capas_final.py`, salen en `out/capas` desde `out/splash`.
 - Rehacerla (unos 6 minutos): `cd video/enero && node render.cjs trailer video`, renombrar `out/trailer-mudo.mp4` a `out/enero-mudo.mp4`, y desde `out`
   `python ../enero/sonido.py enero-voz-arconte enero-mezcla.wav musica/enero.wav sfx`.
-- Efectos: ver la tabla del final. `sonido.py` sin carpeta de efectos da la versión 5 exacta; con `sfx`, la versión 6.
+- Efectos: ver la tabla del final. `sonido.py` sin carpeta de efectos da solo música y voz.
 - Siguiente: personajes 3D del grupo a partir de fotos (con permiso), para las antorchas del final.
 
-## Efectos de sonido (versión 6, 22 de diciembre de 2026)
-Generados con ElevenLabs (`eleven_text_to_sound_v3`, flow `PLS7lcC4vwvDUqNykKHm`, 259 créditos). Las 23 tomas están en `out/sfx/tomas/`; las elegidas, en `out/sfx/`.
-Regla: acompañan a la canción sin taparla y ninguno está hecho por código. Elegidos por medidas (nadie los ha escuchado antes de enviarlos): **falta el visto bueno de Álvaro**.
+## Versión 7 (23 de diciembre de 2026)
+Lo que pidió Álvaro tras la 6 y cómo quedó:
+- **Campeones de 1:45 a 1:51**: van con los tambores, que son **tres golpes por segundo** desde 1:47,2 (antes se cortaba a dos y a cuatro, por eso no cuadraban).
+  Tiempos medidos en la pista, en `C3` de `centro.js`; el redoble de 1:31, en `C2`. Los elos estallan en 1:51,16.
+- **Fuegos (0:17-0:24)**: plano nuevo que retrocede con los ocho a la vista. El primero se apaga con «se apagan» y luego uno cada medio segundo, de izquierda a derecha.
+- **Efectos**: cada sonido sale de un objeto que se ve. `node sonda.cjs` saca de la cámara el lado, la distancia y la altura de cada cosa (`out/sonda.json`) y `sonido.py`
+  coloca el sonido ahí. Regla de Álvaro: **no es pegar un sonido y ya; tiene dirección, ángulo y distancia**.
 
-| Momento | Efecto | Archivo (toma) |
+| Momento | Qué suena | Tomas (`out/sfx/tomas/`) |
 |---|---|---|
-| 0:19-0:23,8 | Un soplido por cada fuego que se apaga, dos tomas alternas | `fuego1` (1), `fuego2` (2) |
-| 0:37-0:40,3 | El hielo cruje por dentro, flojito | `hielo` (5) |
-| 0:43-0:57 | Energía que crece y se agudiza con la curva; se corta justo antes del Diamante | `subida` (3) |
-| 1:02-1:05,1 | Caída cada vez más fuerte, y golpe con crujido al chocar con el hielo | `caida` (4), `golpe` (1), `crujido` (añicos 3) |
-| 1:51,2-1:54,7 | Rotura seca y un grave que se pierde mientras flotan los trozos | `anicos` (5), `grave` (añicos 1) |
+| 0:00-0:40 | Viento con nieve, muy flojo; una racha cruza el lago de izquierda a derecha y apaga los fuegos | `viento2`, `viento1` |
+| 0:17-0:24 | Cada fuego crepita en su sitio y se calla al apagarse (nada de soplidos) | `llama1` |
+| 0:37-0:40,5 | Grietas en la losa, del mismo material que el golpe de la caída, cada vez más seguidas | `anicos3`, `golpe1`, `glaciar1` |
+| 0:40,6-0:57 | Haz de energía inestable (el carácter del sable de Kylo Ren, sonido propio): sube y baja de tono con el elo y suena lejos cuando la cámara está lejos | `sable2`, `sable1` |
+| 1:01-1:05 | El mismo haz pierde tono y se viene encima; el golpe contra el hielo, igual que en la 6 (**le gustó**) | `sable2`, `tajo3`, `golpe1`, `anicos3` |
+| 1:51,2-1:54,7 | Explosión pesada, los ocho emblemas por su sitio de la fila y los trozos que pasan junto a la cámara, cada uno por su lado | `emblemas1`, `estalla4`, `anicos3`, `pasa2`, `pasa3` |
 
-De 1:21 a 1:45 no hay: la canción ya golpea en cada corte. Para quitar o cambiar uno solo hay que volver a mezclar (segundos), no hace falta sacar el vídeo de nuevo:
-`cd out`, `python ../enero/sonido.py enero-voz-arconte enero-mezcla-fx.wav musica/enero.wav sfx` y montar el audio sobre `enero-v5.mp4` con `-c:v copy`.
+- **Cómo oír sin oír**: en el mismo flow de ElevenLabs, los nodos «Sonidos numerados 2» (junta sonidos en un vídeo) y «Oyente 2» (Gemini los describe a ciegas).
+  Anuncia unos 2.900 créditos, pero cobra entre 30 y 100. No sustituye al oído de Álvaro: sirve para descartar lo que no se reconoce.
+- Rehacer: `node sonda.cjs`, `node render.cjs trailer video` (unos 7 minutos; renombrar a `out/enero-mudo-7.mp4`) y desde `out`
+  `python ../enero/sonido.py enero-voz-arconte enero-mezcla-7.wav musica/enero.wav sfx sonda.json`. Solo sonido: segundos.
