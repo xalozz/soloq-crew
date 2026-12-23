@@ -10,7 +10,9 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
   const b = await chromium.launch({ args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 640, height: 360 } });
   p.on('pageerror', (e) => console.log('ERROR', e.message));
   await p.goto(`http://127.0.0.1:${srv.address().port}/enero/trailer.html`); await p.waitForFunction(() => window.prepara); await p.evaluate(() => window.prepara());
-  const d = await p.evaluate(() => { const cam = []; for (let i = Math.round(12.1 * 30); i <= 24 * 30; i++) cam.push([i, ...MUNDO.camara(Math.min(i / 30, 23.999))]); return { cam, losas: MUNDO.sitios() }; });
+  // cada plano lleva su propia cámara: un corte no puede emborronar el siguiente
+  const PL = { vuelo: [0, 12.1], pueblo: [12.1, 17.3], lago: [17.3, 24], losas: [24, 28.1], ocho: [28.1, 33.5], grieta: [33.5, 40.6], hilo: [40.6, 45.05], curva1: [45.05, 49.09], curva2: [49.09, 53.06], curva3: [53.06, 57.07], diamante: [57.07, 61.09], caida: [61.09, 65.09], golpe: [65.09, 69.1], titulo: [114.8, 119], cuesta: [119, 132] };
+  const d = await p.evaluate((PL) => { const planos = {}; for (const n in PL) { const [a, z] = PL[n], c = []; for (let i = Math.ceil(a * 30 - 1e-6); i <= Math.ceil(z * 30); i++) c.push([i, ...MUNDO.camara(Math.max(a + 1e-4, Math.min(i / 30, z - 1e-3)))]); planos[n] = { t: [a, z], cam: c }; } return { planos, cam: [...planos.pueblo.cam, ...planos.lago.cam], losas: MUNDO.sitios(), ...MUNDO.trazos() }; }, PL);
   fs.writeFileSync(path.join(OUT, 'escena.json'), JSON.stringify(d));
   // cuadrículas del relieve: [nombre, centro x, centro z, lado en metros, puntos]
   for (const [n, cx, cz, l, k] of [['grande', 0, -60, 1300, 1000], ['pueblo', 175, 45, 190, 760], ['lago', 0, 0, 150, 600]]) {
@@ -20,5 +22,5 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
   // nombres con la letra del tráiler (Cinzel), blanco sobre transparente
   const nom = await p.evaluate(() => MUNDO.sitios().map(({ n }) => { const c = document.createElement('canvas'); c.width = 2048; c.height = 320; const g = c.getContext('2d'); let px = 200; g.font = `900 ${px}px Cinzel`; while (g.measureText(n).width > 1960) g.font = `900 ${--px}px Cinzel`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(n, 1024, 168); return c.toDataURL('image/png').split(',')[1]; }));
   nom.forEach((x, i) => fs.writeFileSync(path.join(OUT, `nombre-${i}.png`), Buffer.from(x, 'base64')));
-  console.log('fotogramas', d.cam.length); await b.close(); srv.close();
+  console.log('planos', Object.entries(d.planos).map(([n, q]) => n + ' ' + q.cam.length).join(', ')); await b.close(); srv.close();
 })().catch((e) => { console.log('FALLO', e.message); process.exit(1); });

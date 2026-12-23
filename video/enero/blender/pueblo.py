@@ -107,19 +107,22 @@ def farola(mt, lm):
     M = Malla(); M.torno((0, 0, -.2), [(.26, 0), (.24, .3), (.12, .42)], 7, 2); M.caja((0, 0, 1.6), (.17, .17, 3.2), None, 1, .05); M.cuerno([(0, 0, 3.0), (.30, 0, 3.35), (.72, 0, 3.36), (.95, 0, 3.18)], [.09, .08, .06, .03], 6, 1); M.caja((.86, 0, 2.98), (.05, .05, .26), None, 4, .02); M.torno((.86, 0, 2.36), [(.10, 0), (.17, .04), (.15, .42), (.20, .44), (.05, .60)], 6, 4); M.torno((.86, 0, 2.42), [(.155, 0), (.15, .32)], 6, 5); M.piedra((.42, 0, 3.46), (.9, .28, .18), 3)
     return M.objeto("farola", [mt["madera"], mt["viga"], mt["piedra"], mt["nieve"], mt["hierro"], lm], .012, seg=1)
 
-def monta():
-    limpia(); AIRE.update(lejos=640., bajo=26., densidad=.34, color=(.080, .175, .345), suelo=Hc - 4); cielo(2.3, (.105, .225, .44), (.010, .030, .105), 1.15); sol(4.6, (.50, .72, 1.), 1.); sol(.65, (.38, .60, 1.), 12., B(-.4, .6, .7).normalized()); nv = nieve_mat(); te = terreno_mat(); mt = mats(); r = random.Random(21); cam = camara(T0, T1); en = lambda k: 12.45 + k * 3.35
+def caserio(mt, r, en, pa, cam):
     # casas en corro alrededor de la plaza, con calles y sin estorbar a la cámara
-    pa = [(c[1], c[3]) for c in DATOS["cam"] if T0 <= c[0] / FPS <= T1]; sitios = []; q = 0
+    sitios = []; q = 0
     for rad, n, d0 in ((18.5, 7, .16), (31, 11, .0), (44, 14, .13), (57, 13, .3)):
         for k in range(n):
             a = (k + d0 + r.uniform(-.16, .16)) / n * 2 * math.pi; R = rad + r.uniform(-1.8, 1.8); x, z = CX + math.cos(a) * R, CZ + math.sin(a) * R; W = r.uniform(4.6, 6.0) * (1.10 if rad < 20 else 1); L = W * r.uniform(1.10, 1.55); H = r.uniform(2.5, 3.3)
             if min(math.hypot(x - p[0], z - p[1]) for p in pa[len(pa) // 2:]) < 10.5 or any(math.hypot(x - s[0], z - s[1]) < 9.6 for s in sitios): continue
             sitios.append((x, z)); mira = math.atan2(-(z - CZ), x - CX) - math.pi / 2 + r.uniform(-.5, .5) + (r.choice((0, 0, .9, -.9)) if rad > 20 else 0); o, ch, fa = casa(f"casa{q}", W, L, H, 500 + q, mt, en(r.random() ** .9), r.random() < .85); y = min(float(altura(x + dx, z + dz)) for dx in (-2, 0, 2) for dz in (-2, 0, 2)); o.location = B(x, y - .10, z); o.rotation_euler[2] = -(-mira) if 0 else mira
             Mw = Matrix.Translation(o.location) @ Matrix.Rotation(mira, 4, "Z")
-            if ch: humo_tarjeta(Mw @ (ch + Vector((0, 0, .15))), cam, q)
+            if ch and cam: humo_tarjeta(Mw @ (ch + Vector((0, 0, .15))), cam, q)
             t = en(r.random()); l = punto(Mw @ (fa + Vector((.75, -.35, .1))), (1., .46, .14), 0, .10, f"farol{q}"); [(setattr(l.data, "energy", w), l.data.keyframe_insert("energy", frame=F(s))) for s, w in ((T0, 0), (t, 0), (t + .25, 170))]
             q += 1
+    return sitios
+def monta(plano="pueblo"):
+    limpia(); AIRE.update(lejos=640., bajo=26., densidad=.34, color=(.080, .175, .345), suelo=Hc - 4); cielo(2.3, (.105, .225, .44), (.010, .030, .105), 1.15); sol(4.6, (.50, .72, 1.), 1.); sol(.65, (.38, .60, 1.), 12., B(-.4, .6, .7).normalized()); nv = nieve_mat(); te = terreno_mat(); mt = mats(); r = random.Random(21); cam = camara("pueblo"); en = lambda k: -3. if k < .14 else 12.35 + (k - .14) / .86 * 3.45
+    pa = [(c[1], c[3]) for c in DATOS["planos"]["pueblo"]["cam"]]; sitios = caserio(mt, r, en, pa, cam)
     # suelo: nieve fina con calles pisadas; alrededor, la montaña
     for n in ("pueblo", "grande"):
         cx, cz, l, k = GRID[n]; s = np.linspace(-.5, .5, k) * l; X, Z = np.meshgrid(cx + s, cz + s); H = cuadricula(n).astype(float).copy()
@@ -127,7 +130,7 @@ def monta():
             P = np.stack([X, Z, X * 0], -1); H += ruido(P * .45, 2) * .16 + ruido(P * 1.7, 4) * .045; pis = np.zeros_like(H); d = np.hypot(X - CX, Z - CZ); pis = np.maximum(pis, .55 * paso(12.5, 8.5, d) * np.clip(.65 + ruido(P * .8, 7), 0, 1)); H -= .22 * paso(13, 9, d) * (1 + .5 * ruido(P * 2.6, 7)); an = np.arctan2(Z - CZ, X - CX)
             for a0 in (.62, 2.3, 3.75, 5.3): da = np.abs((an - a0 + ruido(np.stack([d * .07, d * 0, d * 0 + a0], -1)) * .28 + math.pi) % (2 * math.pi) - math.pi) * d; H -= .30 * paso(2.0, .9, da) * paso(68, 50, d) * (1 + .6 * ruido(P * 2.9, 8)); pis = np.maximum(pis, .85 * paso(1.9, .9, da) * paso(68, 50, d) * np.clip(.7 + ruido(P * 1.1, 9), 0, 1))
             for x, z in sitios: D = np.hypot(X - x, Z - z); H += .42 * paso(6.2, 3.6, D) * (1 + ruido(P * .9, 5)) * .7
-        og = malla_grid(f"t-{n}", X, -Z, H - (.2 if n == "grande" else 0), te if n == "grande" else nv, (np.abs(X - cx0) < 93) & (np.abs(Z - cz0) < 93) if n == "grande" and (cx0 := GRID["pueblo"][0]) and (cz0 := GRID["pueblo"][1]) else None)
+        og = malla_grid(f"t-{n}", X, -Z, H - (.2 if n == "grande" else 0), te if n == "grande" else (bpy.data.materials.get("suelo") or nieve_mat("suelo", roca=True)), (np.abs(X - cx0) < 93) & (np.abs(Z - cz0) < 93) if n == "grande" and (cx0 := GRID["pueblo"][0]) and (cz0 := GRID["pueblo"][1]) else None)
         if n == "pueblo": at = og.data.attributes.new("calle", "FLOAT", "POINT"); at.data.foreach_set("value", pis.astype(np.float32).ravel())
     plaza(mt, r); cohetes(r)
     lm = luz_mat("farolillo", (1., .48, .12), 0.); k = lm.node_tree.nodes["luz"].inputs[1]; anima(k, [(T0, .03), (12.9, .03), (13.2, 16.)]); fo = farola(mt, lm); fo.hide_render = True

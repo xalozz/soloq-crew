@@ -219,3 +219,9 @@ export function sonda(t) {
 // para Blender: cámara de un instante (posición, cuaternión, campo de visión) y sitio de cada losa y cada brasero
 export function camara(t) { estado(t, t); const q = C.getWorldQuaternion(new THREE.Quaternion()); return [C.position.x, C.position.y, C.position.z, q.x, q.y, q.z, q.w, C.fov]; }
 export const sitios = () => LOSAS.map(([n, r], i) => ({ n, r, x: PX(i), z: PZ(i), rot: losas[i].gr.rotation.toArray().slice(0, 3), apaga: APAGA(i) }));
+// para Blender: el trazado de la curva de Nacho (subida y bajada), por dónde va la punta en cada fotograma, el Diamante y la senda de la cuesta
+export function trazos() {
+  const P = (q) => [q.x, q.y, q.z], [a, b] = linea, pun = []; for (let i = Math.ceil(NA * 30); i <= Math.ceil(ND * 30); i++) { const t = Math.min(i / 30, ND - 1e-3), s = t < NC; pun.push([i, s ? 0 : 1, s ? a.arco(SUBE(t)) : b.arco(BAJA(t)), ...P(s ? a.cu.getPoint(SUBE(t)) : b.cu.getPoint(BAJA(t)))]); }
+  const an = []; for (let i = 119 * 30 - 1; i <= 132 * 30; i++) { estado(i / 30, i / 30); an.push([i, ...andan.map(([q]) => P(q.position))]); }
+  return { subida: a.cu.getSpacedPoints(1400).map(P), bajada: b.cu.getSpacedPoints(1400).map(P), punta: pun, joya: P(joya.position), senda: senda.getSpacedPoints(900).map(P), andan: an };
+}

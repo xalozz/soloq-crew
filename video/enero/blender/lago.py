@@ -1,4 +1,5 @@
-"""0:17,3-0:24 · El lago helado: ocho monolitos de hielo, ocho braseros y la oscuridad que se los lleva de izquierda a derecha."""
+"""El lago helado: ocho monolitos de hielo y ocho braseros. Sirve para seis planos: lago (se apagan los fuegos), losas (de cerca), ocho (todas),
+grieta (la de Nacho se rompe por dentro), hilo (estalla y sale el haz) y golpe (el emblema de Platino clavado en el hielo)."""
 import math
 import random
 
@@ -55,20 +56,25 @@ def brasero():
         a = k * math.pi / 2 + math.pi / 4; c, s = math.cos(a), math.sin(a); M.cuerno([(c * d, s * d, z) for d, z in ((.18, .52), (.52, .66), (.86, 1.02), (.98, 1.46), (.90, 1.86), (.72, 2.10))], [.075, .10, .10, .080, .048, .008], 7, 2); M.torno((c * .80, s * .80, .90), [(.125, 0), (.135, .05), (.115, .10)], 8, 3)
     return M
 
-def monta():
-    limpia(); AIRE.update(lejos=520., bajo=11., densidad=.55, color=(.085, .185, .36), suelo=-1.); cielo(1.7, (.105, .225, .44), (.010, .030, .105), 1.25); sol(5.2, (.50, .72, 1.), 1.2); sol(.75, (.38, .60, 1.), 12., B(-.75, .5, .55).normalized()); nv = nieve_mat(); te = terreno_mat(); ro = roca_mat(); hi = hielo_mat()
-    # relieve: el fino junto al lago y el grande alrededor
-    for n in ("lago", "grande"):
-        cx, cz, l, k = GRID[n]; s = np.linspace(-.5, .5, k) * l; X, Z = np.meshgrid(cx + s, cz + s); H = cuadricula(n).astype(float).copy()
-        if n == "lago": R = np.hypot(X, Z); H += paso(37, 46, R) * (ruido(np.stack([X * .35, Z * .35, X * 0], -1)) * .35 + .25); H[R < 36] = -.6
-        malla_grid(f"t-{n}", X, -Z, H - (.15 if n == "grande" else 0), te if n == "grande" else nv, (np.abs(X - GRID["lago"][0]) < 73) & (np.abs(Z - GRID["lago"][1]) < 73) if n == "grande" else None)
-    lago()
+def monta(plano="lago"):
+    global T0, T1
+    T0, T1 = tiempos(plano); fuego_vivo = plano == "lago"; limpia(); AIRE.update(lejos=520., bajo=11., densidad=.55, color=(.085, .185, .36), suelo=-1.); cielo(1.7, (.105, .225, .44), (.010, .030, .105), 1.25); sol(5.2, (.50, .72, 1.), 1.2); sol(.75, (.38, .60, 1.), 12., B(-.75, .5, .55).normalized()); nv = nieve_mat(); te = terreno_mat(); ro = roca_mat(); hi = hielo_mat()
+    relieves(te, nv); lago()
     # monolitos
     for i, d in enumerate(DATOS["losas"]):
         r = random.Random(40 + i); alto = 8.0 + r.uniform(-.5, 1.1) + (.9 if d["r"] in ("master", "diamond") else 0); base = pon(f"losa{i}", cristal(4.3, 2.4, alto, 11 + i), B(d["x"], 0, d["z"]), d["rot"][1] * 1., .035, 2); base.data.materials.append(hi); base.rotation_euler[0], base.rotation_euler[1] = r.uniform(-.03, .03), r.uniform(-.035, .035)
-        e, ve = cartel(IMG / f"{d['r']}.png", 2.95, (0, -1.20, 4.45), COLOR[d["r"]], f"emb{i}", base, 0, 3.0, .10); n, vn = cartel(OUT / f"nombre-{i}.png", 3.75, (0, -1.22, 2.02), (.74, .91, 1.), f"nom{i}", base, 0, 4.2, 1.); ta = d["apaga"]
-        anima(ve.outputs[0], [(T0, .55), (ta, .55), (ta + .45, 1.25), (ta + 1.1, 1.)]); anima(vn.outputs[0], [(T0, 0.), (ta + .10, 0.), (ta + .55, 1.)]); l = punto(B(d["x"], 4.1, d["z"]), COLOR[d["r"]], 0, .5, f"alma{i}"); l.visible_camera = l.visible_transmission = l.visible_glossy = False
-        for t, w in ((T0, 14.), (ta, 14.), (ta + .6, 60.)): l.data.energy = w; l.data.keyframe_insert("energy", frame=F(t))
+        e, ve = cartel(OUT / f"emblema-{d['r']}.png", 2.95, (0, -1.20, 4.45), COLOR[d["r"]], f"emb{i}", base, 0, 3.0, .10); n, vn = cartel(OUT / f"nombre-{i}.png", 3.75, (0, -1.22, 2.02), (.74, .91, 1.), f"nom{i}", base, 0, 4.2, 1.); ta = d["apaga"]
+        l = punto(B(d["x"], 4.1, d["z"]), COLOR[d["r"]], 0, .5, f"alma{i}"); l.visible_camera = l.visible_transmission = l.visible_glossy = False; cam_ = {round(c[0]): c for c in DATOS["planos"][plano]["cam"]}
+        if plano == "lago": ce, cn, cl_ = [(T0, .55), (ta, .55), (ta + .45, 1.25), (ta + 1.1, 1.)], [(T0, 0.), (ta + .10, 0.), (ta + .55, 1.)], [(T0, 14.), (ta, 14.), (ta + .6, 60.)]
+        elif plano == "losas":  # se encienden cuando la cámara pasa por delante
+            pa = [(f / FPS, math.exp(-((c[1] + mix(-2.6, 2.2, (f / FPS - T0) / (T1 - T0)) - d["x"]) / 4.2) ** 2)) for f, c in cam_.items() if f % 3 == 0]; ce, cn, cl_ = [(t, .55 + .75 * p) for t, p in pa], [(t, .42 + .58 * p) for t, p in pa], [(t, 30 + 120 * p) for t, p in pa]
+        elif plano == "ocho": q = 28.5 + abs(i - 3.5) * .5; ce, cn, cl_ = [(T0, .45), (q, .45), (q + .25, 1.35), (q + .7, 1.05)], [(T0, .35), (q, .35), (q + .4, 1.)], [(T0, 14.), (q, 14.), (q + .25, 190.), (q + .8, 90.)]
+        else: ce, cn, cl_ = [(T0, .45)], [(T0, .5 if plano == "grieta" else .28)], [(T0, 22.)]
+        if i == 3 and plano == "grieta": ce, cn, cl_ = [(T0, .9), (37.6, 1.), (39.6, 2.2), (40.6, 5.)], [(T0, 1.), (40.6, 1.6)], [(T0, 60.), (35.6, 60.), (37.6, 130.), (39.0, 800.), (40.0, 4200.), (40.6, 16000.)]
+        anima(ve.outputs[0], ce); anima(vn.outputs[0], cn)
+        for t, w in cl_: l.data.energy = w; l.data.keyframe_insert("energy", frame=F(t))
+        if i == 3 and plano in ("grieta", "hilo", "golpe"): rota(base, hi, plano, ro)
+        if i == 3 and plano in ("hilo", "golpe"): e.hide_render = n.hide_render = True; l.data.energy = 0; l.data.animation_data_clear(); continue
         for k in range(r.randint(3, 5)):  # astillas a los pies
             a = r.uniform(0, 6.28); s = pon("astilla", cristal(r.uniform(.5, 1.1), r.uniform(.4, .8), r.uniform(1.0, 2.6), 100 + i * 9 + k, False), base.location + Vector((math.cos(a) * 2.0, abs(math.sin(a)) * 1.3 - .1, -.1)), a, .02); s.data.materials.append(hi); s.rotation_euler[1] = r.uniform(.15, .5); s.rotation_euler[2] = a
         M = Malla(); ic = _ico_(3); v = ic[0] * np.array([3.1, 2.1, .62]); v = v * (1 + ruido(ic[0] * 1.7, i + 3)[:, None] * .20); M.mete(v + np.array([0, .15, -.18]), ic[1]); M.objeto(f"monton{i}", [nv], liso=True, pos=base.location)
@@ -77,17 +83,68 @@ def monta():
     asc = luz_mat("ascua", (1., .20, .025), 6.); caja = bpy.data.meshes.new("caja"); caja.from_pydata([(x * 1.5, y * 1.0, z * 2.9) for z in (0, 1) for y in (-1, 1) for x in (-.62, 1)], [], [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)])
     for i, d in enumerate(DATOS["losas"]):
         c = B(d["x"], 0, d["z"] + 4.6); ta = d["apaga"]; r = random.Random(i); q = pon(f"brasero{i}", me.data, c, r.uniform(-.4, .4)); q.modifiers.new("b", "BEVEL").width = .012
-        A = Malla(); [A.piedra((r.uniform(-.38, .38), r.uniform(-.38, .38), 1.28 + r.uniform(0, .10)), (.22, .2, .16), 0) for _ in range(16)]; ma = asc.copy(); A.objeto("ascuas", [ma], pos=c); em = ma.node_tree.nodes["luz"].inputs[1]; anima(em, [(T0, 7.), (ta, 7.), (ta + .5, 2.2), (ta + 2.5, .35)])
+        A = Malla(); [A.piedra((r.uniform(-.38, .38), r.uniform(-.38, .38), 1.28 + r.uniform(0, .10)), (.22, .2, .16), 0) for _ in range(16)]; ma = asc.copy(); A.objeto("ascuas", [ma], pos=c); em = ma.node_tree.nodes["luz"].inputs[1]; anima(em, [(T0, 7.), (ta, 7.), (ta + .5, 2.2), (ta + 2.5, .35)] if fuego_vivo else [(T0, .9 if plano == "losas" else .45)])
+        if not fuego_vivo: continue
         f = pon(f"llama{i}", caja.copy(), c + Vector((0, 0, 1.30))); f.data.materials.append(fuego_mat(i, ta)); h = pon(f"humo{i}", caja.copy(), c + Vector((0, 0, 1.35))); h.scale = (1.2, 1.2, 1.35); h.data.materials.append(humo_mat(i, ta)); f.visible_shadow = h.visible_shadow = False
         for t, v in ((T0, True), (ta + .06, False), (ta + 2.7, True)): h.hide_render = v; h.keyframe_insert("hide_render", frame=round(F(t)))
         for t, v in ((T0, False), (ta + .34, True)): f.hide_render = v; f.keyframe_insert("hide_render", frame=round(F(t)))
         l = punto(c + Vector((0, 0, 2.15)), (1., .40, .10), 0, .28, f"fuego{i}")
         for k in range(int(F(T0)) - 1, int(F(T1)) + 2, 2): t = k / FPS; v = 1 if t < ta else max(0, 1 - (t - ta) / .26); l.data.energy = 560 * v * (.86 + .14 * math.sin(t * 11 + i * 5) * math.sin(t * 7.3 + i)); l.data.keyframe_insert("energy", frame=k)
         chispas(i, c, ta, r)
-    orilla(ro, hi, nv); nevada(B(-24, 9, 14), (95, 80, 34), 15000, (2.2, -.6, -1.9), T0, T1, (.010, .034), .35)
-    foco = pon("foco", None)
-    for t, p in ((17.3, B(-22, 2, 2)), (20.0, B(-21, 2.5, 2)), (24.0, B(-2, 3, 4))): foco.location = p; foco.keyframe_insert("location", frame=F(t))
-    camara(T0, T1, foco, 1.2)
+    orilla(ro, hi, nv);  cs = DATOS["planos"][plano]["cam"]; me_ = cs[len(cs) // 2]; nevada(B(me_[1] + (8 if plano == "lago" else 0), 9, me_[3] - (8 if plano == "lago" else 14)), (95, 80, 34), 15000, (2.2, -.6, -1.9), T0, T1, (.010, .034 if plano in ("lago", "ocho") else .022), .35)
+    extra(plano, hi, nv, ro)
+    foco = pon("foco", None); x3 = DATOS["losas"][3]
+    for t, p in {"lago": ((17.3, B(-22, 2, 2)), (20.0, B(-21, 2.5, 2)), (24.0, B(-2, 3, 4))), "losas": [(c[0] / FPS, B(c[1] - .3, 2.9, -.012 * c[1] ** 2 + 4.2)) for c in DATOS["planos"]["losas"]["cam"][::6]], "ocho": ((28.1, B(0, 3, 3.5)), (33.5, B(0, 4, 2))), "grieta": ((T0, B(x3["x"], 3.5, x3["z"] + 1.2)),), "hilo": ((T0, B(-3.5, 3, 6)),), "golpe": ((T0, B(0, 2, 17)),)}[plano]: foco.location = p; foco.keyframe_insert("location", frame=F(t))
+    camara(plano, foco, {"lago": 1.2, "losas": .55, "ocho": 2., "grieta": .5, "hilo": 1.1, "golpe": .5}[plano])
+def rota(base, hi, plano, ro):
+    """la losa de Nacho: primero se abre por dentro y luego estalla. Los trozos son los mismos en los dos planos"""
+    piezas = trocea(base.data, 64, 9, (0, -.3, 4.3)); base.hide_render = True; r = random.Random(4); Mw = base.matrix_basis if 0 else __import__("mathutils").Matrix.LocRotScale(base.location, base.rotation_euler, None); nu = Vector((0, -.2, 4.3))
+    if plano == "grieta":  # corazón de luz que asoma por las grietas
+        n = Malla(); ic = _ico_(2); n.mete(ic[0] * np.array([1.15, .55, 2.5]) + np.array(nu), ic[1]); m = luz_mat("corazon", (.26, .66, 1.), 0.); anima(m.node_tree.nodes["luz"].inputs[1], [(T0, 0.), (36.8, .0), (37.6, 1.2), (39.0, 9.), (40.0, 44.), (40.6, 160.)]); o = n.objeto("corazon", [m]); o.matrix_world = Mw; o.visible_shadow = False
+    for k, (me, c) in enumerate(piezas):
+        me.materials.append(hi); o = pon("pieza", me); o.modifiers.new("b", "BEVEL").width = .02; d = c - nu; di = d.normalized() if d.length > .05 else Vector((0, -1, 0)); gi = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1)))
+        if plano == "grieta":
+            ini = 37.45 + r.random() * 2.2
+            for t in [T0] + [37.4 + q * .1 for q in range(33)]:
+                a = max(0, t - ini); ab = min(1, a / .10) * .030 + a ** 1.7 * .040; te = max(0, t - 38.6) ** 2 * .008; o.location = Mw @ (c + di * ab + Vector((r.uniform(-te, te), r.uniform(-te, te), r.uniform(-te, te)))); e = base.rotation_euler.copy(); o.rotation_euler = (e[0] + gi.x * ab * .16, e[1] + gi.y * ab * .16, e[2] + gi.z * ab * .16); o.keyframe_insert("location", frame=F(t)); o.keyframe_insert("rotation_euler", frame=F(t))
+        else:  # vuelan a cámara lenta, caen al hielo y resbalan
+            v = (Mw.to_3x3() @ di) * r.uniform(5, 15) + Vector((r.uniform(-2, 2), r.uniform(-4, 1), r.uniform(2, 9))); v = v + Vector((0, 5, 0)) if plano == "golpe" else v; p = Mw @ c; ro_ = Vector(base.rotation_euler); dt = 1 / 30; mi = min(me.dimensions) if hasattr(me, "dimensions") else .3; ini = 40.6 if plano == "hilo" else 40.6
+            fin = T1 if plano == "hilo" else 47.
+            for q in range(int((fin - ini) * 30) + 2):
+                if plano == "hilo" and q % 3 == 0 or (plano == "golpe" and q == int((fin - ini) * 30)): o.location = p; o.rotation_euler = ro_; o.keyframe_insert("location", frame=F(ini) + q); o.keyframe_insert("rotation_euler", frame=F(ini) + q)
+                h = dt * (.55 if plano == "hilo" else 1.2); v = v + Vector((0, 0, -9.8)) * h; p = p + v * h; ro_ = ro_ + gi * h * 4 * min(1, v.length / 6)
+                if p.z < .16: p.z = .16; v = Vector((v.x * .62, v.y * .62, abs(v.z) * .22)) if abs(v.z) > .6 else Vector((v.x * .95, v.y * .95, 0)); gi = gi * .6
+        curva_lineal(o)
+def polvo(pos, n, fuerza, t, dur, sem, color=(.85, .92, 1.), arriba=.35, tam=(.02, .07), brillo=.5):
+    """nube de cristales que sale despedida: puntos que se abren desde un sitio"""
+    r = np.random.RandomState(sem); m = Nodos(f"polvo{sem}"); mat = m.fin(m("AddShader", {0: m("BsdfDiffuse", {0: color}), 1: m("Emission", {0: color, 1: brillo})}), niebla=False)
+    for c in range(4):
+        d = r.normal(size=(n // 4, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True); d[:, 2] = np.abs(d[:, 2]) * arriba + .04; P = d * (r.rand(len(d), 1) ** .6); o = puntos(f"polvo{sem}-{c}", P, (tam[0] + (tam[1] - tam[0]) * r.rand(len(P)) ** 3) / (fuerza * mix(.6, 1.2, c / 3)), mat); o.location = pos; o.visible_shadow = False
+        for q in np.linspace(0, 1, 12): e = fuerza * mix(.6, 1.2, c / 3) * (1 - math.exp(-q * 3.2)) + .01; o.scale = (e, e, max(.01, e * (1 - q * .75))); o.keyframe_insert("scale", frame=F(t + q * dur))
+        o.hide_render = True; o.keyframe_insert("hide_render", frame=round(F(t)) - 1); o.hide_render = False; o.keyframe_insert("hide_render", frame=round(F(t)))
+def extra(plano, hi, nv, ro):
+    if plano == "hilo":
+        pu = [p for p in DATOS["punta"] if p[1] == 0 and T0 - .05 <= p[0] / FPS <= T1 + .05]; haz("subida", DATOS["subida"][:700], (.16, .52, 1.), .16, [(p[0] / FPS, p[2] / .5) for p in pu], 13., (.80, .93, 1.), True, T0, T1, 4.2); l = punto((0, 0, 0), (.30, .62, 1.), 0, .5, "punta")
+        for p in pu[::2]: f = p[0]; l.location = B(*p[3:6]) + Vector((0, 0, .4)); l.data.energy = mix(5200, 9000, (f / FPS - T0) / (T1 - T0)) * (.85 + .15 * math.sin(f * 2.1) * math.sin(f * .9)); l.keyframe_insert("location", frame=f); l.data.keyframe_insert("energy", frame=f)
+        l.visible_glossy = False; polvo(B(-3.5, 2.2, 3.4), 9000, 13, 40.6, 4.4, 1)
+    if plano == "golpe":
+        o, v = emblema("platinum", 5.6, .030, .5); o.location = B(-.2, 2.15, 17); o.rotation_euler = (-.24, .20, -.22); anima(v, [(T0, 2.4), (65.5, 1.3), (67.0, .55), (69.1, .22)]); r = random.Random(8)
+        for k in range(34):  # corona de hielo levantado por el golpe
+            a = k * 2.399 + r.uniform(-.3, .3); d = r.uniform(1.5, 4.4); al = r.uniform(.5, 1.9) * (1.25 - d / 6); c = pon("corona", cristal(al * .55, al * .34, al, 700 + k, False), B(math.cos(a) * d, -.15, 17 + math.sin(a) * d * .75), 0, .015); c.data.materials.append(hi); di = Vector((math.cos(a), -math.sin(a) * .8, 1.1)).normalized(); c.rotation_mode = "QUATERNION"; c.rotation_quaternion = di.to_track_quat("Z", "Y")
+        gr = Malla()
+        for k in range(22):  # grietas encendidas que corren por el hielo y se apagan
+            a = k / 22 * 6.28 + r.uniform(-.15, .15); p = np.array([math.cos(a) * .8, -17 + math.sin(a) * .8, .018]); pt = [p]
+            for q in range(r.randint(12, 24)): b = a + r.uniform(-1.05, 1.05); p = p + np.array([math.cos(b), math.sin(b), 0]) * r.uniform(.18, .62); pt.append(p)
+            gr.cuerno(pt, [mix(.030, .003, j / (len(pt) - 1)) * r.uniform(.6, 1.3) for j in range(len(pt))], 4)
+        m = luz_mat("grieta-roja", (1., .20, .06), 0.); anima(m.node_tree.nodes["luz"].inputs[1], [(T0, 34.), (65.5, 15.), (66.6, 5.), (69.1, 1.)]); gr.objeto("grietas", [m]); l = punto(B(0, .9, 17.6), (1., .26, .09), 0, .7, "brasa")
+        for t, w in ((T0, 9000), (65.4, 2600), (66.6, 700), (69.1, 160)): l.data.energy = w; l.data.keyframe_insert("energy", frame=F(t))
+        l = punto(B(0, 2.4, 19.5), (.25, .85, .95), 240, .8, "propia"); polvo(B(0, .3, 16.6), 4200, 8, T0 - .05, 4.2, 2, tam=(.012, .045)); polvo(B(0, .5, 17), 500, 7, T0 - .03, 3.4, 3, (1., .34, .08), .8, (.012, .03), 24.)
+def relieves(te, nv, pueblo=None):
+    """el fino junto al lago y el grande alrededor"""
+    for n in ("lago", "grande"):
+        cx, cz, l, k = GRID[n]; s = np.linspace(-.5, .5, k) * l; X, Z = np.meshgrid(cx + s, cz + s); H = cuadricula(n).astype(float).copy()
+        if n == "lago": R = np.hypot(X, Z); H += paso(37, 46, R) * (ruido(np.stack([X * .35, Z * .35, X * 0], -1)) * .35 + .25); H[R < 36] = -.6
+        malla_grid(f"t-{n}", X, -Z, H - (.15 if n == "grande" else 0), te if n == "grande" else (bpy.data.materials.get("suelo") or nieve_mat("suelo", roca=True)), (np.abs(X - GRID["lago"][0]) < 73) & (np.abs(Z - GRID["lago"][1]) < 73) if n == "grande" else None)
 def _ico_(n):
     import comun; return comun._ico(n)
 def chispas(i, c, ta, r):

@@ -3,8 +3,8 @@ const { chromium } = require('../node_modules/playwright');
 const { spawn, execFileSync } = require('child_process');
 const http = require('http'), fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '..'), OUT = path.join(RAIZ, 'out'), FPS = 30, PARTES = 8;
-const NOMBRE = process.argv[2], MODO = process.argv[3];
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
+const NOMBRE = process.argv[2], MODO = process.argv[3], EXTRA = process.env.BLENDER ? `?blender=${process.env.BLENDER}&paso=${process.env.PASO || 1}` : ''; // BLENDER=<carpeta> usa las imágenes de Blender
+const MIME = { '.html': 'text/html', '.png': 'image/png', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 (async () => {
   const srv = http.createServer((q, r) => {
     const u = decodeURIComponent(q.url.split('?')[0]), f = u.startsWith('/three/') ? path.join(RAIZ, '../web/node_modules', u) : path.join(RAIZ, u);
@@ -17,7 +17,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
     const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
     p.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(m.text().slice(0, 700)));
     p.on('pageerror', (e) => console.log('ERROR', e.message));
-    await p.goto(`http://127.0.0.1:${srv.address().port}/enero/${NOMBRE}.html`);
+    await p.goto(`http://127.0.0.1:${srv.address().port}/enero/${NOMBRE}.html${EXTRA}`);
     await p.waitForFunction(() => window.prepara); await p.evaluate(() => window.prepara()); return p;
   };
   if (MODO === 'fotos') {
