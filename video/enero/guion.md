@@ -79,5 +79,6 @@ Blender 5.3.1 en `D:\ia\blender\blender-5.3.1` (carpeta, sin instalar). Todo est
 - `blender/`: `comun.py` (piezas), `lago.py` (lago, losas, ocho, grieta, hilo, golpe), `pueblo.py`, `curva.py` (curva1-3, diamante, caida), `vuelo.py`, `cuesta.py` (titulo, cuesta), `acabado.py` (resplandor y color), `saca.py` (un plano) y `todo.sh` (varios).
 - Fotos sueltas: `blender.exe -b --factory-startup -P saca.py -- golpe fotos 66 --esc 45 --mu 10 --cpu` (a `out/blender/prueba`).
 - Versión buena: `bash todo.sh final "vuelo pueblo lago losas ocho grieta hilo curva1 curva2 curva3 diamante caida golpe titulo cuesta" --esc 100 --mu 56` (usa la gráfica; se puede parar y seguir).
+- Lo mismo cediendo la gráfica: `py espera.py final "<planos>" --esc 100 --mu 56`. Empieza cuando queda libre y se aparta si entra ComfyUI, un entrenamiento o un juego.
 - Montarlo con los títulos: `BLENDER=final node render.cjs trailer video` y después `sonido.py` como siempre. Para pruebas con 1 de cada 3 fotogramas, `PASO=3`.
 - **Mirar antes si la gráfica está libre** (`nvidia-smi`): si hay un entrenamiento de Álvaro, no se toca y se trabaja con `--cpu`.
