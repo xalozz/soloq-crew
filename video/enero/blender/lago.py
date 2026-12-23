@@ -1,0 +1,130 @@
+"""0:17,3-0:24 · El lago helado: ocho monolitos de hielo, ocho braseros y la oscuridad que se los lleva de izquierda a derecha."""
+import math
+import random
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Vector
+
+from comun import *
+
+T0, T1 = 17.3, 24.0
+COLOR = {"emerald": (.06, 1., .42), "platinum": (.05, .85, .90), "diamond": (.22, .42, 1.), "master": (.62, .16, 1.)}
+
+def hielo_mat():
+    """hielo de cuento: macizo y limpio, cantos que brillan, un resplandor azul en el corazón y escarcha solo abajo y arriba"""
+    m = Nodos("hielo"); ge = m("NewGeometry"); p = ge.outputs[0]; q = m("TexCoord").outputs[3]; z = m("SeparateXYZ", {0: q}).outputs[2]; n = m.ruido(.55, 3, .5, q, .9); f = m.ruido(5., 3, .6, q); b = m("Bump", {"Strength": .16, "Distance": .12, "Height": n}); be = m("Bevel", {0: .16}, samples=4); pt = m.mat_("SUBTRACT", 1, m("VectorMath", {0: be, 1: ge.outputs[3]}, operation="DOT_PRODUCT").outputs[1])
+    v = m("TexVoronoi", {"Vector": m("VectorMath", {0: q, 1: m("VectorMath", {0: m("TexNoise", {"Vector": q, "Scale": .8}).outputs[1], 1: (1.6, 1.6, 1.6)}, operation="MULTIPLY").outputs[0]}, operation="ADD").outputs[0], "Scale": .34}, feature="DISTANCE_TO_EDGE").outputs[0]; grieta = m.mat_("MULTIPLY", m.rango(v, .016, .0), m.rango(n, .42, .60))
+    ice = m("BsdfPrincipled", {"Base Color": (.80, .93, 1.), "Transmission Weight": 1., "Roughness": m.rango(n, .35, .75, .04, .22), "IOR": 1.28, "Normal": b}); fr = m("LayerWeight", {0: .35, 1: b}).outputs[1]
+    luz = m.rampa(n, (.30, (.001, .010, .026)), (.55, (.004, .044, .085)), (.78, (.022, .150, .235))); e = m("AddShader", {0: m("Emission", {0: luz, 1: .85}), 1: m("Emission", {0: (.30, .68, 1.), 1: m.mat_("ADD", m.mat_("MULTIPLY", m.mat_("POWER", fr, 2.6), .42), m.mat_("ADD", m.mat_("MULTIPLY", m.rango(pt, .015, .16), 1.0), m.mat_("MULTIPLY", grieta, .55)))})})
+    s = m("AddShader", {0: ice, 1: e}); esc = m.rango(m.mat_("ADD", m.mat_("MULTIPLY", f, .55), m.mat_("MAXIMUM", m.rango(z, 1.5, -.2, 0, .62, "LINEAR"), m.rango(z, 6.2, 8.4, 0, .50, "LINEAR"))), .62, .84); up = m("SeparateXYZ", {0: b.outputs[0]}).outputs[2]; k = m.mat_("MAXIMUM", m.mat_("MULTIPLY", esc, .85), m.rango(m.mat_("ADD", up, m.mat_("MULTIPLY", m.mat_("SUBTRACT", f, .5), .35)), .40, .50))
+    return m.fin(m("MixShader", {0: k, 1: s, 2: m("BsdfPrincipled", {"Base Color": (.72, .86, .98), "Roughness": .6})}), m("VolumeAbsorption", {0: (.11, .52, .84), 1: .46}))
+def cristal(ancho, fondo, alto, sem, plano=True):
+    r = random.Random(sem); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=(ancho, fondo, alto + .9), verts=bm.verts); bmesh.ops.translate(bm, vec=(0, 0, alto / 2 - .45), verts=bm.verts)
+    def corta(co, no): bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=Vector(no).normalized(), clear_outer=True); bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+    for sx in (-1, 1):  # cantos tallados
+        for sy in (-1, 1): a = r.uniform(.7, 1.5); corta((sx * ancho * r.uniform(.36, .43), sy * fondo * .5, 0), (sx, sy * a, r.uniform(-.03, .08))); corta((sx * ancho * .5, sy * fondo * r.uniform(.22, .32), alto * .3), (sx, sy * r.uniform(.25, .5), r.uniform(-.04, .10)))
+        corta((sx * ancho * r.uniform(.40, .46), 0, alto * .72), (sx, 0, r.uniform(.12, .34)))
+    lado = r.choice((-1, 1)); corta((lado * ancho * .12, 0, alto), (lado * r.uniform(.9, 1.5), r.uniform(-.25, .1), 1)); corta((-lado * ancho * .22, 0, alto * r.uniform(.95, .99)), (-lado * r.uniform(1.3, 2.4), r.uniform(-.2, .2), 1)); corta((0, fondo * .1, alto * .97), (r.uniform(-.2, .2), r.uniform(.6, 1.1), 1))
+    if plano: corta((0, -fondo * .36, alto * .92), (r.uniform(-.15, .15), -1, r.uniform(.45, .7)))
+    me = bpy.data.meshes.new("cristal"); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); return me
+def cartel(img, ancho, pos, color, nombre, padre, giro=0, fuerza=4., tinte=.0, mezcla=1.):
+    im = bpy.data.images.load(str(img), check_existing=True); al = im.size[1] / im.size[0]; me = bpy.data.meshes.new(nombre); a, h = ancho / 2, ancho * al / 2; me.from_pydata([(-a, 0, -h), (a, 0, -h), (a, 0, h), (-a, 0, h)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(); uv.data.foreach_set("uv", [0, 0, 1, 0, 1, 1, 0, 1])
+    m = Nodos(nombre); t = m("TexImage", interpolation="Cubic"); t.image = im; c = m.color(tinte, t.outputs[0], color); v = m("Value"); v.name = "vida"; v.outputs[0].default_value = 1.; e = m("Emission", {0: c, 1: m.mat_("MULTIPLY", v.outputs[0], fuerza)}); s = m("MixShader", {0: m.mat_("MULTIPLY", t.outputs[1], m.mat_("MULTIPLY", m.mat_("MINIMUM", v.outputs[0], 1.), mezcla)), 1: m("BsdfTransparent"), 2: e}); me.materials.append(m.fin(s))
+    o = pon(nombre, me, pos, giro); o.parent = padre; o.visible_shadow = False; return o, v
+def fuego_mat(i, ta):
+    """llama de animación: tres capas de color con el borde recortado, que suben, se tumban con la racha y se consumen"""
+    m = Nodos(f"fuego{i}"); q = m("TexCoord").outputs[3]; x, y, z = m("SeparateXYZ", {0: q}).outputs[:3]; T, V, W = m("Value"), m("Value"), m("Value"); T.name, V.name, W.name = "tiempo", "vida", "racha"; t, v, w = T.outputs[0], V.outputs[0], W.outputs[0]
+    h = m.mat_("DIVIDE", z, m.mat_("MAXIMUM", m.mat_("MULTIPLY", v, 2.25), .02)); sube = m("CombineXYZ", {0: x, 1: y, 2: m.mat_("SUBTRACT", z, m.mat_("MULTIPLY", t, 2.1))}).outputs[0]; n = m("TexNoise", {"Vector": m("VectorMath", {0: sube, 1: (i * 5.3, i * 2.1, 0)}, operation="ADD").outputs[0], "Scale": 1.35, "Detail": 2.}).outputs[1]; nx, ny, _ = m("SeparateXYZ", {0: n}).outputs[:3]
+    hc = m.mat_("MAXIMUM", h, 0); dx = m.mat_("SUBTRACT", x, m.mat_("ADD", m.mat_("MULTIPLY", m.mat_("SUBTRACT", nx, .5), m.mat_("MULTIPLY", hc, 1.15)), m.mat_("MULTIPLY", w, m.mat_("POWER", hc, 1.6)))); dy = m.mat_("SUBTRACT", y, m.mat_("MULTIPLY", m.mat_("SUBTRACT", ny, .5), m.mat_("MULTIPLY", hc, 1.15)))
+    r = m.mat_("SQRT", m.mat_("ADD", m.mat_("POWER", dx, 2.), m.mat_("POWER", dy, 2.))); R = m.mat_("MULTIPLY", m.mat_("POWER", m.mat_("MAXIMUM", m.mat_("SUBTRACT", 1, hc), 0), .80), m.rango(hc, -.05, .22, .30, .50)); lam = m.ruido(2.6, 2, .5, m("CombineXYZ", {0: x, 1: y, 2: m.mat_("SUBTRACT", m.mat_("MULTIPLY", z, .55), m.mat_("MULTIPLY", t, 2.6))}).outputs[0])
+    k = m.mat_("SUBTRACT", m.mat_("SUBTRACT", 1, m.mat_("DIVIDE", r, m.mat_("MAXIMUM", R, .001))), m.mat_("MULTIPLY", m.rango(lam, .40, .66), m.mat_("MULTIPLY", hc, 1.25))); den = m.mat_("MULTIPLY", m.rango(k, .0, .10), m.mat_("MULTIPLY", m.mat_("GREATER_THAN", z, 0.), m.mat_("GREATER_THAN", v, .03)))
+    c = m.rampa(m.mat_("ADD", k, m.mat_("MULTIPLY", m.mat_("SUBTRACT", .45, hc), .35)), (.04, (1., .085, .008)), (.24, (1., .25, .02)), (.46, (1., .52, .10)), (.78, (1., .84, .45))); m.a.links.new(m("VolumePrincipled", {"Density": 0., "Emission Color": c, "Emission Strength": m.mat_("MULTIPLY", den, 13.)}).outputs[0], m("OutputMaterial").inputs[1])
+    anima(t, [(T0 - 1, 0 + i * 3.7), (T1 + 1, T1 - T0 + 2 + i * 3.7)]); anima(v, [(T0 - 1, 1.), (ta - .10, 1.), (ta + .02, 1.18), (ta + .16, .45), (ta + .30, 0.)]); anima(w, [(ta - 1.1, .06), (ta - .25, .55), (ta + .05, 1.5)]); curva_lineal(m.a); return m.mat
+def humo_mat(i, ta):
+    m = Nodos(f"humo{i}"); q = m("TexCoord").outputs[3]; x, y, z = m("SeparateXYZ", {0: q}).outputs[:3]; T, V = m("Value"), m("Value"); t, v = T.outputs[0], V.outputs[0]; n = m("TexNoise", {"Vector": m("CombineXYZ", {0: x, 1: m.mat_("ADD", y, i * 3.), 2: m.mat_("SUBTRACT", z, m.mat_("MULTIPLY", t, 1.5))}), "Scale": 1.1, "Detail": 3.}).outputs[1]; nx, ny, nz = m("SeparateXYZ", {0: n}).outputs[:3]; h = m.mat_("DIVIDE", z, 3.4)
+    dx = m.mat_("SUBTRACT", x, m.mat_("ADD", m.mat_("MULTIPLY", m.mat_("SUBTRACT", nx, .42), m.mat_("MULTIPLY", h, 2.2)), m.mat_("MULTIPLY", h, .55))); dy = m.mat_("SUBTRACT", y, m.mat_("MULTIPLY", m.mat_("SUBTRACT", ny, .5), m.mat_("MULTIPLY", h, 2.2))); r = m.mat_("SQRT", m.mat_("ADD", m.mat_("POWER", dx, 2.), m.mat_("POWER", dy, 2.)))
+    d = m.mat_("MULTIPLY", m.rango(r, m.mat_("ADD", .10, m.mat_("MULTIPLY", h, .42)), .0), m.mat_("MULTIPLY", m.rango(nz, .40, .62), m.mat_("MULTIPLY", m.rango(h, 1., .35), m.mat_("MULTIPLY", v, m.mat_("GREATER_THAN", z, 0))))); m.a.links.new(m("VolumePrincipled", {"Color": (.55, .66, .85), "Density": m.mat_("MULTIPLY", d, 5.5)}).outputs[0], m("OutputMaterial").inputs[1])
+    anima(t, [(T0, 0.), (T1 + 1, T1 + 1 - T0)]); anima(v, [(ta + .10, 0.), (ta + .35, 1.), (ta + 1.3, .55), (ta + 2.6, 0.)]); curva_lineal(m.a); return m.mat
+def brasero():
+    """hierro y cuernos, al estilo de Freljord: pie de piedra, copa de ocho lados con remaches y cuatro cuernos que la abrazan"""
+    M = Malla(); M.torno((0, 0, -.1), [(.62, 0), (.60, .16), (.46, .22), (.44, .36), (.30, .42)], 8, 1, .2); M.torno((0, 0, .28), [(.20, 0), (.10, .12), (.085, .40), (.13, .46), (.085, .52), (.10, .64)], 8, 0); M.torno((0, 0, .90), [(.12, 0), (.34, .08), (.56, .26), (.66, .46), (.72, .47), (.72, .54), (.58, .54), (.44, .34), (.1, .26)], 8, 0, .39, tapa=False)
+    for k in range(8): a = k * math.pi / 4 + .39; M.piedra((math.cos(a) * .70, math.sin(a) * .70, 1.405), (.09, .09, .09), 3, sem=k)
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4; c, s = math.cos(a), math.sin(a); M.cuerno([(c * d, s * d, z) for d, z in ((.18, .52), (.52, .66), (.86, 1.02), (.98, 1.46), (.90, 1.86), (.72, 2.10))], [.075, .10, .10, .080, .048, .008], 7, 2); M.torno((c * .80, s * .80, .90), [(.125, 0), (.135, .05), (.115, .10)], 8, 3)
+    return M
+
+def monta():
+    limpia(); AIRE.update(lejos=520., bajo=11., densidad=.55, color=(.085, .185, .36), suelo=-1.); cielo(1.7, (.105, .225, .44), (.010, .030, .105), 1.25); sol(5.2, (.50, .72, 1.), 1.2); sol(.75, (.38, .60, 1.), 12., B(-.75, .5, .55).normalized()); nv = nieve_mat(); te = terreno_mat(); ro = roca_mat(); hi = hielo_mat()
+    # relieve: el fino junto al lago y el grande alrededor
+    for n in ("lago", "grande"):
+        cx, cz, l, k = GRID[n]; s = np.linspace(-.5, .5, k) * l; X, Z = np.meshgrid(cx + s, cz + s); H = cuadricula(n).astype(float).copy()
+        if n == "lago": R = np.hypot(X, Z); H += paso(37, 46, R) * (ruido(np.stack([X * .35, Z * .35, X * 0], -1)) * .35 + .25); H[R < 36] = -.6
+        malla_grid(f"t-{n}", X, -Z, H - (.15 if n == "grande" else 0), te if n == "grande" else nv, (np.abs(X - GRID["lago"][0]) < 73) & (np.abs(Z - GRID["lago"][1]) < 73) if n == "grande" else None)
+    lago()
+    # monolitos
+    for i, d in enumerate(DATOS["losas"]):
+        r = random.Random(40 + i); alto = 8.0 + r.uniform(-.5, 1.1) + (.9 if d["r"] in ("master", "diamond") else 0); base = pon(f"losa{i}", cristal(4.3, 2.4, alto, 11 + i), B(d["x"], 0, d["z"]), d["rot"][1] * 1., .035, 2); base.data.materials.append(hi); base.rotation_euler[0], base.rotation_euler[1] = r.uniform(-.03, .03), r.uniform(-.035, .035)
+        e, ve = cartel(IMG / f"{d['r']}.png", 2.95, (0, -1.20, 4.45), COLOR[d["r"]], f"emb{i}", base, 0, 3.0, .10); n, vn = cartel(OUT / f"nombre-{i}.png", 3.75, (0, -1.22, 2.02), (.74, .91, 1.), f"nom{i}", base, 0, 4.2, 1.); ta = d["apaga"]
+        anima(ve.outputs[0], [(T0, .55), (ta, .55), (ta + .45, 1.25), (ta + 1.1, 1.)]); anima(vn.outputs[0], [(T0, 0.), (ta + .10, 0.), (ta + .55, 1.)]); l = punto(B(d["x"], 4.1, d["z"]), COLOR[d["r"]], 0, .5, f"alma{i}"); l.visible_camera = l.visible_transmission = l.visible_glossy = False
+        for t, w in ((T0, 14.), (ta, 14.), (ta + .6, 60.)): l.data.energy = w; l.data.keyframe_insert("energy", frame=F(t))
+        for k in range(r.randint(3, 5)):  # astillas a los pies
+            a = r.uniform(0, 6.28); s = pon("astilla", cristal(r.uniform(.5, 1.1), r.uniform(.4, .8), r.uniform(1.0, 2.6), 100 + i * 9 + k, False), base.location + Vector((math.cos(a) * 2.0, abs(math.sin(a)) * 1.3 - .1, -.1)), a, .02); s.data.materials.append(hi); s.rotation_euler[1] = r.uniform(.15, .5); s.rotation_euler[2] = a
+        M = Malla(); ic = _ico_(3); v = ic[0] * np.array([3.1, 2.1, .62]); v = v * (1 + ruido(ic[0] * 1.7, i + 3)[:, None] * .20); M.mete(v + np.array([0, .15, -.18]), ic[1]); M.objeto(f"monton{i}", [nv], liso=True, pos=base.location)
+    # braseros, llamas, humo y su luz
+    me = brasero().objeto("brasero", [pintado("hierro", ((.010, .012, .018), (.030, .034, .046), (.085, .090, .110)), .42, metal=.85, esc=4, desgaste=(.34, .36, .42)), roca_mat("pie", nieve=.72), pintado("cuerno", ((.10, .075, .055), (.34, .27, .20), (.62, .53, .42)), .5, (2, 2, .6), esc=3, desgaste=(.85, .78, .66)), pintado("laton", ((.10, .050, .012), (.32, .17, .045), (.62, .38, .12)), .35, metal=.9)], .012); me.hide_render = me.hide_viewport = True
+    asc = luz_mat("ascua", (1., .20, .025), 6.); caja = bpy.data.meshes.new("caja"); caja.from_pydata([(x * 1.5, y * 1.0, z * 2.9) for z in (0, 1) for y in (-1, 1) for x in (-.62, 1)], [], [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)])
+    for i, d in enumerate(DATOS["losas"]):
+        c = B(d["x"], 0, d["z"] + 4.6); ta = d["apaga"]; r = random.Random(i); q = pon(f"brasero{i}", me.data, c, r.uniform(-.4, .4)); q.modifiers.new("b", "BEVEL").width = .012
+        A = Malla(); [A.piedra((r.uniform(-.38, .38), r.uniform(-.38, .38), 1.28 + r.uniform(0, .10)), (.22, .2, .16), 0) for _ in range(16)]; ma = asc.copy(); A.objeto("ascuas", [ma], pos=c); em = ma.node_tree.nodes["luz"].inputs[1]; anima(em, [(T0, 7.), (ta, 7.), (ta + .5, 2.2), (ta + 2.5, .35)])
+        f = pon(f"llama{i}", caja.copy(), c + Vector((0, 0, 1.30))); f.data.materials.append(fuego_mat(i, ta)); h = pon(f"humo{i}", caja.copy(), c + Vector((0, 0, 1.35))); h.scale = (1.2, 1.2, 1.35); h.data.materials.append(humo_mat(i, ta)); f.visible_shadow = h.visible_shadow = False
+        for t, v in ((T0, True), (ta + .06, False), (ta + 2.7, True)): h.hide_render = v; h.keyframe_insert("hide_render", frame=round(F(t)))
+        for t, v in ((T0, False), (ta + .34, True)): f.hide_render = v; f.keyframe_insert("hide_render", frame=round(F(t)))
+        l = punto(c + Vector((0, 0, 2.15)), (1., .40, .10), 0, .28, f"fuego{i}")
+        for k in range(int(F(T0)) - 1, int(F(T1)) + 2, 2): t = k / FPS; v = 1 if t < ta else max(0, 1 - (t - ta) / .26); l.data.energy = 560 * v * (.86 + .14 * math.sin(t * 11 + i * 5) * math.sin(t * 7.3 + i)); l.data.keyframe_insert("energy", frame=k)
+        chispas(i, c, ta, r)
+    orilla(ro, hi, nv); nevada(B(-24, 9, 14), (95, 80, 34), 15000, (2.2, -.6, -1.9), T0, T1, (.010, .034), .35)
+    foco = pon("foco", None)
+    for t, p in ((17.3, B(-22, 2, 2)), (20.0, B(-21, 2.5, 2)), (24.0, B(-2, 3, 4))): foco.location = p; foco.keyframe_insert("location", frame=F(t))
+    camara(T0, T1, foco, 1.2)
+def _ico_(n):
+    import comun; return comun._ico(n)
+def chispas(i, c, ta, r):
+    m = bpy.data.materials.get("chispa") or luz_mat("chispa", (1., .36, .06), 26., False); me = bpy.data.meshes.get("chispa")
+    if not me: ic = _ico_(0); me = bpy.data.meshes.new("chispa"); me.from_pydata((ic[0] * .017).tolist(), [], ic[1]); me.materials.append(m)
+    for k in range(13):
+        t = T0 - r.uniform(0, 1.5)
+        if k >= 9: t = ta - .02  # al apagarse suelta un puñado
+        while t < min(ta + .02, T1):
+            o = pon("ch", me); d = r.uniform(.9, 1.7); g = r.uniform(.9, 1.6) if k >= 9 else r.uniform(.1, .6); a = Vector((r.uniform(-.25, .25), r.uniform(-.25, .25), 1.5)); z = Vector((a.x + g + r.uniform(-.3, .4), a.y + r.uniform(-.5, .5), r.uniform(3.2, 5.6)))
+            for q in range(6): u = q / 5; o.location = c + a.lerp(z, u) + Vector((math.sin(u * 7 + k) * .16, math.cos(u * 6 + k * 2) * .16, 0)); o.scale = [max(.001, (1 - u) ** .6 * r.uniform(.7, 1.3))] * 3; o.keyframe_insert("location", frame=F(t + u * d)); o.keyframe_insert("scale", frame=F(t + u * d))
+            for q, v in ((t - .05, True), (t, False), (t + d, True)): o.hide_render = v; o.keyframe_insert("hide_render", frame=round(F(q)))
+            t += d + r.uniform(.0, .5)
+            if k >= 9: break
+def lago():
+    m = Nodos("lago"); ge = m("NewGeometry"); p = ge.outputs[0]; inc = m("SeparateXYZ", {0: ge.outputs[4]}); di = m("TexNoise", {"Vector": p, "Scale": .35, "Detail": 3.}).outputs[1]
+    def dentro(pr):  # lo que está a cierta profundidad se desplaza con la mirada
+        z = m.mat_("MAXIMUM", inc.outputs[2], .12); return m("CombineXYZ", {0: m.mat_("SUBTRACT", m("SeparateXYZ", {0: p}).outputs[0], m.mat_("MULTIPLY", m.mat_("DIVIDE", inc.outputs[0], z), pr)), 1: m.mat_("SUBTRACT", m("SeparateXYZ", {0: p}).outputs[1], m.mat_("MULTIPLY", m.mat_("DIVIDE", inc.outputs[1], z), pr)), 2: 0.}).outputs[0]
+    def placas(v, esc, an, dis=2.6): return m.rango(m("TexVoronoi", {"Vector": m("VectorMath", {0: v, 1: m("VectorMath", {0: di, 1: (dis, dis, 0.)}, operation="MULTIPLY").outputs[0]}, operation="ADD").outputs[0], "Scale": esc}, feature="DISTANCE_TO_EDGE").outputs[0], an, .0)
+    g1, g2, g3 = placas(p, .13, .010), placas(p, .42, .013, 1.4), placas(dentro(.35), .13, .045); g4 = placas(dentro(.8), .24, .050, 1.8); zo = m.rango(m.ruido(.11, 4, .6, p, .6), .48, .66); g = m.mat_("MAXIMUM", g1, m.mat_("MULTIPLY", g2, m.mat_("MULTIPLY", zo, .8))); le = m.rango(m.ruido(.55, 5, .62, dentro(.5), .8), .50, .80)
+    c = m.color(le, (.004, .016, .034), (.045, .120, .185)); c = m.color(m.mat_("MULTIPLY", g4, .20), c, (.18, .42, .58)); c = m.color(m.mat_("MULTIPLY", g3, .34), c, (.26, .52, .68)); c = m.color(m.mat_("MULTIPLY", g, .85), c, (.66, .84, .96))
+    h = m.mat_("SUBTRACT", m.mat_("MULTIPLY", m.ruido(.8, 3, vec=p), .25), m.mat_("MULTIPLY", g, .25)); ice = m("BsdfPrincipled", {"Base Color": c, "Roughness": m.mat_("ADD", m.rango(m.ruido(1.4, 4, vec=p), .35, .75, .035, .17), m.mat_("MULTIPLY", g, .3)), "IOR": 1.45, "Specular IOR Level": .75, "Normal": m("Bump", {"Strength": .10, "Distance": .06, "Height": h})})
+    ra = m("VectorMath", {0: p}, operation="LENGTH").outputs[1]; n = m.mat_("ADD", m.mat_("MULTIPLY", m.ruido(.10, 5, .62, p, 1.1), .78), m.mat_("MULTIPLY", m.ruido(.9, 4, vec=p), .22)); k = m.mat_("MAXIMUM", m.rango(n, .555, .635), m.rango(m.mat_("ADD", ra, m.mat_("MULTIPLY", n, 9.)), 37.5, 42.)); f = m.ruido(3.2, 4, vec=p)
+    nv = m("BsdfPrincipled", {"Base Color": m.color(m.rango(n, .5, .75), (.52, .67, .90), (.82, .89, .98)), "Roughness": .62, "Subsurface Weight": .2, "Subsurface Scale": .15, "Normal": m("Bump", {"Strength": .5, "Distance": .16, "Height": m.mat_("ADD", m.mat_("MULTIPLY", k, .8), m.mat_("MULTIPLY", f, .22))})}); mat = m.fin(m("MixShader", {0: k, 1: ice, 2: nv}))
+    a = np.arange(160) / 160 * 2 * math.pi; me = bpy.data.meshes.new("lago"); me.from_pydata([(math.cos(q) * 43, math.sin(q) * 43, .02) for q in a], [], [tuple(range(160))]); me.materials.append(mat); pon("lago", me)
+def orilla(ro, hi, nv):
+    r = random.Random(3); M = Malla()
+    for k in range(150):
+        a = r.uniform(0, 6.28); d = r.uniform(41, 56); x, z = math.cos(a) * d, math.sin(a) * d; t = r.uniform(.6, 1.6) if r.random() < .75 else r.uniform(2., 4.6); M.piedra(B(x, float(altura(x, z)) + t * .12, z), (t * r.uniform(.9, 1.5), t * r.uniform(.8, 1.2), t * r.uniform(.7, 1.15)), 0, sem=k)
+    M.objeto("rocas", [ro], .05)
+    for k in range(34):
+        a = r.uniform(0, 6.28); d = r.uniform(38.5, 41.5); al = r.uniform(1.2, 4.6); o = pon("pincho", cristal(al * .34, al * .26, al, 300 + k, False), B(math.cos(a) * d, -.35, math.sin(a) * d), a + r.uniform(-.6, .6), .02); o.data.materials.append(hi); o.rotation_euler[0], o.rotation_euler[1] = r.uniform(-.4, .4), r.uniform(-.45, .45)
+    ti = [abeto(s, 9., mats_abeto() if s == 0 else [bpy.data.materials["aguja"], bpy.data.materials["tronco"], nv]) for s in range(5)]; si = []
+    while len(si) < 900:
+        x, z = r.uniform(-170, 190), r.uniform(-215, 40); d = math.hypot(x, z)
+        if d < 50 or (math.hypot(x + 35, z - 14) < 24) or (d < 62 and r.random() < .5): continue
+        h = float(altura(x, z)); g = max(abs(float(altura(x + 2, z)) - h), abs(float(altura(x, z + 2)) - h)) / 2
+        if g > .75 or h > 74 or r.random() < h / 95: continue
+        si.append((x, z, r.uniform(.55, 1.25)))
+    bosque(ti, si)

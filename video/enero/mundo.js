@@ -216,3 +216,6 @@ export function sonda(t) {
   estado(t, t); const en = (p) => { const z = -p.clone().applyMatrix4(C.matrixWorldInverse).z, n = p.clone().project(C); return [z > 0 ? n.x : Math.sign(p.clone().applyMatrix4(C.matrixWorldInverse).x) * 9, n.y, C.position.distanceTo(p) * (z > 0 ? 1 : -1)]; }, f = llamas.material.uniforms.uI.value;
   const c = t < NC ? linea[0]?.cu.getPoint(SUBE(t)) : t < ND ? linea[1]?.cu.getPoint(BAJA(t)) : null; return { fuegos: fuegos.map(({ i }) => [...en(V3(PX(i), 1.9, PZ(i) + 4.6)), f[i]]), punta: c && t >= NA && t < ND ? [...en(c), c.y] : null };
 }
+// para Blender: cámara de un instante (posición, cuaternión, campo de visión) y sitio de cada losa y cada brasero
+export function camara(t) { estado(t, t); const q = C.getWorldQuaternion(new THREE.Quaternion()); return [C.position.x, C.position.y, C.position.z, q.x, q.y, q.z, q.w, C.fov]; }
+export const sitios = () => LOSAS.map(([n, r], i) => ({ n, r, x: PX(i), z: PZ(i), rot: losas[i].gr.rotation.toArray().slice(0, 3), apaga: APAGA(i) }));

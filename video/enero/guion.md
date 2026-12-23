@@ -71,3 +71,11 @@ Lo que pidió Álvaro tras la 6 y cómo quedó:
   Anuncia unos 2.900 créditos, pero cobra entre 30 y 100. No sustituye al oído de Álvaro: sirve para descartar lo que no se reconoce.
 - Rehacer: `node sonda.cjs`, `node render.cjs trailer video` (unos 7 minutos; renombrar a `out/enero-mudo-7.mp4`) y desde `out`
   `python ../enero/sonido.py enero-voz-arconte enero-mezcla-7.wav musica/enero.wav sfx sonda.json`. Solo sonido: segundos.
+
+## Prueba en Blender (23 de diciembre de 2026)
+Álvaro quiere que el mundo 3D se parezca a **las cinemáticas de Riot** (estilizado, no realista). Blender 5.3.1 en `D:\ia\blender\blender-5.3.1` (carpeta, sin instalar).
+- `node exporta.cjs` saca de `mundo.js` la cámara de cada fotograma, el relieve y los nombres a `out/blender/`. Así la cámara y el sonido siguen cuadrando.
+- `blender/comun.py` (mallas, materiales pintados, cielo con aurora, abetos, nieve), `lago.py` (0:17,3-0:24), `pueblo.py` (0:12,1-0:17,3), `acabado.py` (resplandor y color) y `saca.py`.
+- Todo está hecho por código, sin texturas ni modelos descargados. Estilo: Freljord (casas nórdicas con cuernos, hielo azul, braseros con cuernos).
+- Fotos: `blender.exe -b --factory-startup -P saca.py -- pueblo fotos 14.7 --esc 60 --mu 16 --cpu` (salen en `out/blender/prueba`). Vídeo: `-- lago video 17.3 24 --dir final`; sin `--cpu` usa la gráfica.
+- **Mirar antes si la gráfica está libre** (`nvidia-smi`): el 23 de diciembre estaba con un entrenamiento de Álvaro, y no hay que tocarlo.

@@ -1,0 +1,224 @@
+"""Piezas comunes de los planos en Blender: mallas hechas a mano, materiales pintados, cielo, relieve, abetos, nieve y cámara.
+Ejes: el tráiler usa (x, y arriba, z); Blender, (x, y, z arriba). Aquí todo entra como en el tráiler y se pasa con B()."""
+import json
+import math
+import random
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Quaternion, Vector
+
+AQUI = Path(__file__).resolve().parent; OUT = AQUI.parent.parent / "out" / "blender"; IMG = AQUI.parent / "img"; FPS = 30
+DATOS = json.loads((OUT / "escena.json").read_text(encoding="utf-8"))
+B = lambda x, y, z: Vector((x, -z, y))
+mix = lambda a, b, k: a + (b - a) * k
+paso = lambda a, b, x: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
+F = lambda t: t * FPS  # segundo del tráiler -> fotograma
+
+# ---------- relieve
+GRID = {"grande": (0, -60, 1300, 1000), "pueblo": (175, 45, 190, 760), "lago": (0, 0, 150, 600)}
+_h = {}
+def cuadricula(n):
+    if n not in _h: _h[n] = np.fromfile(OUT / f"relieve-{n}.f32", np.float32).reshape(GRID[n][3], GRID[n][3])
+    return _h[n]
+def altura(x, z):
+    x, z = np.asarray(x, float), np.asarray(z, float)
+    for n in ("pueblo", "lago", "grande"):
+        cx, cz, l, k = GRID[n]; u, v = ((x - cx) / l + .5) * (k - 1), ((z - cz) / l + .5) * (k - 1)
+        if n == "grande" or (np.all(u >= 0) and np.all(v >= 0) and np.all(u < k - 1) and np.all(v < k - 1)): break
+    h = cuadricula(n); u, v = np.clip(u, 0, k - 1.001), np.clip(v, 0, k - 1.001); i, j = u.astype(int), v.astype(int); a, b = u - i, v - j
+    return (h[j, i] * (1 - a) + h[j, i + 1] * a) * (1 - b) + (h[j + 1, i] * (1 - a) + h[j + 1, i + 1] * a) * b
+
+def ruido(p, s=0):  # ruido suave en 3D, -1 a 1, para dar forma a las mallas
+    p = np.asarray(p, float) + s * 17.13; i = np.floor(p).astype(np.int64); f = p - i; f = f * f * (3 - 2 * f); r = 0
+    def h(q): n = (q[..., 0] * 374761393 + q[..., 1] * 668265263 + q[..., 2] * 2147483647) & 0xFFFFFFFF; n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF; return ((n ^ (n >> 16)) & 0xFFFF) / 65535 * 2 - 1
+    for d in range(8): o = np.array([d & 1, d >> 1 & 1, d >> 2 & 1]); r = r + h(i + o) * np.prod(np.where(o, f, 1 - f), -1)
+    return r
+
+# ---------- mallas
+class Malla:
+    """Junta muchas piezas en un solo objeto. Cada pieza lleva su material y un tono al azar, como si se hubiera pintado una a una."""
+    def __init__(s): s.v, s.f, s.m, s.t, s.n = [], [], [], [], 0
+    def mete(s, v, f, m=0, tono=None):
+        v = np.asarray(v, float); s.v.append(v); s.f += [tuple(int(i) + s.n for i in c) for c in f]; s.m += [m] * len(f); s.t += [random.random() if tono is None else tono] * len(v); s.n += len(v)
+    def caja(s, c, t, rot=None, m=0, jit=.04, tono=None, cu=(1, 1)):
+        """caja con las esquinas movidas a mano; cu = cuánto se estrecha arriba (x, y)"""
+        q = np.array([[x, y, z] for z in (-.5, .5) for y in (-.5, .5) for x in (-.5, .5)]); q[4:, 0] *= cu[0]; q[4:, 1] *= cu[1]
+        q = q * np.array(t) + (np.random.rand(8, 3) - .5) * jit * min(t) * 2
+        if rot is not None: q = q @ np.array(rot).T
+        s.mete(q + np.array(c), [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)], m, tono)
+    def piedra(s, c, t, m=0, tono=None, sem=None):
+        r = np.random.RandomState(sem if sem is not None else random.randrange(1 << 30)); ic = _ico(1); d = ic[0] * (1 + (r.rand(len(ic[0]), 1) - .5) * .35); d = np.sign(d) * np.abs(d) ** .8; a = r.rand() * 6.28
+        R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); s.mete(d @ R.T * np.array(t) / 2 + np.array(c), ic[1], m, tono)
+    def torno(s, c, perfil, n=10, m=0, giro=0, tono=None, tapa=True):
+        p = np.array(perfil, float); a = np.arange(n) / n * 2 * math.pi + giro; v = np.concatenate([np.stack([np.cos(a) * r, np.sin(a) * r, np.full(n, z)], 1) for r, z in p]) + np.array(c)
+        f = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(p) - 1) for j in range(n)]
+        if tapa: f += [tuple(range(n))[::-1], tuple(range((len(p) - 1) * n, len(p) * n))]
+        s.mete(v, f, m, tono)
+    def cuerno(s, pts, radios, n=7, m=0, tono=None):
+        """tubo que sigue unos puntos y se afila: cuernos, vigas curvas, ramas"""
+        P = np.array(pts, float); v = []
+        for i, q in enumerate(P):
+            d = P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]; d /= np.linalg.norm(d) + 1e-9; u = np.cross(d, [0, 0, 1] if abs(d[2]) < .9 else [1, 0, 0]); u /= np.linalg.norm(u); w = np.cross(d, u); a = np.arange(n) / n * 2 * math.pi
+            v.append(q + radios[i] * (np.cos(a)[:, None] * u + np.sin(a)[:, None] * w))
+        f = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(P) - 1) for j in range(n)] + [tuple(range(n))[::-1], tuple(range((len(P) - 1) * n, len(P) * n))]
+        s.mete(np.concatenate(v), f, m, tono)
+    def objeto(s, nombre, mats, bisel=0, liso=False, col=None, pos=None, giro=0, seg=2):
+        me = bpy.data.meshes.new(nombre); me.from_pydata(np.concatenate(s.v).tolist(), [], s.f); me.polygons.foreach_set("material_index", np.array(s.m, np.int32)); at = me.attributes.new("tono", "FLOAT", "POINT"); at.data.foreach_set("value", np.array(s.t, np.float32)); me.update()
+        for m in mats: me.materials.append(m)
+        if liso is not False: me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool) if liso is True else np.isin(np.array(s.m), liso))
+        return pon(nombre, me, pos, giro, bisel, seg, col)
+def pon(nombre, me, pos=None, giro=0, bisel=0, seg=2, col=None):
+    o = bpy.data.objects.new(nombre, me); (col or bpy.context.scene.collection).objects.link(o)
+    if pos is not None: o.location = pos
+    o.rotation_euler = (0, 0, giro)
+    if bisel: b = o.modifiers.new("bisel", "BEVEL"); b.width = bisel; b.segments = seg; b.limit_method = "ANGLE"; b.angle_limit = math.radians(38); b.harden_normals = False
+    return o
+_i = {}
+def _ico(n):
+    if n not in _i:
+        import bmesh; bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=n + 1, radius=1); bm.verts.index_update(); _i[n] = (np.array([v.co[:] for v in bm.verts]), [tuple(v.index for v in f.verts) for f in bm.faces]); bm.free()
+    return _i[n]
+def rot(rx=0, ry=0, rz=0): return np.array((Matrix.Rotation(rz, 3, "Z") @ Matrix.Rotation(ry, 3, "Y") @ Matrix.Rotation(rx, 3, "X")))
+def malla_grid(nombre, X, Y, Z, mat, quita=None):
+    n, k = X.shape; me = bpy.data.meshes.new(nombre); v = np.stack([X, Y, Z], -1).reshape(-1, 3).astype(np.float32); i = np.arange(n * k).reshape(n, k); q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4)
+    if quita is not None: q = q[~quita[:-1, :-1].reshape(-1)]
+    me.vertices.add(len(v)); me.vertices.foreach_set("co", v.ravel()); me.loops.add(q.size); me.loops.foreach_set("vertex_index", q.ravel().astype(np.int32)); me.polygons.add(len(q)); me.polygons.foreach_set("loop_start", np.arange(0, q.size, 4, dtype=np.int32)); me.update(calc_edges=True); me.validate()
+    me.polygons.foreach_set("use_smooth", np.ones(len(q), bool)); me.materials.append(mat); return pon(nombre, me)
+
+# ---------- materiales
+class Nodos:
+    """m = Nodos('nombre'); x = m('ShaderNodeTexNoise', {'Scale': 3}, noise_dimensions='4D'); las entradas aceptan valores o salidas de otros nodos"""
+    def __init__(s, nombre=None, arbol=None):
+        if arbol is None: s.mat = bpy.data.materials.new(nombre); s.mat.use_nodes = True; arbol = s.mat.node_tree
+        s.a = arbol; s.a.nodes.clear()
+    def __call__(s, tipo, ent=None, **pr):
+        n = s.a.nodes.new("ShaderNode" + tipo if not tipo.startswith("Node") else tipo)
+        for k, v in pr.items(): setattr(n, k, v)
+        for k, v in (ent or {}).items():
+            e = n.inputs[k]
+            if isinstance(v, bpy.types.NodeSocket): s.a.links.new(v, e)
+            elif isinstance(v, bpy.types.Node): s.a.links.new(v.outputs[0], e)
+            else: e.default_value = (*v, 1) if isinstance(v, tuple) and len(v) == 3 and e.type == "RGBA" else v
+        return n
+    def mat_(s, op, a, b=0, c=None): return s("Math", {0: a, 1: b, **({2: c} if c is not None else {})}, operation=op).outputs[0]
+    def rango(s, x, a, b, c=0, d=1, tipo="SMOOTHSTEP"): return s("MapRange", {0: x, 1: a, 2: b, 3: c, 4: d}, interpolation_type=tipo).outputs[0]
+    def color(s, k, a, b, modo="MIX"): return s("Mix", {0: k, 6: a, 7: b}, data_type="RGBA", blend_type=modo).outputs[2]
+    def rampa(s, x, *pts):
+        n = s("ValToRGB", {0: x}); r = n.color_ramp
+        while len(r.elements) < len(pts): r.elements.new(.5)
+        for e, (p, c) in zip(r.elements, pts): e.position = p; e.color = (*c, 1) if len(c) == 3 else c
+        return n.outputs[0]
+    def ruido(s, esc, det=3, rug=.55, vec=None, dist=0, w=None):
+        e = {"Scale": esc, "Detail": det, "Roughness": rug, "Distortion": dist}
+        if vec is not None: e["Vector"] = vec
+        if w is not None: e["W"] = w
+        return s("TexNoise", e, noise_dimensions="4D" if w is not None else "3D").outputs[0]
+    def fin(s, sup, vol=None, niebla=True):
+        """salida con niebla: lo lejano y lo bajo se funde con el color del aire (solo lo que ve la cámara)"""
+        if niebla:
+            g = s("Group"); g.node_tree = NIEBLA(); s.a.links.new(sup if isinstance(sup, bpy.types.NodeSocket) else sup.outputs[0], g.inputs[0]); sup = g.outputs[0]
+        o = s("OutputMaterial"); s.a.links.new(sup if isinstance(sup, bpy.types.NodeSocket) else sup.outputs[0], o.inputs[0])
+        if vol is not None: s.a.links.new(vol if isinstance(vol, bpy.types.NodeSocket) else vol.outputs[0], o.inputs[1])
+        return s.mat
+AIRE = {"lejos": 520., "bajo": 14., "densidad": .55, "color": (.055, .115, .235), "calido": (.0, .0, .0), "suelo": 0.}
+def NIEBLA():
+    g = bpy.data.node_groups.get("Niebla")
+    if g: return g
+    g = bpy.data.node_groups.new("Niebla", "ShaderNodeTree"); g.interface.new_socket("Shader", in_out="INPUT", socket_type="NodeSocketShader"); g.interface.new_socket("Shader", in_out="OUTPUT", socket_type="NodeSocketShader")
+    m = Nodos(arbol=g); e, o = m("NodeGroupInput"), m("NodeGroupOutput"); d = m("CameraData").outputs[2]; z = m("SeparateXYZ", {0: m("NewGeometry").outputs[0]}).outputs[2]
+    lejos = m.mat_("SUBTRACT", 1, m("Math", {0: 2.71828, 1: m.mat_("DIVIDE", d, -AIRE["lejos"])}, operation="POWER")); bajo = m.mat_("MULTIPLY", m.rango(z, AIRE["suelo"] + AIRE["bajo"], AIRE["suelo"], tipo="SMOOTHSTEP"), m.rango(d, 25, 170, 0, AIRE["densidad"]))
+    k = m.mat_("MULTIPLY", m.mat_("MAXIMUM", lejos, bajo), m("LightPath").outputs[0]); em = m("Emission", {0: AIRE["color"], 1: 1.0}); g.links.new(m("MixShader", {0: k, 1: e.outputs[0], 2: em}).outputs[0], o.inputs[0]); return g
+
+def nieve_mat(nombre="nieve", tinte=(.80, .87, .97), brillo=True, relieve=1.):
+    m = Nodos(nombre); p = m("NewGeometry").outputs[0]; g = m.ruido(.35, 3, vec=p); f = m.ruido(5.5, 4, vec=p); t = m.color(m.rango(g, .35, .7), (.60, .72, .92), tinte)
+    t = m.color(m("Attribute", attribute_name="calle").outputs[2], t, (.20, .25, .36)); b = m("Bump", {"Strength": .22 * relieve, "Distance": .12, "Height": m.mat_("ADD", m.mat_("MULTIPLY", g, .8), m.mat_("MULTIPLY", f, .25))}); s = m("BsdfPrincipled", {"Base Color": t, "Roughness": .62, "Normal": b, "Subsurface Weight": .25, "Subsurface Radius": (.25, .45, .8), "Subsurface Scale": .25, "Sheen Weight": .25, "Sheen Roughness": .4})
+    if brillo:  # destellos de los cristales
+        c = m("TexVoronoi", {"Vector": p, "Scale": 26.}).outputs[1]; k = m.mat_("GREATER_THAN", m("SeparateColor", {0: c}).outputs[0], .965); m.a.links.new(m.mat_("SUBTRACT", .62, m.mat_("MULTIPLY", k, .5)), s.inputs["Roughness"])
+    return m.fin(s)
+def roca_mat(nombre="roca", a=(.050, .062, .090), b=(.150, .175, .225), nieve=.55):
+    """roca pintada: tres tonos, planos grandes y nieve en todo lo que mira hacia arriba"""
+    m = Nodos(nombre); ge = m("NewGeometry"); p = ge.outputs[0]; v = m("TexVoronoi", {"Vector": p, "Scale": .55}, feature="F1"); n = m.ruido(1.3, 5, .6, p, .6); c = m.rampa(m.mat_("ADD", m.mat_("MULTIPLY", n, .75), m.mat_("MULTIPLY", v.outputs[0], .25)), (.30, a), (.52, tuple(mix(x, y, .45) for x, y in zip(a, b))), (.72, b))
+    h = m("Bump", {"Strength": .55, "Distance": .5, "Height": n}); up = m("SeparateXYZ", {0: h.outputs[0]}).outputs[2]; k = m.rango(m.mat_("ADD", up, m.mat_("MULTIPLY", m.mat_("SUBTRACT", m.ruido(.8, 4, vec=p), .5), .55)), nieve, nieve + .12)
+    s = m("BsdfPrincipled", {"Base Color": m.color(k, c, (.80, .87, .97)), "Roughness": m.rango(k, 0, 1, .72, .6), "Normal": h}); return m.fin(s)
+def terreno_mat(nombre="terreno"):
+    m = Nodos(nombre); ge = m("NewGeometry"); p = ge.outputs[0]; no = m("SeparateXYZ", {0: ge.outputs[1]}).outputs[2]; n1 = m.ruido(.045, 6, .6, p, .5); n2 = m.ruido(.5, 4, .6, p); ve = m("TexVoronoi", {"Vector": p, "Scale": .07}, feature="F1").outputs[0]
+    k = m.rango(m.mat_("ADD", no, m.mat_("ADD", m.mat_("MULTIPLY", m.mat_("SUBTRACT", n1, .5), .50), m.mat_("MULTIPLY", m.mat_("SUBTRACT", n2, .5), .16))), .70, .80); r = m.rampa(m.mat_("ADD", m.mat_("MULTIPLY", n1, .6), m.mat_("MULTIPLY", n2, .4)), (.32, (.030, .042, .075)), (.52, (.070, .092, .145)), (.70, (.150, .185, .26)))
+    s = m.color(m.rango(m.ruido(.12, 4, vec=p), .35, .68), (.56, .69, .92), (.84, .90, .98)); b = m("Bump", {"Strength": m.rango(k, 0, 1, .75, .28), "Distance": m.rango(k, 0, 1, 2.2, .35), "Height": m.mat_("ADD", m.mat_("MULTIPLY", n1, .6), m.mat_("ADD", m.mat_("MULTIPLY", n2, .3), m.mat_("MULTIPLY", ve, .35)))})
+    return m.fin(m("BsdfPrincipled", {"Base Color": m.color(k, r, s), "Roughness": .7, "Normal": b, "Sheen Weight": .15}))
+def pintado(nombre, tonos, rug=.7, veta=(1, 1, 1), esc=2.2, metal=0, desgaste=None, relieve=.35):
+    """material pintado a mano: 3 tonos, veta estirada, cada pieza con su tono y los cantos aclarados"""
+    m = Nodos(nombre); t = m("Attribute", attribute_name="tono").outputs[2]; q = m("TexCoord").outputs[3]; q = m("VectorMath", {0: q, 1: veta}, operation="MULTIPLY").outputs[0]; q = m("VectorMath", {0: q, 1: m("CombineXYZ", {0: m.mat_("MULTIPLY", t, 37.), 1: m.mat_("MULTIPLY", t, 11.), 2: m.mat_("MULTIPLY", t, 23.)})}, operation="ADD").outputs[0]
+    n = m.ruido(esc, 4, .6, q, .8); c = m.rampa(m.mat_("ADD", m.mat_("MULTIPLY", n, .72), m.mat_("MULTIPLY", t, .28)), (.28, tonos[0]), (.50, tonos[1]), (.74, tonos[2]))
+    gt = m.rango(m.ruido(esc * 3.1, 3, .6, q), .64, .80, 0, .45); c = m.color(gt, c, desgaste or tuple(min(1, x * 1.9 + .03) for x in tonos[2]))
+    return m.fin(m("BsdfPrincipled", {"Base Color": c, "Roughness": rug, "Metallic": metal, "Normal": m("Bump", {"Strength": relieve, "Distance": .03, "Height": n})}))
+def luz_mat(nombre, color, fuerza, niebla=True):
+    m = Nodos(nombre); e = m("Emission", {0: color, 1: fuerza}); e.name = "luz"; return m.fin(e, niebla=niebla)
+def anima(sock, claves, interp="LINEAR"):
+    """claves = [(segundo, valor)]"""
+    for t, v in claves: sock.default_value = v; sock.keyframe_insert("default_value", frame=F(t))
+def curva_lineal(id_):
+    ac = id_.animation_data and id_.animation_data.action
+    if not ac: return
+    for l in ac.layers:
+        for st in l.strips:
+            for cb in st.channelbags:
+                for fc in cb.fcurves:
+                    for k in fc.keyframe_points: k.interpolation = "LINEAR"
+
+# ---------- cielo, luna y estrellas
+LUNA = B(.52, .40, -.76).normalized()
+def cielo(aurora=1., horizonte=(.060, .125, .26), cenit=(.0045, .011, .040), fuerza=1.):
+    w = bpy.data.worlds.new("cielo"); bpy.context.scene.world = w; w.use_nodes = True; m = Nodos(arbol=w.node_tree); d = m("TexCoord").outputs[0]; d = m("VectorMath", {0: d}, operation="NORMALIZE").outputs[0]; x, y, z = m("SeparateXYZ", {0: d}).outputs[:3]
+    c = m.rampa(m.mat_("MAXIMUM", z, 0), (0, horizonte), (.16, tuple(mix(a, b, .52) for a, b in zip(horizonte, cenit))), (.55, cenit))
+    # aurora: cortinas verticales que se ondulan, verdes abajo y violetas arriba
+    u = m.mat_("ARCTAN2", x, y); on = m.ruido(2.2, 3, vec=m("CombineXYZ", {0: u, 1: 0., 2: 3.1}), w=0.); alt = m.mat_("ADD", z, m.mat_("MULTIPLY", m.mat_("SUBTRACT", on, .5), .42)); ra = m.ruido(26, 2, vec=m("CombineXYZ", {0: m.mat_("ADD", u, m.mat_("MULTIPLY", on, .5)), 1: m.mat_("MULTIPLY", z, .05), 2: 0.}))
+    k = m.mat_("MULTIPLY", m.mat_("MULTIPLY", m.rango(alt, .10, .22), m.rango(alt, .62, .20)), m.mat_("MULTIPLY", m.rango(ra, .30, .80, .25, 1), m.rango(m.ruido(1.1, 2, vec=m("CombineXYZ", {0: u, 1: 5., 2: 0.})), .42, .66))); au = m.rampa(alt, (.14, (.05, .95, .55)), (.30, (.08, .62, .78)), (.52, (.42, .18, .85)))
+    # estrellas y halo de la luna
+    vo = m("TexVoronoi", {"Vector": d, "Scale": 150.}); es = m.mat_("MULTIPLY", m.rango(vo.outputs[0], .10, .02), m.mat_("MULTIPLY", m.mat_("GREATER_THAN", m("SeparateColor", {0: vo.outputs[1]}).outputs[0], .62), m.rango(z, .03, .25)))
+    l = m("VectorMath", {0: d, 1: tuple(LUNA)}, operation="DOT_PRODUCT").outputs[1]; ha = m.mat_("ADD", m.mat_("MULTIPLY", m.mat_("POWER", m.mat_("MAXIMUM", l, 0), 40.), .16), m.mat_("MULTIPLY", m.mat_("POWER", m.mat_("MAXIMUM", l, 0), 700.), .5)); di = m.rango(l, .99935, .9996, 0, 14)
+    cam = m("LightPath").outputs[0]; s = m("AddShader", {0: m("Background", {0: c, 1: fuerza}), 1: m("Background", {0: au, 1: m.mat_("MULTIPLY", k, .55 * aurora)})}); s = m("AddShader", {0: s, 1: m("Background", {0: (.75, .86, 1.), 1: m.mat_("ADD", m.mat_("MULTIPLY", m.mat_("ADD", es, di), cam), ha)})}); m.a.links.new(s.outputs[0], m("OutputWorld").inputs[0]); w["aurora"] = aurora; return w
+def sol(fuerza=2.2, color=(.60, .77, 1.), angulo=1.2, dir_=None):
+    l = bpy.data.lights.new("luna", "SUN"); l.energy = fuerza; l.color = color; l.angle = math.radians(angulo); o = pon("luna", l); o.rotation_euler = (dir_ or LUNA).to_track_quat("Z", "Y").to_euler(); return o
+def punto(pos, color, w, radio=.3, nombre="punto"):
+    l = bpy.data.lights.new(nombre, "POINT"); l.energy = w; l.color = color; l.shadow_soft_size = radio; o = pon(nombre, l, pos); return o
+
+# ---------- abetos con nieve
+def abeto(sem=0, alto=9., mats=None, pisos=None):
+    r = random.Random(sem); np.random.seed(sem); M = Malla(); k = pisos or r.randint(6, 8); R = alto * r.uniform(.25, .30); M.torno((0, 0, 0), [(alto * .035, -.6), (alto * .028, alto * .3), (alto * .008, alto * .95)], 7, 1)
+    for i in range(k):
+        a = i / k; z0 = alto * mix(.13, .90, a ** .92); re = R * (1 - a) ** .85 + alto * .018; h = alto * mix(.24, .15, a); n = 2 * max(7, int(13 - a * 5)); g = r.random() * 6; an = np.arange(n) / n * 2 * math.pi + g; pu = np.where(np.arange(n) % 2, .70, 1.) * (1 + (np.random.rand(n) - .5) * .22)
+        for q, (me, su, enc) in enumerate(((0, 0, 1.), (2, alto * .020, .86))):  # rama y, encima, su nieve
+            f0 = np.stack([np.cos(an) * re * pu * enc, np.sin(an) * re * pu * enc, z0 - re * .26 * pu * (1 if not q else .82) + su + (np.random.rand(n) - .5) * .08], 1); f1 = np.stack([np.cos(an) * re * .52 * enc, np.sin(an) * re * .52 * enc, np.full(n, z0 + h * .28 + su * 1.5)], 1); f2 = np.stack([np.cos(an) * re * .13, np.sin(an) * re * .13, np.full(n, z0 + h * .92 + su)], 1); ba = np.stack([np.cos(an) * re * .3, np.sin(an) * re * .3, np.full(n, z0 - re * .02 + su * .5)], 1)
+            M.mete(np.concatenate([ba, f0, f1, f2, [[0, 0, z0 + h * 1.15 + su]]]), [(i0 * n + j, i0 * n + (j + 1) % n, (i0 + 1) * n + (j + 1) % n, (i0 + 1) * n + j) for i0 in range(3) for j in range(n)] + [(3 * n + j, 3 * n + (j + 1) % n, 4 * n) for j in range(n)], me, r.random())
+    o = M.objeto(f"abeto{sem}", mats); o.hide_render = o.hide_viewport = True; return o
+def mats_abeto(): return [pintado("aguja", ((.006, .020, .022), (.014, .046, .044), (.035, .085, .070)), .75, esc=1.6), pintado("tronco", ((.020, .013, .012), (.045, .030, .026), (.085, .060, .050)), .85, (6, 6, 1)), bpy.data.materials.get("nieve") or nieve_mat()]
+def bosque(tipos, sitios, col=None):
+    for i, (x, z, e) in enumerate(sitios):
+        q = random.Random(i * 7 + 1); o = pon(f"b{i}", tipos[q.randrange(len(tipos))].data, B(x, float(altura(x, z)) - .25, z), q.random() * 6.28, col=col); o.scale = (e * q.uniform(.9, 1.1), e * q.uniform(.9, 1.1), e * q.uniform(.9, 1.15)); o.rotation_euler[0] = q.uniform(-.05, .05); o.rotation_euler[1] = q.uniform(-.05, .05)
+
+# ---------- nieve que cae: esferas instanciadas desde una malla de puntos
+def puntos(nombre, P, radios, mat):
+    me = bpy.data.meshes.new(nombre); me.from_pydata(np.asarray(P).tolist(), [], []); a = me.attributes.new("radio", "FLOAT", "POINT"); a.data.foreach_set("value", np.asarray(radios, np.float32)); o = pon(nombre, me); g = bpy.data.node_groups.new(nombre, "GeometryNodeTree"); g.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry"); g.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    n = g.nodes; e, s = n.new("NodeGroupInput"), n.new("NodeGroupOutput"); mp = n.new("GeometryNodeMeshToPoints"); at = n.new("GeometryNodeInputNamedAttribute"); at.data_type = "FLOAT"; at.inputs[0].default_value = "radio"; sm = n.new("GeometryNodeSetMaterial"); sm.inputs["Material"].default_value = mat
+    L = g.links.new; L(e.outputs[0], mp.inputs["Mesh"]); L(at.outputs[0], mp.inputs["Radius"]); L(mp.outputs[0], sm.inputs[0]); L(sm.outputs[0], s.inputs[0]); mo = o.modifiers.new("puntos", "NODES"); mo.node_group = g; me.materials.append(mat); return o
+def nevada(centro, caja, n, vel, t0, t1, radio=(.010, .030), fuerza=.5, capas=3, sem=5):
+    m = Nodos("copo"); mat = m.fin(m("AddShader", {0: m("BsdfDiffuse", {0: (.9, .95, 1.)}), 1: m("Emission", {0: (.55, .72, 1.), 1: fuerza})}), niebla=False)
+    for c in range(capas):
+        r = np.random.RandomState(sem + c); P = (r.rand(n // capas, 3) - .5) * np.array(caja); ra = radio[0] + (radio[1] - radio[0]) * r.rand(len(P)) ** 2.2; o = puntos(f"copos{c}", P, ra, mat); o.visible_shadow = False; v = np.array(vel) * mix(.75, 1.3, c / max(1, capas - 1)); q = Vector(centro)
+        for t in (t0 - .5, t1 + .5): o.location = q + Vector(v * (t - (t0 + t1) / 2)); o.keyframe_insert("location", frame=F(t))
+        curva_lineal(o)
+
+# ---------- cámara: la misma del tráiler, fotograma a fotograma
+def camara(t0, t1, foco=None, apertura=2.8):
+    cd = bpy.data.cameras.new("cam"); c = pon("cam", cd); bpy.context.scene.camera = c; cd.sensor_fit = "VERTICAL"; cd.sensor_height = 24; cd.clip_end = 4000; c.rotation_mode = "QUATERNION"; X = Quaternion((1, 0, 0), math.pi / 2); ant = None
+    for f, x, y, z, qx, qy, qz, qw, fov in DATOS["cam"]:
+        if not t0 - .05 <= f / FPS <= t1 + .05: continue
+        q = X @ Quaternion((qw, qx, qy, qz)); q = -q if ant is not None and q.dot(ant) < 0 else q; ant = q; c.location = B(x, y, z); c.rotation_quaternion = q; cd.lens = 12 / math.tan(math.radians(fov) / 2)
+        c.keyframe_insert("location", frame=f); c.keyframe_insert("rotation_quaternion", frame=f); cd.keyframe_insert("lens", frame=f)
+    curva_lineal(c); curva_lineal(cd)
+    if foco is not None: cd.dof.use_dof = True; cd.dof.aperture_fstop = apertura; cd.dof.focus_object = foco
+    return c
+def limpia():
+    bpy.ops.wm.read_factory_settings(use_empty=True); random.seed(7); np.random.seed(7)
