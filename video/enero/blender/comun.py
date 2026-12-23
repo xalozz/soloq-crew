@@ -100,8 +100,8 @@ def malla_grid(nombre, X, Y, Z, mat, quita=None):
 # ---------- materiales
 def manto(m, p, no):
     """dónde se agarra la nieve y dónde asoma la roca: en lo empinado se escurre ladera abajo en regueros"""
-    n1 = m.ruido(.045, 6, .6, p, .5); n2 = m.ruido(.5, 4, .6, p); re = m.ruido(.30, 5, .62, m("VectorMath", {0: p, 1: (1., 1., .20)}, operation="MULTIPLY").outputs[0], .35); fi = m.ruido(2.4, 3, .6, p)
-    s = m.mat_("ADD", m.mat_("MULTIPLY", m.mat_("SUBTRACT", n1, .5), .34), m.mat_("ADD", m.mat_("MULTIPLY", m.mat_("SUBTRACT", re, .5), .46), m.mat_("MULTIPLY", m.mat_("SUBTRACT", fi, .5), .10)))
+    n1 = m.ruido(.045, 6, .6, p, .5); n2 = m.ruido(.5, 4, .6, p); re = m.ruido(.30, 5, .62, m("VectorMath", {0: p, 1: (1., 1., .20)}, operation="MULTIPLY").outputs[0], .35); fi = m.ruido(1.5, 5, .66, p, .4)
+    s = m.mat_("ADD", m.mat_("MULTIPLY", m.mat_("SUBTRACT", n1, .5), .34), m.mat_("ADD", m.mat_("MULTIPLY", m.mat_("SUBTRACT", re, .5), .46), m.mat_("MULTIPLY", m.mat_("SUBTRACT", fi, .5), .24)))
     return m.rango(m.mat_("ADD", no, s), .60, .70), n1, n2
 class Nodos:
     """m = Nodos('nombre'); x = m('ShaderNodeTexNoise', {'Scale': 3}, noise_dimensions='4D'); las entradas aceptan valores o salidas de otros nodos"""
@@ -304,6 +304,8 @@ def nubes(sitios, luz=(.20, .31, .56), sombra=(.022, .050, .145), foco=None, bri
     for x, y, z, e in sitios: o = pon("nube", me, B(x, y, z)); o.scale = (e * r_.uniform(1.1, 1.7) * r_.choice((-1, 1)), 1, e * r_.uniform(.7, 1.0)); o.visible_shadow = o.visible_diffuse = False; o["nube"] = 1; hechas.append(o)
     return hechas
 def nubes_a_camara(cam):
+    """todas paralelas a la pantalla: si cada una mirase a la cámara se cortarían entre sí y se vería la raya"""
+    e = pon("pantalla", None); e.parent = cam; e.rotation_euler = (-math.pi / 2, 0, 0)
     for o in bpy.context.scene.objects:
-        if o.get("nube"): k = o.constraints.new("TRACK_TO"); k.target = cam; k.track_axis = "TRACK_NEGATIVE_Y"; k.up_axis = "UP_Z"
+        if o.get("nube"): k = o.constraints.new("COPY_ROTATION"); k.target = e
     return cam

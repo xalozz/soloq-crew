@@ -40,7 +40,7 @@ def monta(plano):
 def farolillos(pts, claves, n=330):
     """las luces del camino: se prenden una a una detrás de los viajeros, más grandes cuanto más lejos para que se vean desde el valle"""
     r = np.random.RandomState(3); m = Nodos("farolillo"); K = m("Value"); anima(K.outputs[0], claves); at = m("Attribute", attribute_name="u").outputs[2]; v = m.rango(m.mat_("SUBTRACT", K.outputs[0], at), 0., .008); az = m("Attribute", attribute_name="azar").outputs[2]
-    mat = m.fin(m("Emission", {0: m.color(az, (1., .36, .07), (1., .60, .22)), 1: m.mat_("MULTIPLY", v, m.mat_("ADD", 12., m.mat_("MULTIPLY", az, 26.)))}), niebla=False); u = np.sort(r.rand(n)) * .97 + .015; P = []
+    mat = m.fin(m("AddShader", {0: m("BsdfTransparent"), 1: m("Emission", {0: m.color(az, (1., .36, .07), (1., .60, .22)), 1: m.mat_("MULTIPLY", v, m.mat_("ADD", 12., m.mat_("MULTIPLY", az, 26.)))})}), niebla=False); u = np.sort(r.rand(n)) * .97 + .015; P = []
     for k in u: q = k * (len(pts) - 1); i = int(q); a, b = pts[i], pts[min(len(pts) - 1, i + 1)]; x, z = mix(a[0], b[0], q - i) + r.normal() * mix(.35, 1.5, k), mix(a[2], b[2], q - i) + r.normal() * mix(.35, 1.5, k); P.append(B(x, float(altura(x, z)) + mix(.35, 1.1, k), z)[:])
     az_ = r.rand(n); o = puntos("farolillos", P, np.interp(u, (0, .12, 1), (.05, .13, .42)) * (.6 + .8 * az_), mat); o.visible_shadow = False
     for nom, val in (("u", u), ("azar", az_)): at_ = o.data.attributes.new(nom, "FLOAT", "POINT"); at_.data.foreach_set("value", np.asarray(val, np.float32))
