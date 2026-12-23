@@ -51,7 +51,7 @@ const num=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
 // con ?blender=<carpeta>, el mundo 3D sale de las imágenes hechas en Blender (../out/blender/<carpeta>/<plano>-<fotograma>.png)
 const BL=new URLSearchParams(location.search).get('blender'),PLB=[['vuelo',0,12.1],['pueblo',12.1,17.3],['lago',17.3,24],['losas',24,28.1],['ocho',28.1,33.5],['grieta',33.5,40.6],['hilo',40.6,45.05],['curva1',45.05,49.09],['curva2',49.09,53.06],['curva3',53.06,57.07],['diamante',57.07,61.09],['caida',61.09,65.09],['golpe',65.09,69.1],['titulo',114.8,119],['cuesta',119,132.1]];
 const PASO=+(new URLSearchParams(location.search).get('paso')||1);
-async function deBlender(t){const p=PLB.find(([,a,z])=>t>=a&&t<z);if(!p)return null;const a=Math.ceil(p[1]*30-1e-6);let f=Math.round(t*30);f=a+Math.floor((f-a)/PASO)*PASO;const i=new Image();i.src=`/out/blender/${BL}/${p[0]}-${String(f).padStart(5,'0')}.png`;try{await i.decode();return i}catch{return null}}
+async function deBlender(t){const p=PLB.find(([,a,z])=>t>=a&&t<z);if(!p)return null;const a=Math.ceil(p[1]*30-1e-6),f=Math.round(t*30);for(const q of new Set([f,a+Math.floor((f-a)/PASO)*PASO])){const i=new Image();i.src=`/out/blender/${BL}/${p[0]}-${String(q).padStart(5,'0')}.png`;try{await i.decode();return i}catch{}}return null}
 const destello=t=>t<40.6?L(t,40.15,40.55)**3*6:t<69.1?3*Math.exp(-(t-40.6)*14)+(t>=57.07?1.4*Math.exp(-(t-57.07)*22):0)+(t>=65.09?.8*Math.exp(-(t-65.09)*24):0):0;
 window.pinta=async t=>{const FB=BL&&await deBlender(t);for(const c in IM)IM[c].style.display='none';let h='',tab='',golpes=[],nieve=.5,frio=0;
  // 1. El mundo 3D: arranque, título y final (los planos y la cámara están en mundo.js)

@@ -37,6 +37,13 @@ def monta(plano):
     caminantes(plano, T0, T1, nv, r); c = DATOS["planos"][plano]["cam"]
     for n0, m in ((0, c[len(c) // 4]), (1, c[-len(c) // 5])): nevada(B(m[1], m[2], m[3]), (90, 90, 70), 9000, (2.4, -.8, -1.8), T0, T1, (.012, .040), .40, 2, 5 + n0 * 7)
     camara(plano)
+def farolillos(pts, claves, n=330):
+    """las luces del camino: se prenden una a una detrás de los viajeros, más grandes cuanto más lejos para que se vean desde el valle"""
+    r = np.random.RandomState(3); m = Nodos("farolillo"); K = m("Value"); anima(K.outputs[0], claves); at = m("Attribute", attribute_name="u").outputs[2]; v = m.rango(m.mat_("SUBTRACT", K.outputs[0], at), 0., .008); az = m("Attribute", attribute_name="azar").outputs[2]
+    mat = m.fin(m("Emission", {0: m.color(az, (1., .36, .07), (1., .60, .22)), 1: m.mat_("MULTIPLY", v, m.mat_("ADD", 12., m.mat_("MULTIPLY", az, 26.)))}), niebla=False); u = np.sort(r.rand(n)) * .97 + .015; P = []
+    for k in u: q = k * (len(pts) - 1); i = int(q); a, b = pts[i], pts[min(len(pts) - 1, i + 1)]; x, z = mix(a[0], b[0], q - i) + r.normal() * mix(.35, 1.5, k), mix(a[2], b[2], q - i) + r.normal() * mix(.35, 1.5, k); P.append(B(x, float(altura(x, z)) + mix(.35, 1.1, k), z)[:])
+    az_ = r.rand(n); o = puntos("farolillos", P, np.interp(u, (0, .12, 1), (.05, .13, .42)) * (.6 + .8 * az_), mat); o.visible_shadow = False
+    for nom, val in (("u", u), ("azar", az_)): at_ = o.data.attributes.new(nom, "FLOAT", "POINT"); at_.data.foreach_set("value", np.asarray(val, np.float32))
 def caminantes(plano, T0, T1, nv, r):
     S = DATOS["senda"]; f1, f2 = luz_mat("fl1", (1., .26, .03), 16.), luz_mat("fl2", (1., .68, .26), 34.); me = llamita(f1, f2); pel, cue, ma, hi_ = pintado("pelo", ((.10, .085, .075), (.30, .26, .22), (.62, .57, .50)), .9, esc=6), pintado("cuero", ((.020, .012, .010), (.070, .040, .026), (.16, .10, .06)), .7), pintado("palo", ((.030, .018, .012), (.085, .050, .030), (.18, .11, .07)), .8, (6, 6, 1)), pintado("hierro2", ((.010, .012, .018), (.030, .034, .046), (.085, .090, .110)), .42, metal=.85)
     A = DATOS["andan"]; hue = []
@@ -49,7 +56,7 @@ def caminantes(plano, T0, T1, nv, r):
             if pa and (ante is None or (o.location - ante).length > .55): ante = o.location.copy(); hue.append((ante, gi, t))
     # el rastro de luz que sube hasta la cumbre y los faros que se prenden a su paso
     if plano != "cuesta": return
-    su = lambda k: k ** 3 * (k * (k * 6 - 15) + 10); cl = [(123.6 + q / 24 * 6.6, -.05 + 1.10 * su(q / 24)) for q in range(25)]; pts = [(x, float(altura(x, z)) + .30, z) for x, _, z in S]; haz("senda", pts, (1., .52, .16), .16, [(T0, -.05)] + cl, 9., (1., .86, .60), False, T0, T1, 3.4)
+    su = lambda k: k ** 3 * (k * (k * 6 - 15) + 10); cl = [(123.6 + q / 24 * 6.6, -.05 + 1.10 * su(q / 24)) for q in range(25)]; pts = [(x, float(altura(x, z)) + .30, z) for x, _, z in S]; farolillos(pts, [(T0, -.05)] + cl)
     M = Malla(); M.cuerno([(0, 0, -.3), (0, 0, 2.6)], [.10, .08], 6, 0); M.torno((0, 0, 2.5), [(.10, 0), (.34, .12), (.44, .34), (.36, .34), (.1, .16)], 8, 1, tapa=False); M.cuerno([(.30, 0, 2.75), (.52, 0, 3.05), (.44, 0, 3.45)], [.06, .05, .01], 6, 0); M.cuerno([(-.30, 0, 2.75), (-.52, 0, 3.05), (-.44, 0, 3.45)], [.06, .05, .01], 6, 0); fa = M.objeto("faro", [ma, hi_], .01); fa.hide_render = True
     for j in range(22):
         k = int(60 + j / 21 * 820); x, _, z = S[k]; la = 1.8 if j % 2 else -1.8; x += la; e = mix(1., 3.4, j / 21); p = B(x, float(altura(x, z)), z); o = pon("faro", fa.data, p); o.scale = (e,) * 3; fl = pon("fuego-faro", me, p + Vector((0, 0, 2.75 * e))); t = next(tt for tt, v in cl if v >= k / 900) if any(v >= k / 900 for _, v in cl) else 130.2; l = punto(p + Vector((0, 0, 3.5 * e)), (1., .46, .14), 0, .3 * e); l.visible_glossy = False
