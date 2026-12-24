@@ -63,7 +63,7 @@ def monta(plano="lago"):
     # monolitos
     for i, d in enumerate(DATOS["losas"]):
         r = random.Random(40 + i); alto = 8.0 + r.uniform(-.5, 1.1) + (.9 if d["r"] in ("master", "diamond") else 0); base = pon(f"losa{i}", cristal(4.3, 2.4, alto, 11 + i), B(d["x"], 0, d["z"]), d["rot"][1] * 1., .035, 2); base.data.materials.append(hi); base.rotation_euler[0], base.rotation_euler[1] = r.uniform(-.03, .03), r.uniform(-.035, .035)
-        e, ve = cartel(OUT / f"emblema-{d['r']}.png", 2.95, (0, -1.20, 4.45), COLOR[d["r"]], f"emb{i}", base, 0, 3.0, .10); n, vn = cartel(OUT / f"nombre-{i}.png", 3.75, (0, -1.22, 2.02), (.74, .91, 1.), f"nom{i}", base, 0, 4.2, 1.); ta = d["apaga"]
+        e, ve = cartel(OUT / f"emblema-{d['r']}.png", 2.95, (0, -1.245, 4.45), COLOR[d["r"]], f"emb{i}", base, 0, 3.0, .10); n, vn = cartel(OUT / f"nombre-{i}.png", 3.75, (0, -1.22, 2.02), (.74, .91, 1.), f"nom{i}", base, 0, 4.2, 1.); ta = d["apaga"]
         l = punto(B(d["x"], 4.1, d["z"]), COLOR[d["r"]], 0, .5, f"alma{i}"); l.visible_camera = l.visible_transmission = l.visible_glossy = False; cam_ = {round(c[0]): c for c in DATOS["planos"][plano]["cam"]}
         if plano == "lago": ce, cn, cl_ = [(T0, .55), (ta, .55), (ta + .45, 1.25), (ta + 1.1, 1.)], [(T0, 0.), (ta + .10, 0.), (ta + .55, 1.)], [(T0, 14.), (ta, 14.), (ta + .6, 60.)]
         elif plano == "losas":  # se encienden cuando la cámara pasa por delante
