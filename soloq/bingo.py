@@ -56,8 +56,9 @@ CASILLAS = {
     "sube": ("d", "⬆️", "Subir de división", "Estar en una división más alta que al empezar el reto"),
     "cinco": ("d", "🚀", "5 victorias seguidas", "Ganar 5 seguidas durante el reto"),
     "quince": ("d", "☠️", "15+ kills", "Hacer 15 kills o más en una partida"),
-    "festiva": ("d", "🎄", "Ganar en Nochebuena o Nochevieja", "Ganar una partida el 24 o el 31 de diciembre a partir de las 18:00"),
+    "festiva": ("d", "🎄", "Ganar en Nochebuena, Nochevieja o Navidad", "Ganar una partida el 24, el 25 o el 31 de diciembre, a cualquier hora"),
 }
+FESTIVOS = (24, 25, 31)  # de diciembre, día de inicio de la partida en hora de Madrid
 
 
 def _h(*parts):
@@ -68,7 +69,7 @@ def _festiva_cabe(frm, to):
     t = frm
     while t < to:
         p = madrid_parts(t)
-        if p["m"] == 12 and p["d"] in (24, 31):
+        if p["m"] == 12 and p["d"] in FESTIVOS:
             return True
         t += 864e5
     return False
@@ -189,8 +190,7 @@ def _tachar(name, games_all, frm, cutoff, points, por_partida):
             mark("perfecta", t, g)
         if k >= 15:
             mark("quince", t, g)
-        p = madrid_parts(g["t"])
-        if win and p["m"] == 12 and p["d"] in (24, 31) and p["hh"] >= 18:
+        if win and pd["m"] == 12 and pd["d"] in FESTIVOS:
             mark("festiva", t, g)
     # división: la del principio del reto frente a cualquier momento posterior
     pts = sorted(((x[0], x[1]) for x in points), key=lambda x: x[0])

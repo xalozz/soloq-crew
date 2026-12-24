@@ -44,7 +44,7 @@ CHISTES = {
     "sube": "{n} subió de división y tachó casilla. Bajar no puntuaba, y mira que se intentó en el grupo.",
     "cinco": "{n} ganó cinco seguidas. Los junglas de esas partidas han pedido que se les cite. No caben.",
     "quince": "{n} se fue a más de 15 kills con {c} ({k}). Que el equipo tenga otros cuatro jugadores es un detalle menor.",
-    "festiva": "{n} ganó en plena noche festiva con {c}. La familia brindó en el salón; el Nexo también cayó.",
+    "festiva": "{n} ganó en plenas fiestas con {c}. La familia brindó en el salón; el Nexo también cayó.",
 }
 # De lo más jugoso a lo más soso, para elegir la casilla que se cuenta de cada uno
 ORDEN = ["perfecta", "festiva", "quadra", "tirada", "feed", "sinMorir", "ffTemprano", "asist25", "cinco", "nuevo", "remontada",

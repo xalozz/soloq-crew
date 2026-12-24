@@ -34,7 +34,7 @@ class TestBingo(unittest.TestCase):
         self.assertEqual({x: lv.count(x) for x in "fvmd"}, bingo.REPARTO)
         self.assertEqual(c, bingo.carton("x", "Ana", FROM, TO))  # siempre el mismo
         self.assertNotEqual(c, bingo.carton("x", "Bea", FROM, TO))
-        # La de Nochebuena/Nochevieja solo si el reto pasa por esos días
+        # La de Nochebuena/Nochevieja/Navidad solo si el reto pasa por esos días
         enero = madrid_midnight(2027, 1, 1)
         for n in ("a", "b", "c", "d", "e", "f", "g", "h"):
             self.assertNotIn("festiva", bingo.carton("x", n, enero, enero + 20 * 24 * H))
@@ -58,6 +58,17 @@ class TestBingo(unittest.TestCase):
         self.assertIsNone(c["winners"])  # aún en juego
         fin = compute_challenges([DEF], ctx, TO + H)[0]
         self.assertEqual(fin["winners"], ["Ana"])
+
+    def test_festiva(self):
+        def hecha(dia, hora, win=True):
+            t = madrid_midnight(2026, 12, dia) + int(hora * H)
+            return "festiva" in bingo._tachar("Ana", [g("F1", t, win)], FROM, TO, [], {})
+        for dia in (24, 25, 31):
+            for hora in (0, 10, 17.9, 23.5):  # a cualquier hora
+                self.assertTrue(hecha(dia, hora), (dia, hora))
+            self.assertFalse(hecha(dia, 20, win=False))
+        for dia, hora in ((23, 23.9), (26, 0), (30, 20)):
+            self.assertFalse(hecha(dia, hora), (dia, hora))
 
     def test_progreso(self):
         t = FROM + 10 * H
