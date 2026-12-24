@@ -82,3 +82,8 @@ Blender 5.3.1 en `D:\ia\blender\blender-5.3.1` (carpeta, sin instalar). Todo est
 - Lo mismo cediendo la gráfica: `py espera.py final "<planos>" --esc 100 --mu 56`. Empieza cuando queda libre y se aparta si entra ComfyUI, un entrenamiento o un juego.
 - Montarlo con los títulos: `BLENDER=final node render.cjs trailer video` y después `sonido.py` como siempre. Para pruebas con 1 de cada 3 fotogramas, `PASO=3`.
 - **Mirar antes si la gráfica está libre** (`nvidia-smi`): si hay un entrenamiento de Álvaro, no se toca y se trabaja con `--cpu`.
+
+## Versión 8, la buena (24 de diciembre de 2026)
+Los 15 planos a calidad final y montados: `out/enero-v8.mp4` (1080p) y `out/enero-v8-whatsapp.mp4` (720p, 38 MB), con el sonido de la 7 (`enero-mezcla-7.wav`). Álvaro lo manda el 5 o el 6 de enero.
+- Al revisarlo a tamaño completo se rehicieron las losas (se veía un recuadro alrededor de los emblemas) y el pueblo (recuadros del humo). Los fotogramas de antes están en `out/blender/final-rect/`; se pueden borrar.
+- Si antes de mandarlo cambian los datos (son del 21 de diciembre): los rótulos se cambian en `trailer.html` y se vuelve a montar en unos minutos; los emblemas y nombres de las losas van en el 3D y obligan a rehacer esos planos.
