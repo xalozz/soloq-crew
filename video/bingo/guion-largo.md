@@ -1,7 +1,7 @@
 # Bingo navideño: el vídeo largo (sale el 1 de enero de 2027)
 
 Voz: Rodrigo, Eleven v4. Lo que va entre corchetes son indicaciones para la voz, no se lee. Las MAYÚSCULAS son énfasis.
-Nombres escritos como se pronuncian (ver `PRONUNCIACION.md`). Datos a 21 de diciembre de 2026, 22:33.
+Nombres escritos como se pronuncian (ver `PRONUNCIACION.md`). Datos a 24 de diciembre de 2026, 19:05.
 ★ = depende de cómo acabe el mes: revisar el 1 de enero antes de grabar.
 
 Tono: contado en pasado, como a un colega («había que hacerse», «se fue», «tenía que sacar»). Nada de «le pedían». Los chistes no se explican.
@@ -22,11 +22,11 @@ Tono: contado en pasado, como a un colega («había que hacerse», «se fue», �
 
 ## 3. Mientras tanto, los demás
 
-[amused] [speaking very fast] Morgank Freeman se marcó el primer día una partida de dieciséis kills con Fizz y tachó CUATRO casillas de golpe, que nadie sacó más en una sola partida. Descubrió que Fizz funcionaba. [deadpan] Y ya casi no tocó otra cosa. Quince casillas: catorce con Fizz y una con Vex. Debieron banearle a Fizz. ★
+[amused] [speaking very fast] Morgank Freeman se marcó el primer día una partida de dieciséis kills con Fizz y tachó CUATRO casillas de golpe, que nadie sacó más en una sola partida. Descubrió que Fizz funcionaba. [deadpan] Y ya casi no tocó otra cosa. Dieciséis casillas: quince con Fizz y una con Vex. Debieron banearle a Fizz. ★
 
-[excited] [speaking very fast] El Desgracias se hundió ciento cincuenta y cinco elepés, los recuperó TODOS y se quedó a diecinueve de subir de división. ★ Por el camino se marcó una partida con Galio de catorce muertes, ¡CATORCE!, y aun así tachó casilla, porque entre muerte y muerte le dio tiempo a meter veintiocho asistencias.
+[excited] [speaking very fast] El Desgracias se hundió ciento cincuenta y cinco elepés, los recuperó TODOS y el veintitrés subió de división. Por el camino se marcó una partida con Galio de catorce muertes, ¡CATORCE!, y aun así tachó casilla, porque entre muerte y muerte le dio tiempo a meter veintiocho asistencias.
 
-[sarcastic] [speaking fast] Equisperis jugó con veinticinco campeones distintos. Veinticinco. Ganó doce partidas de cuarenta y se dejó casi cuatrocientos elepés. ★ [laughs] Pero oye, la de ganar con un campeón nuevo la tachó el primer día. Arnúbal todavía la está buscando. ★
+[sarcastic] [speaking fast] Equisperis jugó con veinticinco campeones distintos. Veinticinco. Ganó trece partidas de cuarenta y dos y se dejó casi cuatrocientos elepés. ★ [laughs] Pero oye, la de ganar con un campeón nuevo la tachó el primer día. Arnúbal todavía la está buscando. ★
 
 [excited] [speaking very fast] Fesao Once tenía que sacar quince kills en una partida. Sacó catorce. Tenía que conseguir treinta entre kills y asistencias. Consiguió veintiocho. [deadpan] En la misma partida. ★
 
@@ -50,26 +50,32 @@ Tono: contado en pasado, como a un colega («había que hacerse», «se fue», �
 
 *En pantalla: el duelo partido en dos con el marcador; la última casilla cae justo con el golpe de la música y sale el trofeo en 3D.*
 
-## 5. La gala de los fracasos (música: vuelve el funk)
+## 5. La plata (música: vuelve el funk) ★
 
-[mischievously] [speaking fast] Pero aquí no hemos venido a hablar del que ganó. Bienvenidos a la gala de los fracasos.
+[mischievously] [speaking fast] Y quedaba la plata, que la tenía Arnúbal. [excited] [speaking very fast] El día veinticuatro, a las dos y media de la madrugada, tachó otra más y se fue a dormir con veintiuna. El Desgracias se levantó con diecinueve. Ganó con Fizz: veinte. Y luego se fue al top con Malphite, que no lo había tocado en todo el año, hizo dos kills, murió siete veces... y ganó. DOS casillas de golpe. Veintidós. [deadpan] Arnúbal cenó tercero.
+
+*En pantalla: los dos cartones frente a frente, el contador del Desgracias adelantando y la medalla de plata cambiando de cuello.*
+
+## 6. La gala de los fracasos
+
+[mischievously] [speaking fast] Pero aquí no hemos venido a hablar de los que ganaron. Bienvenidos a la gala de los fracasos.
 
 [amused] [speaking fast] Premio «ni para rendirse valgo»: El Desgracias. Tenía que rendirse antes del minuto veinte. Lo más pronto que lo consiguió fue en el treinta. ★
 
 [amused] [speaking fast] Premio al cronómetro. Había que ganar una partida de cuarenta minutos. El Pato, treinta y ocho y medio. Fesao Once, treinta y ocho cincuenta y siete. Equisperis, treinta y nueve cero nueve. [deadpan] Entre los tres, ninguna. ★
 
-[sarcastic] [speaking fast] Premio al trabajo en equipo: Morgank Freeman. Tenía que meter veinticinco asistencias en una partida. Su récord fueron once. ★ Es que para asistir hay que dejar que la kill se la lleve otro.
+[sarcastic] [speaking fast] Premio al trabajo en equipo: Morgank Freeman. Tenía que meter veinticinco asistencias en una partida. Su récord fueron doce. ★ Es que para asistir hay que dejar que la kill se la lleve otro.
 
-[excited] [speaking fast] Y el premio gordo. Arnúbal. SETENTA Y CUATRO partidas buscando un cuádruple. ★ Cero. Y le faltaba también ganar con un campeón nuevo, pero claro, es que este año ya había jugado con CINCUENTA Y UNO. [laughs] No le quedaban campeones, le quedaba cambiar de juego.
+[excited] [speaking fast] Y el premio gordo. Arnúbal. CIEN partidas buscando un cuádruple. ★ Cero. Y le faltaba también ganar con un campeón nuevo, pero claro, es que este año ya había jugado con CINCUENTA Y UNO. [laughs] No le quedaban campeones, le quedaba cambiar de juego.
 
 [deadpan] Teyeno no jugó. ★
 
 *En pantalla: sobre, nominado, casilla tachada en gris y confeti triste.*
 
-## 6. Podio y despedida
+## 7. Podio y despedida
 
-[confident] [speaking fast] Así que, por si alguien no se había enterado: primero, Cháloz. Segundo, Arnúbal. Tercero, El Desgracias. ★ Enhorabuena a los tres, y a los demás, gracias por venir.
+[confident] [speaking fast] Así que, por si alguien no se había enterado: primero, Cháloz. Segundo, El Desgracias. Tercero, Arnúbal. ★ Enhorabuena a los tres, y a los demás, gracias por venir.
 
-[dramatically] Y ahora mirad la cartera. Porque se han acabado las fiestas, no queda un duro... y enero viene cuesta arriba.
+[dramatically] Y ahora mirad la cartera. Porque se han acabado las fiestas, no queda un duro... y ahora llegan las facturas.
 
-*En pantalla: podio con el trofeo; se apaga, empieza a nevar y se ve la cuesta.*
+*En pantalla: podio con el trofeo; se apaga, empieza a nevar y caen las facturas (el tráiler de la cuesta ya se habrá visto el 28; aquí se anuncian las reglas).*
