@@ -37,7 +37,7 @@ function Carton({ s, pos, byName, soon }: { s: Standing; pos: number; byName: Ma
         const on = c.t != null && c.k != null;
         const tip = `${c.desc} · ${NIVEL[c.lvl]}${on ? ` · tachada el ${fecha(c.t!)}${c.g ? ` (${c.g.champ} ${c.g.k}/${c.g.d}/${c.g.a})` : ''}` : ''}${c.p ? c.p.det.map(([k, v]) => ` · ${k}: ${v}`).join('') : ''}`;
         const kids = <><span className="bg-ico" aria-hidden="true">{c.ico}</span><span className="bg-txt">{c.txt}</span>{on ? <span className="bg-stamp" aria-hidden="true" /> : c.p?.n ? <span className="bg-prog">{c.p.n}</span> : null}</>;
-        const cls = `bg-cell lvl-${c.lvl} ${on ? 'on' : ''}`;
+        const cls = `bg-cell lvl-${c.lvl} ${on ? 'on' : ''} ${c.txt.length > 34 ? 'largo' : ''}`;
         return on && c.g?.id
           ? <button key={i} className={`${cls} click`} title={`${tip} · pulsa para ver la partida`} onClick={() => { openMatchModal(c.g!.id!, `${c.txt} · ${s.name}`, p?.main?.riotId); }}>{kids}</button>
           : c.k == null
