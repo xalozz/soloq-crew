@@ -11,7 +11,7 @@ const suave = (x) => x * x * x * (x * (x * 6 - 15) + 10), sal = (x, n = 3) => 1 
 const AN = 17.8, AL = 10.54, D0 = 15; // tamaño de la ilustración y distancia a la que llena el plano
 export const T = { TEY: 69.1, TEY2: 73.1, FEDE: 77.07, FEDE2: 79.05, CINCO: 81.06, RAF: 91.09, OCHO: 93.13, VALLE: 97.06, NUM: 101.24, CIMA: 105.2, CORTE: 111.16, TITULO: 114.8 };
 export const NUMS = [['Yasuo_0', 'v'], ['LeeSin_0', 'd'], ['Vex_0', 'b'], ['Galio_0', 'm']];
-export const CINCO = [['Alistar_0', 'emerald', 1.1, 1.3], ['Aphelios_0', 'emerald', .6, 2.2], ['Malzahar_0', 'platinum', 1.8, 1.9], ['Pantheon_0', 'platinum', .4, 2.1], ['Fizz_0', 'platinum', 4.4, 2.2]];
+export const CINCO = [['Alistar_0', 'emerald', 1.1, 1.3], ['Aphelios_0', 'emerald', .6, 2.2], ['Malzahar_0', 'platinum', 1.8, 1.9], ['Pantheon_0', 'emerald', .4, 2.1], ['Fizz_0', 'platinum', 4.4, 2.2]];
 const R3 = ['Briar_0', 'Yunara_0', 'Zed_0', 'Ezreal_0', 'Braum_0', 'Thresh_0', 'Rengar_0', 'Ornn_0', 'Kennen_0', 'Caitlyn_0', 'Nocturne_0', 'Pyke_0', 'Diana_0', 'Chogath_0', 'Heimerdinger_0', 'Alistar_0', 'Aphelios_0', 'Malzahar_0', 'Pantheon_0', 'Fizz_0', 'Galio_0', 'Zac_24'];
 const OCHO = [['Pantheon_0', .53, 0], ['Heimerdinger_0', .70, 1], ['Aphelios_0', .55, 0], ['Diana_0', .68, 1], ['Chogath_0', .62, 1], ['Alistar_0', .605, 0], ['Malzahar_0', .63, 0], ['Fizz_0', .80, 0]]; // 1 = llegó a su meta
 // dónde está la cara de cada uno (unidades de la escena), para que la cámara la busque
@@ -105,7 +105,7 @@ function estado(t, tc) {
   const p = 1.0; C.position.x += (Math.sin(t * 1.3) + Math.sin(t * 2.9 + 1)) * .02 * p; C.position.y += (Math.sin(t * 1.1 + 2) + Math.sin(t * 3.3)) * .016 * p; C.updateMatrixWorld();
 }
 // con ?campeones=<carpeta>, el campeón de cada momento es el modelo 3D del juego hecho en Blender (../out/blender/<carpeta>/<plano>-<fotograma>.png)
-const C3D = new URLSearchParams(location.search).get('campeones'), PL3D = [['jug', T.TEY2, T.FEDE, 'Chogath_0']]; let lz, tx3d, hay3d = null;
+const C3D = new URLSearchParams(location.search).get('campeones'), PL3D = [['jug', T.TEY2, T.FEDE, 'Chogath_0'], ['heimer', T.FEDE, T.CINCO, 'Heimerdinger_0'], ['vaca', 81.06, 83.03, 'Alistar_0'], ['jinx', 83.03, 85.02, 'Aphelios_0'], ['abeja', 85.02, 87.03, 'Malzahar_0'], ['thresh', 87.03, 89.05, 'Pantheon_0'], ['fizz', 89.05, T.RAF, 'Fizz_0']]; let lz, tx3d, hay3d = null;
 export async function carga3d(t) {
   hay3d = null; const p = C3D && PL3D.find(([, a, z]) => t >= a && t < z); if (!p) return; const i = new Image(); i.src = `/out/blender/${C3D}/${p[0]}-${String(Math.round(t * 30)).padStart(5, '0')}.png`; try { await i.decode(); } catch { return; }
   if (!lz) { lz = document.createElement('canvas'); lz.width = 1920; lz.height = 1080; tx3d = new THREE.CanvasTexture(lz); tx3d.colorSpace = THREE.SRGBColorSpace; } const g = lz.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080); g.drawImage(i, 0, 132, 1920, 816); tx3d.needsUpdate = true; hay3d = p[3];
