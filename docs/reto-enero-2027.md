@@ -1,79 +1,92 @@
-# «La cuesta de enero» (borrador del 22 de diciembre de 2026, sin aprobar ni programar)
+# «La cuesta de enero» (borrador 2, 25 de diciembre de 2026; formato hablado con Álvaro, lista y cifras sin aprobar, nada programado)
 
-**Idea:** vuelves de Navidad sin un duro y en Hierro IV. La temporada 2027 («Ranked Rush») pone a todo el mundo en Hierro IV el 6 de enero
-(parche 27.01, según el calendario de Riot; hora exacta sin confirmar). La cuesta es literal.
+**Idea:** la temporada 2027 pone a todo el mundo en Hierro IV el 6 de enero (parche 27.01, según el calendario de Riot; hora sin confirmar). Hay
+que subir la cuesta.
 
-**Fechas:** del 7 al 31 de enero (25 días). Solo SoloQ, cuenta principal. Nada con fecha u hora obligatoria.
+**Fechas:** del 7 al 31 de enero (25 días). Todas las partidas valen igual, se jueguen cuando se jueguen.
 
-## Individual: pagar tus facturas
-Cada factura tiene tres plazos de 10 €. Las de «fuera de sitio» pagan el doble. En total debes 480 €. Gana quien antes llegue a cero; si
-nadie llega, quien más haya pagado y, a igualdad, en menos partidas. Pagado el tercer plazo, la factura no da más.
+**Quién gana:** quien antes consiga **15 de los 20 logros, con al menos 3 en pareja**. Si nadie llega, quien más tenga; a igualdad, quien llegó
+antes a ese número. Cada logro cuenta una sola vez.
 
-| Factura | Qué cuenta | Plazos |
+**Qué partidas cuentan:** los individuales y los de pareja, solo SoloQ con la cuenta principal. Los de cinco, flex con cinco del grupo o Clash con cinco
+del grupo. La flex de dos o tres no cuenta para nada. Los botes suman SoloQ y las de cinco.
+
+## Individuales (12): solo o en dúo
+| # | Logro | Qué hay que hacer |
 |---|---|---|
-| El alquiler | LP ganados, sin restar los perdidos | 500 / 1.000 / 1.800 (provisional) |
-| La luz | kills | 100 / 200 / 400 |
-| El gas | asistencias | 120 / 250 / 500 |
-| La compra | minions | 2.500 / 6.000 / 11.000 |
-| El seguro del coche | daño a campeones | 300 mil / 750 mil / 1,5 millones |
-| La calefacción | daño recibido | 500 mil / 1 millón / 2 millones |
-| Las gafas | puntuación de visión | 400 / 900 / 1.800 |
-| El dentista | muertes | 100 / 200 / 350 |
-| Las multas | partidas con 10 muertes o más | 2 / 5 / 10 |
-| Las comisiones del banco | rachas de 3 derrotas | 1 / 2 / 4 |
-| **Pluriempleo** (doble) | ganar en posiciones distintas | 2 / 3 / 5 |
-| **Cambio de armario** (doble) | ganar con campeones distintos | 4 / 8 / 12 |
-| **Propósitos de año nuevo** (doble) | ganar con campeones que no jugaste en noviembre ni diciembre | 1 / 3 / 5 |
+| 1 | La luz | Llegar a tus kills en 3 partidas |
+| 2 | El gas | Llegar a tus asistencias en 3 partidas |
+| 3 | La compra | Llegar a tus minions en 3 partidas (support: visión) |
+| 4 | El seguro | Llegar a tu daño a campeones en 3 partidas |
+| 5 | La calefacción | Llegar a tu daño recibido en 3 partidas |
+| 6 | Llegar a fin de mes | Tener 8 victorias más que derrotas (sube y baja; vale con tocarlo una vez) |
+| 7 | Pluriempleo | Ganar en 3 posiciones distintas |
+| 8 | Cambio de armario | Ganar con 6 campeones distintos |
+| 9 | Propósitos de año nuevo | Ganar con 3 campeones que no jugaste en noviembre ni diciembre |
+| 10 | La paga extra | 4 victorias seguidas |
+| 11 | Números rojos | 4 derrotas seguidas |
+| 12 | El dentista | Ganar una partida muriendo 10 veces o más |
 
-## Pareja: el piso compartido
-Cuenta cada pareja que juegue junta y se puede estar en varias. Mismos plazos de 10 €; gana la pareja que más pague.
+Cifras de los cinco primeros según la posición de esa partida, para que cueste lo mismo a todos (salen más o menos en 1 de cada 7 partidas del grupo):
 
-| Factura | Qué cuenta | Plazos |
+| | Top | Jungla | Mid | ADC | Support |
+|---|---|---|---|---|---|
+| Kills | 10 | 14 | 13 | 14 | 4 |
+| Asistencias | 11 | 13 | 12 | 11 | 22 |
+| Minions | 250 | 250 | 270 | 305 | 98 de visión |
+| Daño a campeones | 40.000 | 30.000 | 38.000 | 42.000 | 13.500 |
+| Daño recibido | 38.000 | 45.000 | 38.000 | 37.000 | 33.000 |
+
+## En pareja (5): solo se consiguen en dúo con alguien del grupo
+| # | Logro | Qué hay que hacer |
 |---|---|---|
-| A medias | kills en las que participan los dos | 20 / 50 / 100 |
-| Hoy por ti, mañana por mí | uno mata y el otro asiste, en los dos sentidos | 8 / 20 / 40 de cada uno |
-| Gankeo a domicilio | kills de los dos antes del minuto 14 | 5 / 12 / 25 |
-| Llegar a fin de mes | victorias juntos | 2 / 5 / 10 |
-| Mal de muchos | rachas de 3 derrotas juntos | 1 / 2 / 3 |
-| **Intercambio de pisos** (doble) | ganar los dos fuera de su posición habitual | 1 / 2 / 3 |
+| 13 | A medias | 10 kills en las que participáis los dos, en una partida |
+| 14 | Convivencia | Ganar 3 seguidas con el mismo compañero |
+| 15 | Mal de muchos | Perder 3 seguidas con el mismo compañero |
+| 16 | Intercambio de pisos | Ganar los dos fuera de vuestra posición habitual (la más jugada en noviembre y diciembre) |
+| 17 | Piso nuevo | Ganar con alguien con quien no hiciste dúo en noviembre ni diciembre |
 
-## Entre todos: la hipoteca
-| Total del grupo | Objetivo |
-|---|---|
-| Kills | 4.000 |
-| Asistencias | 5.000 |
-| Muertes | 3.500 |
-| Minions | 100.000 |
-| Daño a campeones | 13 millones |
-| Daño recibido | 17 millones |
-| Partidas en dúo | 90 |
+**Pareja ganadora:** la que consiga más de estos cinco juntos; a igualdad, la que más partidas gane.
 
-Mayor contribuidor: quien más porcentaje aporte de media en las siete. Si no se paga entera, todos «morosos» en la web durante febrero.
+## De cinco (3): flex de cinco o Clash. Ayudan, pero se puede ganar sin ellos
+| # | Logro | Qué hay que hacer |
+|---|---|---|
+| 18 | Reunión de vecinos | Ganar una partida de cinco |
+| 19 | Derrama para todos | Ganar una en la que los cinco hagáis al menos una kill |
+| 20 | Puertas giratorias | Jugar una con los cinco fuera de vuestra posición habitual |
 
-## De dónde salen las cifras
-- Ritmo del 1 al 21 de diciembre (421 partidas, 3.045 kills, 2.778 muertes, 3.584 asistencias, 78.600 minions, 10,2 millones de daño),
-  llevado a 25 días y con un 5-15 % más. Dúos: unos 51 en 21 días, así que 90 obliga a juntarse bastante más.
-- 48 partidas en dúo reales medidas con la cronología de Riot: 5-9 kills juntos por partida; antes del 14, entre 0,6 (mid-top) y 2 (con jungla).
-- Daño recibido: 25-37 mil por partida según la posición.
-- LP: Riot promete más LP por victoria al principio y no ha dicho cuánto. Ajustar antes de empezar.
+## Botes comunes: los ocho a la vez
+| Bote | Del 1 al 25 de diciembre | Meta de enero |
+|---|---|---|
+| Daño a campeones | 12,5 millones | 14 millones |
+| Daño recibido | unos 16 millones (estimado) | 18 millones |
+| Kills | 3.794 | 4.200 |
+| Asistencias | 4.437 | 5.000 |
+| Muertes | 3.435 | 4.000 |
+| Minions | 98.400 | 110.000 |
+| Partidas en dúo | 57 | 80 |
+| **Balance** (victorias menos derrotas) | −25 | +25 |
+
+El balance es el único que baja: jugar mucho y mal lo hunde. En toda la temporada 2026 las ocho cuentas principales sumaban +19 (a 21 de diciembre).
+
+Cada bote es una barra con un color por persona. No hay premio para quien más aporte: hay **comentario sarcástico** para quien pase del 25 %, para quien
+menos ponga y, al acabar, en la crónica. Ejemplo con los datos de diciembre: El Desgracias, 29 % del daño, 130 partidas, Platino.
+
+## Prueba con las partidas de diciembre (sin saber nadie las reglas)
+De los 15 logros que se podían comprobar (faltan daño recibido, kills compartidas y los de cinco), del 1 al 25 de diciembre habrían salido:
+FesAo 12 (39 partidas), xALOzZ 12 (73), El Desgracias 11 (130), ArNOOBal 10 (144), xPeris 9 (42), Morgan 9 (72), xPATQ 5 (19). Jugar más ayuda, pero no decide.
+- El balance +8 solo lo tocaron Morgan (diciembre) y FesAo (noviembre).
+- Kills compartidas en 70 partidas en dúo: 10 o más en 17 (1 de cada 4). El Desgracias con FesAo, 1 de 32; ArNOOBal con xPATQ, 7 de 15; ArNOOBal con xALOzZ, 4 de 10.
+- De cinco solo hubo 3 partidas entre noviembre y diciembre.
+
+## Por decidir
+- Teyeno: su cuenta registrada no tiene partidas en noviembre ni diciembre. Hace falta la que use y su posición habitual.
+- LP en vez de balance: se descartó de momento porque nadie sabe cuánto LP dará cada victoria al empezar la temporada.
+- Si no se cumplen los botes, «morosos» en la web durante febrero.
 
 ## Qué hay que programar antes del 7 de enero
 - Guardar de cada partida el daño recibido y, de la cronología, las kills de cada pareja del grupo. Hoy no se guardan.
-- El tipo de reto nuevo, su sección en la web, los avisos, el palmarés con tres premios y su crónica.
+- El tipo de reto nuevo, su sección en la web (logros, parejas y botes), los avisos, los comentarios, el palmarés y su crónica.
+- Usar las partidas de flex y Clash que ya se descargan, solo cuando son cinco del grupo.
 - Comprobar que la web aguanta el reinicio a Hierro IV (gráficas de LP, avisos de bajada de división, retos).
-
-## Tráiler del reto (borrador, unos 60 segundos)
-Voz de Rodrigo. Música: funk al principio y golpe épico al final. Sale el 5 o 6 de enero.
-
-> [sarcastic] [speaking fast] Enero. Has vuelto a trabajar, tienes trece euros en la cuenta y todavía queda turrón. Pero tranquilo, que Riot
-> también se ha acordado de ti. [deadpan] Estás en Hierro cuatro. TODOS estáis en Hierro cuatro.
->
-> [excited] [speaking very fast] Bienvenidos a La cuesta de enero. Trece facturas por cabeza y solo hay una forma de pagarlas: jugando. ¿Matas?
-> Pagas la luz. ¿Farmeas? Pagas la compra. [mischievously] ¿Mueres diez veces en una partida? Pues mira, una multa menos.
->
-> [excited] [speaking very fast] ¿Siempre el mismo campeón en la misma línea? Se acabó. Salir de tu sitio paga el DOBLE. Sí, Morgank, va por ti.
->
-> [amused] [speaking fast] Y si no llegas solo, busca compañero de piso: habrá pareja ganadora. Eso sí, la hipoteca es de todos. Si no la pagáis
-> entre los siete... [dramatically] morosos hasta febrero.
->
-> [shouting] ¡La cuesta de enero! [deadpan] Empieza el siete. Id ahorrando.
+- Los guiones de vídeo con las reglas de antes (facturas a plazos) ya no valen: rehacer el de las reglas cuando esto se apruebe.
