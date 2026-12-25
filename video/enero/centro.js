@@ -104,6 +104,13 @@ function estado(t, tc) {
     const v = t - T.CORTE, w = (1 - Math.exp(-v * 1.6)) / 1.6 + v * .22; anicos.visible = true; polvo.visible = v < 2; U.uC.value.setScalar(.5 * (1 - L(v, .5, 2))); anicos.children.forEach((m, i) => { const { p, v: ve, r } = m.userData; m.position.copy(p).addScaledVector(ve, w * 1.35); m.position.y -= v * v * .42; m.rotation.set(r.x * w * 1.3, r.y * w * 1.3, r.z * w); const b = mix(4.2, 1.0, L(v, 0, 1.6)) * (.55 + .9 * Math.abs(Math.sin(r.x * w * 2 + i))); m.material.color.setRGB(b * .86, b * .95, b * 1.1); }); cam(V3(mix(-.8, .5, L(v, 0, 3)), mix(-.5, .2, L(v, 0, 3)), 15.5 - v * .5), V3(0, 0, 0), .02 * v, 40); final.uniforms.uN.value = L(v, 1.7, 2.75); bloom.strength = .7; final.uniforms.uFr.value = .35; }
   const p = 1.0; C.position.x += (Math.sin(t * 1.3) + Math.sin(t * 2.9 + 1)) * .02 * p; C.position.y += (Math.sin(t * 1.1 + 2) + Math.sin(t * 3.3)) * .016 * p; C.updateMatrixWorld();
 }
-export function pinta(t, ctx, n = 8) { for (let i = 0; i < n; i++) { estado(t + (i / n) / 60, t); comp.render(); actx.globalAlpha = 1 / (i + 1); actx.drawImage(R.domElement, 0, 0); } ctx.globalAlpha = 1; ctx.drawImage(acum, 0, 0); }
+// con ?campeones=<carpeta>, el campeón de cada momento es el modelo 3D del juego hecho en Blender (../out/blender/<carpeta>/<plano>-<fotograma>.png)
+const C3D = new URLSearchParams(location.search).get('campeones'), PL3D = [['jug', T.TEY2, T.FEDE, 'Chogath_0']]; let lz, tx3d, hay3d = null;
+export async function carga3d(t) {
+  hay3d = null; const p = C3D && PL3D.find(([, a, z]) => t >= a && t < z); if (!p) return; const i = new Image(); i.src = `/out/blender/${C3D}/${p[0]}-${String(Math.round(t * 30)).padStart(5, '0')}.png`; try { await i.decode(); } catch { return; }
+  if (!lz) { lz = document.createElement('canvas'); lz.width = 1920; lz.height = 1080; tx3d = new THREE.CanvasTexture(lz); tx3d.colorSpace = THREE.SRGBColorSpace; } const g = lz.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080); g.drawImage(i, 0, 132, 1920, 816); tx3d.needsUpdate = true; hay3d = p[3];
+}
+const fondo3d = () => { S.background = hay3d ? tx3d : NEGRO; if (hay3d) { cartas[hay3d].g.visible = false; polvo.visible = false; bloom.strength *= .55; halo.material.uniforms.uO.value *= .35; } }, NEGRO = new THREE.Color(0);
+export function pinta(t, ctx, n = 8) { for (let i = 0; i < n; i++) { estado(t + (i / n) / 60, t); fondo3d(); comp.render(); actx.globalAlpha = 1 / (i + 1); actx.drawImage(R.domElement, 0, 0); } ctx.globalAlpha = 1; ctx.drawImage(acum, 0, 0); }
 // para el sonido: dónde están los añicos más cercanos (x en pantalla, distancia a la cámara)
 export function sonda(t) { estado(t, t); C.updateMatrixWorld(); const r = []; anicos.children.forEach((m, i) => { const q = m.position.clone().applyMatrix4(C.matrixWorldInverse); r.push([i, Math.atan2(q.x, Math.abs(q.z)) / (Math.PI / 2), Math.sign(-q.z) * q.length()]); }); return r; }

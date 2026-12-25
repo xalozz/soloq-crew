@@ -3,7 +3,7 @@ const { chromium } = require('../node_modules/playwright');
 const { spawn, execFileSync } = require('child_process');
 const http = require('http'), fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '..'), OUT = path.join(RAIZ, 'out'), FPS = 30, PARTES = 8;
-const NOMBRE = process.argv[2], MODO = process.argv[3], EXTRA = process.env.BLENDER ? `?blender=${process.env.BLENDER}&paso=${process.env.PASO || 1}` : ''; // BLENDER=<carpeta> usa las imágenes de Blender
+const NOMBRE = process.argv[2], MODO = process.argv[3], EXTRA = `?${new URLSearchParams({ ...(process.env.BLENDER && { blender: process.env.BLENDER, paso: process.env.PASO || 1 }), ...(process.env.CAMPEONES && { campeones: process.env.CAMPEONES }) })}`; // BLENDER=<carpeta> usa las imágenes de Blender
 const MIME = { '.html': 'text/html', '.png': 'image/png', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 (async () => {
   const srv = http.createServer((q, r) => {
@@ -23,6 +23,8 @@ const MIME = { '.html': 'text/html', '.png': 'image/png', '.js': 'text/javascrip
   if (MODO === 'fotos') {
     const p = await abre();
     for (const t of process.argv.slice(4)) { await p.evaluate((x) => pinta(x), +t); await p.screenshot({ path: `${OUT}/tmp/f-${String(t).padStart(6, "0")}.jpg`, type: 'jpeg', quality: 80 }); }
+  } else if (MODO === 'tramo') { // tramo <fotograma inicial> <final>: imágenes sueltas en ../out/tmp/tramo-<fotograma>.png
+    const [a, z] = process.argv.slice(4).map(Number); await Promise.all(Array.from({ length: 4 }, async (_, k) => { const p = await abre(); for (let i = a + k; i <= z; i += 4) { await p.evaluate((x) => pinta(x), i / FPS); await p.screenshot({ path: `${OUT}/tmp/tramo-${String(i).padStart(5, '0')}.png` }); } }));
   } else {
     const p0 = await abre(), n = Math.round(await p0.evaluate(() => DUR) * FPS); await p0.close();
     const trozos = await Promise.all(Array.from({ length: PARTES }, async (_, k) => {
