@@ -20,7 +20,10 @@ const CARA = { Briar_0: [.4, 2.2], Yunara_0: [3, 2.6], Fizz_0: [5, 1.9], Galio_0
 // los cortes van con los tambores: dos golpes de orquesta y luego tres tambores por segundo (medidos en la pista, 23 dic 2026)
 export const C3 = [105.2, 106.22, 107.2, 107.53, 107.86, 108.16, 108.5, 108.85, 109.15, 109.49, 109.82, 110.12, 110.46, 110.79];
 export const C2 = [91.09, 91.31, 91.9, 92.1, 92.49, 92.62, 92.78, 92.95]; // el redoble que lleva a la tercera cima
-export const cinco = (i) => [81.06, 83.03, 85.02, 87.03, 89.05, 91.09][i];
+// con ?largo la música da una vuelta más (VUELTA) y cada presentación dura cuatro segundos: dos planos, para que dé tiempo a la frase
+export const VUELTA = 241 / 30, FIN5 = 91.09 + VUELTA; let largo = false; export const ponLargo = (v) => { largo = v; };
+export const cinco = (i) => (largo ? [81.06, 85.02, 89.05, 93.06, 97.08, FIN5] : [81.06, 83.03, 85.02, 87.03, 89.05, 91.09])[i];
+export const GOLPES5 = [[81.06, 12], [83.03, 8], [85.02, 11], [87.03, 8], [89.05, 11], [91.07, 8], [93.06, 11], [95.07, 8], [97.08, 12]];
 
 let R, S, C, comp, bloom, final, acum, actx, cartas = {}, emb = {}, polvo, ascuas, textos = {}, panel = [], anicos, luz, halo; const U = { uT: { value: 0 }, uC: { value: new THREE.Color(1, 1, 1) } };
 
@@ -92,7 +95,7 @@ function estado(t, tc) {
     const k = (t - T.FEDE) / (T.CINCO - T.FEDE), c = T.FEDE2, ya = tc >= c, e = ya ? sal(cl((t - c) / 2), 2.2) : cl((t - T.FEDE) / 2), x = ya ? Math.exp(-(t - c) * 4) : 0; ver('Heimerdinger_6', { luz: .95 + x * .6, lado: mix(.4, 2.6, k), filo: .9 }); U.uC.value.setRGB(1.6, .75, .3); final.uniforms.uFr.value = .06;
     if (!ya) cam(V3(mix(4.2, 3.2, e), mix(-1.4, -.2, e), mix(9.4, 8.2, e)), V3(2.2, .9, .5), mix(-.07, 0, e), 38); else cam(V3(mix(-4.2, 1.6, e), mix(2, .2, e), mix(10.8, 13.2, e)), V3(mix(-.6, .6, e), .6, 0), mix(.09, -.01, e), 39);
     if (ya) { const q = sal(cl((t - c + .05) / .3), 3); ponCam('platinum', -4.0, .55, 11, 4.2 * mix(1.9, 1, q), mix(-.9, .18, q) + Math.sin(t) * .08, .8 + 1.2 * x); } }
-  else if (tc < T.RAF) { // los demás: dos pulsos cada uno, y cada corte en un golpe
+  else if (largo || tc < T.RAF) { // los demás: dos pulsos cada uno, y cada corte en un golpe
     const i = [0, 1, 2, 3, 4].findLast((j) => tc >= cinco(j)), a = cinco(i), k = (t - a) / (cinco(i + 1) - a), [n, r] = CINCO[i], s = i % 2 ? 1 : -1, e = sal(cl(k), 2.6) * .8 + k * .2, x = Math.exp(-(t - a) * 6); ver(n, { luz: .95 + x * .5, sat: .8, lado: s > 0 ? .4 : 2.7, filo: 1.1 }); final.uniforms.uFr.value = .22; const xx = n === 'Fizz_0' ? 2.2 : 0;
     const my = [.5, 1.35, 1.45, 1.35, .7][i]; cam(V3(xx + s * mix(5.0, -.6, e), my + mix(1.1, -.3, e) * (i % 3 - 1 || 1), mix(9.8, 12.8, e)), V3(xx * .9 + mix(1.2, 0, e) * s, my, 0), s * mix(.10, -.01, e), 39); const q = sal(cl((t - a + .05) / .3), 3); ponCam(r, -4.3, .7, 11, 2.9 * mix(1.7, 1, q), mix(-.8, .2, q), .5 + .9 * x); }
   else if (tc < T.OCHO) { const i = C2.findLastIndex((a) => tc >= a), a = C2[i], z = C2[i + 1] ?? T.OCHO, n = OCHO[[3, 5, 1, 6, 0, 4, 7, 2][i]][0], [x, y] = CARA[n], k = (t - a) / (z - a), s = i % 2 ? 1 : -1; ver(n, { luz: mix(1, 1.35, i / 7), lado: i * 1.7, filo: 1.2 }); cam(V3(x + s * mix(1.4, .6, k), y - .3, mix(7.4, 6.2, k) - i * .12), V3(x * .96, y * .92, .8), s * mix(.08, .02, k), 38); final.uniforms.uFr.value = .1; }
@@ -107,12 +110,13 @@ function estado(t, tc) {
   const p = 1.0; C.position.x += (Math.sin(t * 1.3) + Math.sin(t * 2.9 + 1)) * .02 * p; C.position.y += (Math.sin(t * 1.1 + 2) + Math.sin(t * 3.3)) * .016 * p; C.updateMatrixWorld();
 }
 // con ?campeones=<carpeta>, el campeón de cada momento es el modelo 3D del juego hecho en Blender (../out/blender/<carpeta>/<plano>-<fotograma>.png)
-const C3D = new URLSearchParams(location.search).get('campeones'), PL3D = [['teaser', T.TEY, T.TEY2, 'Chogath_32'], ['jug', T.TEY2, T.FEDE, 'Chogath_32'], ['heimer', T.FEDE, T.CINCO, 'Heimerdinger_6'], ['vaca', 81.06, 83.03, 'Alistar_10'], ['jinx', 83.03, 85.02, 'Jinx_60'], ['abeja', 85.02, 87.03, 'Malzahar_18'], ['thresh', 87.03, 89.05, 'Thresh_17'], ['fizz', 89.05, T.RAF, 'Fizz_0']]; let lz, tx3d, hay3d = null;
+const C3D = new URLSearchParams(location.search).get('campeones'), PL3D = [['teaser', T.TEY, T.TEY2], ['jug', T.TEY2, T.FEDE], ['heimer', T.FEDE, T.CINCO], ['vaca', 81.06, 83.03], ['jinx', 83.03, 85.02], ['abeja', 85.02, 87.03], ['thresh', 87.03, 89.05], ['fizz', 89.05, T.RAF], ['rafaga', T.RAF, T.OCHO], ['ocho', T.OCHO, T.NUM], ['num', T.NUM, T.CIMA], ['tambor', T.CIMA, T.CORTE]], PL5 = [['pres', T.CINCO, FIN5]]; let lz, tx3d, hay3d = null;
 export async function carga3d(t) {
-  hay3d = null; const p = C3D && PL3D.find(([, a, z]) => t >= a && t < z); if (!p) return; const i = new Image(); i.src = `/out/blender/${C3D}/${p[0]}-${String(Math.round(t * 30)).padStart(5, '0')}.png`; try { await i.decode(); } catch { return; }
-  if (!lz) { lz = document.createElement('canvas'); lz.width = 1920; lz.height = 1080; tx3d = new THREE.CanvasTexture(lz); tx3d.colorSpace = THREE.SRGBColorSpace; } const g = lz.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080); g.drawImage(i, 0, 132, 1920, 816); tx3d.needsUpdate = true; hay3d = p[3];
+  hay3d = null; const p = C3D && (largo ? PL5 : PL3D).find(([, a, z]) => t >= a && t < z); if (!p) return; const i = new Image(); i.src = `/out/blender/${C3D}/${p[0]}-${String(Math.round(t * 30)).padStart(5, '0')}.png`; try { await i.decode(); } catch { return; }
+  if (!lz) { lz = document.createElement('canvas'); lz.width = 1920; lz.height = 1080; tx3d = new THREE.CanvasTexture(lz); tx3d.colorSpace = THREE.SRGBColorSpace; } const g = lz.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080); g.drawImage(i, 0, 132, 1920, 816); tx3d.needsUpdate = true; hay3d = p[0];
 }
-const fondo3d = () => { S.background = hay3d ? tx3d : NEGRO; if (hay3d) { cartas[hay3d].g.visible = false; polvo.visible = false; bloom.strength *= .55; halo.material.uniforms.uO.value *= .35; } }, NEGRO = new THREE.Color(0);
+export const en3d = () => hay3d;
+const fondo3d = () => { S.background = hay3d ? tx3d : NEGRO; if (hay3d) { for (const n in cartas) cartas[n].g.visible = false; panel.forEach((g) => { g.visible = false; }); polvo.visible = false; bloom.strength *= .55; halo.material.uniforms.uO.value *= .35; } }, NEGRO = new THREE.Color(0);
 export function pinta(t, ctx, n = 8) { for (let i = 0; i < n; i++) { estado(t + (i / n) / 60, t); fondo3d(); comp.render(); actx.globalAlpha = 1 / (i + 1); actx.drawImage(R.domElement, 0, 0); } ctx.globalAlpha = 1; ctx.drawImage(acum, 0, 0); }
 // para el sonido: dónde están los añicos más cercanos (x en pantalla, distancia a la cámara)
 export function sonda(t) { estado(t, t); C.updateMatrixWorld(); const r = []; anicos.children.forEach((m, i) => { const q = m.position.clone().applyMatrix4(C.matrixWorldInverse); r.push([i, Math.atan2(q.x, Math.abs(q.z)) / (Math.PI / 2), Math.sign(-q.z) * q.length()]); }); return r; }

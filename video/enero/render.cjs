@@ -3,7 +3,7 @@ const { chromium } = require('../node_modules/playwright');
 const { spawn, execFileSync } = require('child_process');
 const http = require('http'), fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '..'), OUT = path.join(RAIZ, 'out'), FPS = 30, PARTES = 8;
-const NOMBRE = process.argv[2], MODO = process.argv[3], EXTRA = `?${new URLSearchParams({ ...(process.env.BLENDER && { blender: process.env.BLENDER, paso: process.env.PASO || 1 }), ...(process.env.CAMPEONES && { campeones: process.env.CAMPEONES }) })}`; // BLENDER=<carpeta> usa las imágenes de Blender
+const NOMBRE = process.argv[2], MODO = process.argv[3], EXTRA = `?${new URLSearchParams({ ...(process.env.BLENDER && { blender: process.env.BLENDER, paso: process.env.PASO || 1 }), ...(process.env.CAMPEONES && { campeones: process.env.CAMPEONES }), ...(process.env.LARGO && { largo: 1 }) })}`; // BLENDER=<carpeta> usa las imágenes de Blender
 const MIME = { '.html': 'text/html', '.png': 'image/png', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 (async () => {
   const srv = http.createServer((q, r) => {
