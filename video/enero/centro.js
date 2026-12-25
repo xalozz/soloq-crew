@@ -20,10 +20,10 @@ const CARA = { Briar_0: [.4, 2.2], Yunara_0: [3, 2.6], Fizz_0: [5, 1.9], Galio_0
 // los cortes van con los tambores: dos golpes de orquesta y luego tres tambores por segundo (medidos en la pista, 23 dic 2026)
 export const C3 = [105.2, 106.22, 107.2, 107.53, 107.86, 108.16, 108.5, 108.85, 109.15, 109.49, 109.82, 110.12, 110.46, 110.79];
 export const C2 = [91.09, 91.31, 91.9, 92.1, 92.49, 92.62, 92.78, 92.95]; // el redoble que lleva a la tercera cima
-// con ?largo la música da una vuelta más (VUELTA) y cada presentación dura cuatro segundos: dos planos, para que dé tiempo a la frase
-export const VUELTA = 241 / 30, FIN5 = 91.09 + VUELTA; let largo = false; export const ponLargo = (v) => { largo = v; };
-export const cinco = (i) => (largo ? [81.06, 85.02, 89.05, 93.06, 97.08, FIN5] : [81.06, 83.03, 85.02, 87.03, 89.05, 91.09])[i];
-export const GOLPES5 = [[81.06, 12], [83.03, 8], [85.02, 11], [87.03, 8], [89.05, 11], [91.07, 8], [93.06, 11], [95.07, 8], [97.08, 12]];
+// con ?largo no hay ráfaga de caras y las presentaciones llegan hasta el valle (97,06), con la canción tal cual: la tercera cima (93,13) es el gancho de xPeris
+export const FIN5 = 97.06; let largo = false; export const ponLargo = (v) => { largo = v; };
+export const cinco = (i) => (largo ? [81.06, 83.03, 87.03, 91.09, 95.12, FIN5] : [81.06, 83.03, 85.02, 87.03, 89.05, 91.09])[i];
+export const GOLPES5 = [[81.06, 12], [83.03, 11], [85.02, 8], [87.03, 11], [89.05, 8], [91.09, 11], [93.13, 26], [95.12, 12]];
 
 let R, S, C, comp, bloom, final, acum, actx, cartas = {}, emb = {}, polvo, ascuas, textos = {}, panel = [], anicos, luz, halo; const U = { uT: { value: 0 }, uC: { value: new THREE.Color(1, 1, 1) } };
 

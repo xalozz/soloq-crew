@@ -87,3 +87,10 @@ Blender 5.3.1 en `D:\ia\blender\blender-5.3.1` (carpeta, sin instalar). Todo est
 Los 15 planos a calidad final y montados: `out/enero-v8.mp4` (1080p) y `out/enero-v8-whatsapp.mp4` (720p, 38 MB), con el sonido de la 7 (`enero-mezcla-7.wav`). Álvaro lo manda el 5 o el 6 de enero.
 - Al revisarlo a tamaño completo se rehicieron las losas (se veía un recuadro alrededor de los emblemas) y el pueblo (recuadros del humo). Los fotogramas de antes están en `out/blender/final-rect/`; se pueden borrar.
 - Si antes de mandarlo cambian los datos (son del 21 de diciembre): los rótulos se cambian en `trailer.html` y se vuelve a montar en unos minutos; los emblemas y nombres de las losas van en el 3D y obligan a rehacer esos planos.
+
+## Versión 12 (25 de diciembre de 2026)
+`out/enero-v12.mp4` (y `-movil`), 2:12, con la canción sin tocar (alargarla con una vuelta más le sonó fatal). Ninguna ilustración: todo modelos del juego en Blender.
+- Montar: `BLENDER=final12 CAMPEONES=campeones LARGO=1 node render.cjs trailer video`; sonido, `v13.wav` (`mez13.py`). Scripts, planos y texturas en `out/cine/trabajo` (`RETOMAR.md` y un `ESTADO.md` por parte).
+- Presentaciones: xPATQ 1:21, xALOzZ 1:23, El Desgracias 1:27, xPeris 1:31 (el gancho sale en 1:33,1, la tercera cima), Morgan 1:35. Los ocho, desde 1:37. Sin ráfaga de caras.
+- Frases: Teyeno «¿Miedo a la oscuridad? Deberías tenerlo», FesAo «He aplicado la fórmula del éxito», xPATQ «Esas no dan leche», xALOzZ «Aún estoy aprendiendo a usar esta cosa», El Desgracias «A su debido tiempo», xPeris «¿Ibas a algún sitio?» (Thresh clásico), Morgan «¿Queréis ver un truco?».
+- Pueblo con los campeones: `blender/vecinos.py`, se activa con la variable `VECINOS`.

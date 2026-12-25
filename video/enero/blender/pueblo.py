@@ -1,5 +1,6 @@
 """0:12,1-0:17,3 · El pueblo: casas de Freljord que se encienden una a una alrededor del abeto, y cohetes sobre la montaña."""
 import math
+import os
 import random
 
 import bpy
@@ -145,6 +146,7 @@ def monta(plano="pueblo"):
         a, R = r.uniform(0, 6.28), r.uniform(18, 52); x, z = CX + math.cos(a) * R, CZ + math.sin(a) * R
         if all(math.hypot(x - s[0], z - s[1]) > 7.0 for s in sitios) and min(math.hypot(x - p[0], z - p[1]) for p in pa) > 9: si.append((x, z, r.uniform(.35, .75)))
     bosque(ti, si); nevada(B(CX + 28, Hc + 22, CZ + 24), (130, 130, 75), 26000, (3.0, -1.4, -2.2), T0, T1, (.016, .050), .40)
+    if os.environ.get("VECINOS"): import vecinos; vecinos.monta()  # los campeones del grupo, entre las casas
 def plaza(mt, r):
     """el abeto grande con luces, estrella, y la vida de la plaza: leña, barriles, trineos, vallas y estandartes"""
     y = Hc - .15; g = abeto(77, 13.5, [bpy.data.materials.get("aguja") or mats_abeto()[0], bpy.data.materials["tronco"], bpy.data.materials["nieve"]], 9); g.hide_render = g.hide_viewport = False; g.location = B(CX, y, CZ); g.scale = (1.12, 1.12, 1); cs = [((1., .42, .07), 9), ((1., .03, .02), 9), ((.03, .22, 1.), 10), ((.03, 1., .18), 6)]; vueltas = 9
