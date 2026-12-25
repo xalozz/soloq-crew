@@ -2,6 +2,9 @@
 
 Lo que cambia en SoloQ Crew, en palabras de quien la usa. Lo más nuevo, arriba.
 
+## 2026-12-25
+- Nuevo en el ranking: **xfortixx**.
+
 ## 2026-12-24
 - Bingo: la casilla 🎄 ahora es «Ganar en Nochebuena, Nochevieja o Navidad» y vale a cualquier hora del día (antes, solo el 24 o el 31 a partir de las 18:00). Lo que ya hayas ganado hoy también cuenta.
 
