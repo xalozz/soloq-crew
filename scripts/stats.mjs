@@ -54,13 +54,17 @@ function streaks(history) {
     current = { type, count };
   }
   // best / worst recorriendo de antigua a reciente
+  // (con la hora de su primera y última partida; si se repite el máximo, la racha más reciente)
   let bestWin = 0, worstLoss = 0, runW = 0, runL = 0;
+  let bestWinAt = null, worstLossAt = null, start = null;
   for (let i = history.length - 1; i >= 0; i--) {
     if (history[i].win) { runW++; runL = 0; } else { runL++; runW = 0; }
-    if (runW > bestWin) bestWin = runW;
-    if (runL > worstLoss) worstLoss = runL;
+    const t = history[i].t;
+    if (runW + runL === 1) start = t;
+    if (runW && runW >= bestWin) { bestWin = runW; bestWinAt = [start, t]; }
+    if (runL && runL >= worstLoss) { worstLoss = runL; worstLossAt = [start, t]; }
   }
-  return { current, bestWin, worstLoss };
+  return { current, bestWin, worstLoss, bestWinAt, worstLossAt };
 }
 
 function groupBy(history, keyFn) {

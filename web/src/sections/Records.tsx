@@ -4,7 +4,7 @@ import { useApp } from '../ctx';
 import { Avatar, ChampIcon, Corona } from '../components/ui';
 import type { Player } from '../lib/model';
 import type { GameRecordKey, GoldRecordKey, ValGame } from '../types';
-import { ago, dailyDeltas, fmt, fmtInt, goldK, mmss, prettyDay, scoreLabel, signed } from '../lib/util';
+import { ago, dailyDeltas, fmt, fmtInt, goldK, mmss, prettyDay, rangeLabel, scoreLabel, shortDate, signed } from '../lib/util';
 
 // ---------------------------------------------------------------- días
 export function DaysList({ mode }: { mode: 'up' | 'down' }) {
@@ -32,6 +32,30 @@ export function RecordsGrid() {
   const W = rows.filter((r) => r.s!.streak.current.type === 'W' && r.s!.streak.current.count);
   const L = rows.filter((r) => r.s!.streak.current.type === 'L' && r.s!.streak.current.count);
   const elig = rows.filter((r) => r.rank && r.wins + r.losses >= 30);
+
+  // Racha más larga de la temporada: todos los empatados, del más antiguo al más reciente, y si sigue en curso
+  const streakCard = (title: string, type: 'W' | 'L') => {
+    const best = (r: Player) => (type === 'W' ? r.s!.streak.bestWin : r.s!.streak.worstLoss);
+    const at = (r: Player) => (type === 'W' ? r.s!.streak.bestWinAt : r.s!.streak.worstLossAt);
+    const n = Math.max(0, ...rows.map(best));
+    if (!n) return null;
+    const tied = rows.filter((r) => best(r) === n).sort((a, b) => (at(a)?.[0] ?? 0) - (at(b)?.[0] ?? 0));
+    const when = (r: Player) => {
+      const d = at(r);
+      const { type: now, count } = r.s!.streak.current;
+      return [d && (shortDate(d[0]) === shortDate(d[1]) ? shortDate(d[0]) : rangeLabel(d[0], d[1] + 1)), now === type && count === n && 'en curso']
+        .filter(Boolean).map((x) => ` · ${x}`).join('');
+    };
+    return (
+      <div key={title} className={`rec rec-${type === 'W' ? 'good' : 'bad'}`}>
+        <span className="rec-t">{title}</span>
+        <div className="rec-main">{tied.length === 1 ? <Avatar p={tied[0]} size={34} /> : null}<b className="rec-v">{`${n} seguidas`}</b></div>
+        {tied.map((r) => (
+          <span key={r.name} className="rec-w">{tied.length > 1 ? <Avatar p={r} size={20} /> : null}{r.name}<Corona name={r.name} /><span className="muted">{when(r)}</span></span>
+        ))}
+      </div>
+    );
+  };
 
   type Def = [string, Player | null, (r: Player) => string, string, ((r: Player) => string)?, ((r: Player) => string)?];
   const defs: Def[] = [
@@ -75,7 +99,7 @@ export function RecordsGrid() {
       ? <div key={title} className={`rec rec-${tone} clickable`} role="button" tabIndex={0} title="Ver la partida" onClick={() => { openMatchModal(mid, `${title} · ${r.name}`, r.main?.riotId); }}>{kids}</div>
       : <div key={title} className={`rec rec-${tone}`}>{kids}</div>;
   });
-  return <>{goldCards}{cards}</>;
+  return <>{goldCards}{streakCard('Racha de victorias más larga', 'W')}{streakCard('Racha de derrotas más larga', 'L')}{cards}</>;
 }
 
 // ---------------------------------------------------------------- premios

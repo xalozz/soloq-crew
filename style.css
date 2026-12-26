@@ -712,6 +712,7 @@ dialog.modal-box[open]:where(:not([data-closing]))::backdrop { background-color:
 .rec-v { font-size: 19px; font-weight: 900; letter-spacing: -.01em; }
 .rec-w { font-size: 13px; font-weight: 700; color: #d6d6db; }
 .rec-w .muted { font-weight: 500; font-size: 12px; }
+.rec-w .avatar { display: inline-block; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 .rec-gold .rec-v { font-size: 22px; }
 
 .footer { padding: 50px 16px 60px; color: var(--muted); font-size: 12px; text-align: center; }

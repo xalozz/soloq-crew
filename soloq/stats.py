@@ -56,7 +56,9 @@ def streaks(history):
                 break
             count += 1
         current = {"type": typ, "count": count}
+    # Récords con la hora de su primera y última partida; si se repite el máximo, la racha más reciente
     best_win = worst_loss = run_w = run_l = 0
+    best_win_at = worst_loss_at = start = None
     for g in reversed(history):
         if g["win"]:
             run_w += 1
@@ -64,9 +66,13 @@ def streaks(history):
         else:
             run_l += 1
             run_w = 0
-        best_win = max(best_win, run_w)
-        worst_loss = max(worst_loss, run_l)
-    return {"current": current, "bestWin": best_win, "worstLoss": worst_loss}
+        if run_w + run_l == 1:
+            start = g["t"]
+        if run_w and run_w >= best_win:
+            best_win, best_win_at = run_w, [start, g["t"]]
+        if run_l and run_l >= worst_loss:
+            worst_loss, worst_loss_at = run_l, [start, g["t"]]
+    return {"current": current, "bestWin": best_win, "worstLoss": worst_loss, "bestWinAt": best_win_at, "worstLossAt": worst_loss_at}
 
 
 def group_by(history, key_fn):

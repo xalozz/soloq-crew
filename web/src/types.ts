@@ -109,7 +109,11 @@ export interface Stats {
   visPerMin: number;
   dmgShare: number | null;
   avgDurationMin: number;
-  streak: { current: { type: 'W' | 'L' | null; count: number }; bestWin: number; worstLoss: number };
+  /** bestWinAt y worstLossAt: hora de la primera y la última partida de esa racha (la más reciente si se repite) */
+  streak: {
+    current: { type: 'W' | 'L' | null; count: number }; bestWin: number; worstLoss: number;
+    bestWinAt?: [number, number] | null; worstLossAt?: [number, number] | null;
+  };
   firstOfDay?: { games: number; wins: number; winrate: number; restWinrate: number } | null;
   form?: string[];
   trend?: number[];

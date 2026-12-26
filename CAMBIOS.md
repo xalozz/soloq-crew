@@ -2,6 +2,9 @@
 
 Lo que cambia en SoloQ Crew, en palabras de quien la usa. Lo más nuevo, arriba.
 
+## 2026-12-26
+- Récords: dos tarjetas nuevas en «Rachas, oro y más» con la racha de victorias y la de derrotas más largas de la temporada, en qué días fueron y todos los que empatan. Si la racha sigue viva, pone «en curso».
+
 ## 2026-12-25
 - Nuevo en el ranking: **xfortixx**.
 
