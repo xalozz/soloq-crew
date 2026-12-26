@@ -3,6 +3,7 @@
 Lo que cambia en SoloQ Crew, en palabras de quien la usa. Lo más nuevo, arriba.
 
 ## 2026-12-26
+- Al abrir una partida se ve el elo de los 10 jugadores. En las partidas nuevas es el que tenían al acabar y aparece un par de minutos después; en las de la última semana es el de ahora y se avisa abajo; en las más antiguas solo sale el de los del grupo.
 - Récords: dos tarjetas nuevas en «Rachas, oro y más» con la racha de victorias y la de derrotas más largas de la temporada, en qué días fueron y todos los que empatan. Si la racha sigue viva, pone «en curso».
 
 ## 2026-12-25

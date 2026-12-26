@@ -43,7 +43,7 @@ export function ChampIcon({ champ, size = 26 }: { champ: string | null | undefin
   return <img className="champ" width={size} height={size} loading="lazy" alt={champ!} title={champ!} src={src} onError={broke} />;
 }
 
-export function Crest({ rank, size = 30 }: { rank: Rank | null | undefined; size?: number }) {
+export function Crest({ rank, size = 30 }: { rank: Pick<Rank, 'tier'> | null | undefined; size?: number }) {
   const key = tierKey(rank);
   const src = key === 'unranked' ? null : `img/rango/${key}.png`;
   const [bad, broke] = useBroken(src);

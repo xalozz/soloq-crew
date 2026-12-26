@@ -2,11 +2,14 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { useApp } from '../ctx';
 import type { Account, MatchDetail as MatchDetailT, RecentGame } from '../types';
-import { ago, ariaFlag, dateTime, fmt, goldK, mmss } from '../lib/util';
-import { ChampIcon, ExtLink, ItemImg, LoadoutBlock, LpBadge, RoleIcon } from './ui';
+import { ago, ariaFlag, dateTime, fmt, goldK, mmss, rankName, shortDate } from '../lib/util';
+import { ChampIcon, Crest, ExtLink, ItemImg, LoadoutBlock, LpBadge, RoleIcon } from './ui';
 
 const detailCache = new Map<string, MatchDetailT | null>(); // id → datos | null (no disponible)
 export const clearDetailCache = (): void => detailCache.clear();
+
+// Consultado más de 3 h después de la partida, el elo puede no ser el de entonces: se avisa al pie
+const ELO_TARDE = 3 * 3600e3;
 
 const REGION_LOG: Record<string, string> = { EUW1: 'euw', EUN1: 'eune', NA1: 'na', KR: 'kr', BR1: 'br', LA1: 'lan', LA2: 'las', OC1: 'oce', TR1: 'tr', RU: 'ru', JP1: 'jp' };
 const logUrl = (id: string) => { const [r, n] = id.split('_'); return `https://www.leagueofgraphs.com/match/${REGION_LOG[r] ?? 'euw'}/${n}`; };
@@ -67,7 +70,8 @@ export function MatchDetail({ id, meRiotId }: { id: string; meRiotId?: string })
               <div key={pi} className={`md-p ${rid === me ? 'me' : friends.has(rid) ? 'friend' : ''}`}>
                 <div className="md-lo"><LoadoutBlock l={p} size={32} />{p.lvl ? <span className="md-lvl">{p.lvl}</span> : null}</div>
                 <div className="md-name"><OpggName rid={p.rid} matchId={id} /><span><span>{p.k}</span>{' / '}<span className="neg">{p.d}</span>{' / '}<span>{p.a}</span>
-                  <small>{` · ${p.d ? fmt(kda, 1) : 'Perfect'} KDA`}</small></span></div>
+                  <small>{` · ${p.d ? fmt(kda, 1) : 'Perfect'} KDA`}</small></span>
+                  {p.elo !== undefined ? <span className="md-elo">{p.elo ? <Crest rank={p.elo} size={16} /> : null}{p.elo ? `${rankName(p.elo)} · ${p.elo.lp} LP` : 'Sin clasificar'}</span> : null}</div>
                 <div className="md-num"><b>{p.cs}</b><small>CS</small></div>
                 <div className="md-num"><b>{goldK(p.dmg, false)}</b><small>daño</small></div>
                 <div className="m-items md-items">{(p.items ?? []).map((it, i) => <ItemImg key={i} id={it} size={i === 6 ? 20 : 22} />)}</div>
@@ -76,7 +80,8 @@ export function MatchDetail({ id, meRiotId }: { id: string; meRiotId?: string })
           })}
         </div>
       ))}</div>
-      <div className="md-foot"><span className="muted">{`${mmss(d.dur)} · ${dateTime(d.t)}`}</span>
+      <div className="md-foot"><span className="muted">{`${mmss(d.dur)} · ${dateTime(d.t)}`}
+        {d.eloAt && d.eloAt - d.t > ELO_TARDE ? ` · elo del ${shortDate(d.eloAt)} (el de los del grupo, el que tenían al acabar la partida)` : ''}</span>
         <ExtLink url={logUrl(id)} label="Ver en LeagueOfGraphs ↗" /></div>
     </div>
   );

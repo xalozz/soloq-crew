@@ -31,7 +31,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from starlette.middleware.gzip import GZipMiddleware
 
-from . import accounts, config, cuentas_api, gestion
+from . import accounts, config, cuentas_api, elos, gestion
 from .js import dumps
 
 app = FastAPI(title="SoloQ Crew", docs_url=None, redoc_url=None, openapi_url=None)
@@ -254,7 +254,7 @@ def match_json(name: str):
     if not name.endswith(".json") or not MATCH_ID.match(name[:-5]):
         return _error(404, "no encontrado")
     text = _one("SELECT datos FROM detalle WHERE id = ?", name[:-5])
-    return _json(text) if text else _error(404, "no encontrado")
+    return _json(elos.poner(db(), text)) if text else _error(404, "no encontrado")
 
 
 @app.api_route("/api/latido", methods=["GET", "HEAD"])

@@ -42,6 +42,11 @@ hasta que se guarden desde ahí). Lo común (VPS, stack, Git) está en
   cambiar `CASILLAS`/`REPARTO` con un bingo en juego** (cambiarían los cartones). Avisos tipo `bingo`, lo avisado en
   `estado` clave `bingo_avisos`. Equilibrado con las partidas de noviembre: el que más jugó (152) se quedaba a 2.
 
+## Elo en el detalle de partida (26 dic 2026)
+- Riot no lo da con la partida: `soloq/elos.py` lo consulta aparte tras cada pasada (en `update.main`, fuera de `run_pass`
+  para no romper la paridad), una partida por pasada (~11 peticiones), solo de los últimos 7 días. Tabla `elo_partida`.
+- El servidor lo añade al servir `data/matches/<id>.json`; el de los del grupo sale de `foto_lp` (el de aquel momento).
+
 ## Comandos
 ```powershell
 py -3.13 -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt

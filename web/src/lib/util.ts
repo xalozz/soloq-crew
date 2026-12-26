@@ -91,7 +91,7 @@ export function rankScore(rank: Rank | null | undefined): number {
   if (APEX.has(rank.tier)) return 2800 + rank.lp;
   return TIERS.indexOf(rank.tier) * 400 + DIVS.indexOf(rank.division) * 100 + rank.lp;
 }
-export function rankName(rank: Rank | null | undefined): string {
+export function rankName(rank: Pick<Rank, 'tier' | 'division'> | null | undefined): string {
   if (!rank) return 'Sin clasificar';
   const n = TIER_ES[rank.tier] ?? rank.tier;
   return APEX.has(rank.tier) ? n : `${n} ${rank.division}`;
@@ -102,7 +102,7 @@ export function scoreLabel(score: number): string {
   const t = Math.floor(score / 400), d = Math.floor((score % 400) / 100);
   return `${TIER_ES[TIERS[t]]} ${DIVS[d]} · ${score % 100} LP`;
 }
-export const tierKey = (rank: Rank | null | undefined): string => (rank?.tier ? rank.tier.toLowerCase() : 'unranked');
+export const tierKey = (rank: Pick<Rank, 'tier'> | null | undefined): string => (rank?.tier ? rank.tier.toLowerCase() : 'unranked');
 export function nextDivision(rank: Rank | null): string | null {
   if (!rank || APEX.has(rank.tier)) return null;
   const d = DIVS.indexOf(rank.division);

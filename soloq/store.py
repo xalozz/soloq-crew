@@ -7,6 +7,7 @@ Tablas
   descartada      remakes ya vistos, en su orden                                          (… .skipped)
   foto_lp         fotos del rango de cada cuenta: [t, puntuación, partidas]               (lp-history.json)
   detalle         detalle de los 10 jugadores de una partida                              (matches/<id>.json)
+  elo_partida     elo de los 10 jugadores de una partida y cuándo se consultó             (solo aquí; ver elos.py)
   semana          semanas cerradas, en su orden                                           (weeks.json)
   evento          registro de hitos, más reciente primero                                 (events.json)
   reto_aviso      cuándo se anunció el inicio / fin de cada reto                          (notify-state.json .challenges)
@@ -47,6 +48,7 @@ CREATE TABLE IF NOT EXISTS foto_lp (
   PRIMARY KEY (clave, pos));
 CREATE TABLE IF NOT EXISTS orden_lp (clave TEXT PRIMARY KEY, pos INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS detalle (id TEXT PRIMARY KEY, datos TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS elo_partida (id TEXT PRIMARY KEY, t INTEGER NOT NULL, datos TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS semana (pos INTEGER PRIMARY KEY, clave TEXT NOT NULL, desde INTEGER, datos TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS evento (pos INTEGER PRIMARY KEY, id TEXT NOT NULL, t INTEGER, datos TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS reto_aviso (pos INTEGER NOT NULL, id TEXT PRIMARY KEY, datos TEXT NOT NULL);
