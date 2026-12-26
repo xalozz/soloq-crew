@@ -43,9 +43,13 @@ hasta que se guarden desde ahí). Lo común (VPS, stack, Git) está en
   `estado` clave `bingo_avisos`. Equilibrado con las partidas de noviembre: el que más jugó (152) se quedaba a 2.
 
 ## Elo en el detalle de partida (26 dic 2026)
-- Riot no lo da con la partida: `soloq/elos.py` lo consulta aparte tras cada pasada (en `update.main`, fuera de `run_pass`
-  para no romper la paridad), una partida por pasada (~11 peticiones), solo de los últimos 7 días. Tabla `elo_partida`.
-- El servidor lo añade al servir `data/matches/<id>.json`; el de los del grupo sale de `foto_lp` (el de aquel momento).
+- Se enseña el de **al empezar** (lo pidió Álvaro). Riot solo da el actual, así que `soloq/elos.py` lo consulta con la partida
+  en curso (el LP no cambia mientras se juega), tras cada pasada (en `update.main`, fuera de `run_pass` para no romper la
+  paridad) y una partida por pasada (~11 peticiones). Tabla `elo_partida`.
+- En directo Riot oculta a los que juegan en modo anónimo (sin puuid, con el nombre del campeón): se completan al acabar y
+  llevan asterisco (`eloT`), como las de la última semana que no se vieron en directo.
+- El servidor lo añade al servir `data/matches/<id>.json`; el de los del grupo sale de su última foto de LP (`foto_lp`)
+  anterior al final de la partida.
 
 ## Comandos
 ```powershell

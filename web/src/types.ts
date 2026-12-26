@@ -407,12 +407,13 @@ export interface MatchPlayer extends Loadout {
   dmg: number;
   gold?: number;
   items?: number[];
-  /** Elo en SoloQ. null: sin clasificar; si falta, no se sabe */
+  /** Elo en SoloQ al empezar la partida. null: sin clasificar; si falta, no se sabe */
   elo?: Pick<Rank, 'tier' | 'division' | 'lp'> | null;
+  /** Si el elo no es el del inicio: cuándo se consultó, con la partida ya acabada */
+  eloT?: number;
 }
 export interface MatchTeam { teamId: number; win: boolean; kills: number; gold: number; bans?: string[]; players: MatchPlayer[] }
-/** eloAt: cuándo se consultó el elo de los que no son del grupo (el de los del grupo es el de aquel momento) */
-export interface MatchDetail { id: string; t: number; dur: number; teams: MatchTeam[]; eloAt?: number }
+export interface MatchDetail { id: string; t: number; dur: number; teams: MatchTeam[] }
 
 /** Partida en curso de los del grupo (viaja en el latido) */
 export interface LiveGame {

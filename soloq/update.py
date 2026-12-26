@@ -143,8 +143,9 @@ def _strip(o):
 
 class Updater:
     def __init__(self, store, players_config, challenge_defs, riot=None, now=None, discord=None, http=None,
-                 api_key=None, webhook=_UNDEF, env=None, roasts=True, settings=None, roast_texts=None):
+                 api_key=None, webhook=_UNDEF, env=None, roasts=True, settings=None, roast_texts=None, vivas=None):
         self.store = store
+        self.vivas = vivas if vivas is not None else []  # partidas en curso tal cual las da Riot, para elos.py
         self.settings = settings or cfg_ajustes.completar(None)
         self.roast_texts = roast_texts
         self.roasts = roasts
@@ -374,6 +375,8 @@ class Updater:
                 continue
             if not g:
                 continue
+            if g["gameId"] not in games:
+                self.vivas.append(g)
             me = next((p for p in (g.get("participants") or []) if p.get("puuid") == a["puuid"]), None)
             e = games.get(g["gameId"]) or {"id": g["gameId"], "q": g.get("gameQueueConfigId"), "s": g.get("gameStartTime") or None, "p": []}
             e["p"].append({"n": a["name"], "c": champ_ids.get(str(me.get("championId"))) if me else None,
@@ -801,15 +804,21 @@ def run_pass(quick=False, store=None, env=None, **kw):
     return status, code
 
 
-def elo_pass():
-    """Tras la pasada, ya publicada: el elo de los jugadores de una partida (elos.py). Si falla, se reintenta en la siguiente."""
+def elo_pass(vivas):
+    """Tras la pasada, ya publicada: el elo de los jugadores de una partida (elos.py), primero las que se están jugando.
+    Si falla, se reintenta en la siguiente."""
     import os
     store = Store(config.DB_PATH)
     try:
         riot = Riot(config.RIOT_API_KEY, min_interval_ms=float(os.environ.get("MIN_INTERVAL_MS") or 1250))
-        mid = elos.completar(store, riot, int(time.time() * 1000))
+
+        def reloj():
+            return int(time.time() * 1000)
+
+        viva = elos.en_juego(store, riot, vivas, reloj)
+        mid = viva or elos.completar(store, riot, reloj)
         if mid:
-            log.info("Elo de los jugadores de %s (%d peticiones).", mid, riot.calls)
+            log.info("Elo de los jugadores de %s%s (%d peticiones).", mid, ", en juego" if viva else "", riot.calls)
     except Exception as err:
         log.warning("  ! elo de los jugadores: %s", re.sub(r"by-puuid/[\w-]+", "by-puuid/…", str(err))[:140])
     finally:
@@ -820,9 +829,10 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     config.DATA_DIR.mkdir(parents=True, exist_ok=True)
-    status, code = run_pass("--quick" in argv)
+    vivas = []
+    status, code = run_pass("--quick" in argv, vivas=vivas)
     if status["ok"]:
-        elo_pass()
+        elo_pass(vivas)
     return code
 
 
