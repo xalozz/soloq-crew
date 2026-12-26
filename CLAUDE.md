@@ -51,6 +51,12 @@ hasta que se guarden desde ahí). Lo común (VPS, stack, Git) está en
 - El servidor lo añade al servir `data/matches/<id>.json`; el de los del grupo sale de su última foto de LP (`foto_lp`)
   anterior al final de la partida.
 
+## Partida en curso (26 dic 2026)
+- `soloq/vivo.py`: tras cada pasada guarda en `estado` (clave `en_vivo`) los equipos de las partidas que se están jugando, sin
+  peticiones de más. Se sirven en la misma dirección que tendrá su detalle (`data/matches/<id>.json`) con `live: true`, y la
+  ventana (`MatchDetail` en `Match.tsx`) la vuelve a pedir cada 30 s hasta que llega el resultado. Solo las de SoloQ llevan
+  elo de todos.
+
 ## Comandos
 ```powershell
 py -3.13 -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt

@@ -3,6 +3,7 @@
 Lo que cambia en SoloQ Crew, en palabras de quien la usa. Lo más nuevo, arriba.
 
 ## 2026-12-26
+- Al pulsar «Jugando ahora» se abre la partida que se está jugando: los dos equipos con sus campeones, hechizos, runas, bans y elo. Si hay varias, se elige cuál. Al acabar, la misma ventana pasa sola al resultado.
 - Al abrir una partida se ve el elo que tenían los 10 jugadores al empezarla. Si alguno lleva un asterisco es que no se pudo saber en ese momento (por ejemplo, porque jugaba en modo anónimo): el suyo es el de después de la partida, y abajo se explica. En las de hace más de una semana solo sale el de los del grupo.
 - Récords: dos tarjetas nuevas en «Rachas, oro y más» con la racha de victorias y la de derrotas más largas de la temporada, en qué días fueron y todos los que empatan. Si la racha sigue viva, pone «en curso».
 

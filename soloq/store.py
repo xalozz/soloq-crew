@@ -13,7 +13,8 @@ Tablas
   reto_aviso      cuándo se anunció el inicio / fin de cada reto                          (notify-state.json .challenges)
   aviso_pendiente avisos de Discord que fallaron y se reintentan                          (notify-state.json .pending)
   estado          resto de estado en JSON: 'avisos' (v, weeklySent, welcomed…), 'rapida' (.quick-state.json),
-                  'campeones' (.champ-ids.json), 'pasada' (.status.json), 'publicado' (data.json tal cual se sirve)
+                  'campeones' (.champ-ids.json), 'pasada' (.status.json), 'publicado' (data.json tal cual se sirve),
+                  'en_vivo' (partidas en curso; ver vivo.py)
 
 Las partidas, semanas y eventos se guardan como el JSON original de cada elemento: leer y volver a
 escribir no cambia nada (ni campos que falten ni el tipo de los números).

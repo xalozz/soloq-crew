@@ -6,7 +6,7 @@ import { chromeDesktopForced, desktopOn, Header, LIVE_INITIAL, type LiveState } 
 import { Best5Info, DesktopInfo, InstallInfo } from './components/Infos';
 import { clearDetailCache, MatchDetail } from './components/Match';
 import { useModals } from './components/Modal';
-import { buildModel } from './lib/model';
+import { buildModel, liveId, liveTitle } from './lib/model';
 import { fmt, fmtInt, ON_PAGES, timeAgo } from './lib/util';
 import { Best5, type Best5Mode } from './sections/Best5';
 import { Challenges } from './sections/Challenges';
@@ -57,7 +57,7 @@ export function App() {
   const ownServer = useRef(false);   // se sabe en el primer latido: hay api/latido (servidor en Python)
   const refreshing = useRef(false);
 
-  const openMatchModal = useCallback((id: string, title: string, meRiotId?: string) => openModal(title, <MatchDetail id={id} meRiotId={meRiotId} />, { wide: true }), [openModal]);
+  const openMatchModal = useCallback((id: string, title: string, meRiotId?: string, live?: boolean) => openModal(title, <MatchDetail id={id} meRiotId={meRiotId} live={live} />, { wide: true }), [openModal]);
   const openCompare = useCallback((aName?: string, bName?: string) => {
     if (!model.length) return;
     openModal('Comparar jugadores', <Compare aName={aName} bName={bName} />, { wide: true, head: <b>⚖ Comparar jugadores</b> });
@@ -139,6 +139,8 @@ export function App() {
     let m: RegExpMatchArray | null;
     if ((m = hash.match(/^#partida\/(.+)$/))) {
       const id = m[1];
+      const lv = liveRef.current.find((g) => liveId(g, model) === id);
+      if (lv) { openMatchModal(id, liveTitle(lv), undefined, true); return; }
       const e = (d.events ?? []).find((x) => x.gameId === id);
       const p = e ? model.find((q) => q.name === e.name) : model.find((q) => (q.main?.recent ?? []).some((g) => g.id === id));
       openMatchModal(id, e ? evParts(e)[1] : 'Partida', p?.main?.riotId);

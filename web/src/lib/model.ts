@@ -1,6 +1,6 @@
 // Modelo del ranking: un jugador con su cuenta principal, posición, cambio del día y datos del periodo
 import type { Account, Data, LiveGame, PlayerRaw, Rank, SeqGame, Stats, Tilt } from '../types';
-import { dayStartMs, monthStartMs, rankScore, scoreAtStart, weekStartMs } from './util';
+import { dayStartMs, monthStartMs, queueName, rankScore, scoreAtStart, weekStartMs } from './util';
 
 export interface Player extends PlayerRaw {
   main: Account | undefined;
@@ -111,6 +111,12 @@ export function liveOf(live: LiveGame[], name: string): { g: LiveGame; me: LiveG
   }
   return null;
 }
+/** Id de partida de Riot (EUW1_…) de una partida en curso: el latido solo trae el número */
+export function liveId(g: LiveGame, model: Player[]): string {
+  const region = model.find((p) => p.name === g.p[0]?.n)?.main?.region ?? 'euw1';
+  return `${region.toUpperCase()}_${g.id}`;
+}
+export const liveTitle = (g: LiveGame): string => `${queueName(g.q) ?? 'Partida'} · ${g.p.map((x) => x.n).join(', ')}`;
 export const liveMinTxt = (start: number | null | undefined): string => (start ? `${Math.max(0, Math.floor((Date.now() - start) / 60000))} min` : 'cargando');
 
 // ---------------------------------------------------------------- tilt (aviso en el ranking)

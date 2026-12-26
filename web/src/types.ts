@@ -415,6 +415,13 @@ export interface MatchPlayer extends Loadout {
 export interface MatchTeam { teamId: number; win: boolean; kills: number; gold: number; bans?: string[]; players: MatchPlayer[] }
 export interface MatchDetail { id: string; t: number; dur: number; teams: MatchTeam[] }
 
+/** Partida en curso, en la misma dirección que tendrá su detalle. rid null: juega en modo anónimo */
+export interface LivePlayer extends Loadout { rid: string | null; elo?: MatchPlayer['elo'] }
+export interface LiveDetail {
+  id: string; live: true; q: number | null; s: number | null;
+  teams: { teamId: number; bans?: string[]; players: LivePlayer[] }[];
+}
+
 /** Partida en curso de los del grupo (viaja en el latido) */
 export interface LiveGame {
   id?: number | string;

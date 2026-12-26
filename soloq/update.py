@@ -22,7 +22,7 @@ import time
 import httpx
 
 from . import ajustes as cfg_ajustes, config
-from . import bingo, elos, palmares
+from . import bingo, elos, palmares, vivo
 from .challenges import challenge_embed, challenge_event, challenge_status, compute_challenges
 from .discord import send_discord
 from .duos import compute_duos
@@ -145,7 +145,7 @@ class Updater:
     def __init__(self, store, players_config, challenge_defs, riot=None, now=None, discord=None, http=None,
                  api_key=None, webhook=_UNDEF, env=None, roasts=True, settings=None, roast_texts=None, vivas=None):
         self.store = store
-        self.vivas = vivas if vivas is not None else []  # partidas en curso tal cual las da Riot, para elos.py
+        self.vivas = vivas if vivas is not None else []  # partidas en curso tal cual las da Riot (vivo.py y elos.py)
         self.settings = settings or cfg_ajustes.completar(None)
         self.roast_texts = roast_texts
         self.roasts = roasts
@@ -804,13 +804,15 @@ def run_pass(quick=False, store=None, env=None, **kw):
     return status, code
 
 
-def elo_pass(vivas):
-    """Tras la pasada, ya publicada: el elo de los jugadores de una partida (elos.py), primero las que se están jugando.
-    Si falla, se reintenta en la siguiente."""
+def tras_pasada(vivas):
+    """Con la pasada ya publicada: las partidas en curso (vivo.py) y el elo de los jugadores de una partida (elos.py),
+    primero las que se están jugando. Si falla, se reintenta en la siguiente."""
     import os
     store = Store(config.DB_PATH)
     try:
         riot = Riot(config.RIOT_API_KEY, min_interval_ms=float(os.environ.get("MIN_INTERVAL_MS") or 1250))
+
+        vivo.guardar(store, vivas, lambda: load_data_dragon(ddragon_version()))
 
         def reloj():
             return int(time.time() * 1000)
@@ -820,7 +822,7 @@ def elo_pass(vivas):
         if mid:
             log.info("Elo de los jugadores de %s%s (%d peticiones).", mid, ", en juego" if viva else "", riot.calls)
     except Exception as err:
-        log.warning("  ! elo de los jugadores: %s", re.sub(r"by-puuid/[\w-]+", "by-puuid/…", str(err))[:140])
+        log.warning("  ! partidas en curso y elo: %s", re.sub(r"by-puuid/[\w-]+", "by-puuid/…", str(err))[:140])
     finally:
         store.close()
 
@@ -832,7 +834,7 @@ def main(argv=None):
     vivas = []
     status, code = run_pass("--quick" in argv, vivas=vivas)
     if status["ok"]:
-        elo_pass(vivas)
+        tras_pasada(vivas)
     return code
 
 

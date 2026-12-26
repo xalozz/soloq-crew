@@ -317,6 +317,7 @@ button.nav-updated:hover { border-color: var(--accent); color: var(--text); }
 .md-p.friend { border-color: rgba(255, 255, 255, .15); }
 .md-p.me { border-color: var(--accent); background: linear-gradient(90deg, rgba(214, 255, 61, .12), var(--panel-3)); }
 .md-p.me .md-name b { color: var(--accent); }
+.md-live .md-p { grid-template-columns: 70px minmax(0, 1fr); }
 .md-lo { position: relative; }
 .md-lvl { position: absolute; left: 0; bottom: -2px; font-size: 9px; font-weight: 900; background: #000; border-radius: 4px; padding: 0 3px; }
 .md-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
@@ -787,6 +788,7 @@ dialog.modal-box[open]:where(:not([data-closing]))::backdrop { background-color:
   .md { padding: 8px 6px; }
   .md-p { grid-template-columns: auto minmax(0, 1fr) 34px 40px; gap: 6px; padding: 5px 6px; }
   .md-items { grid-column: 1 / -1; }
+  .md-live .md-p { grid-template-columns: auto minmax(0, 1fr); }
   .md-lo .champ { width: 26px; height: 26px; }
   .m-me .champ { width: 32px; height: 32px; }
   .m-me .ico.spell, .m-me .ico.key { width: 15px; height: 15px; }
@@ -933,6 +935,8 @@ dialog.modal-box[open]:where(:not([data-closing]))::backdrop { background-color:
 .live-head b { font-style: italic; text-transform: uppercase; letter-spacing: .05em; font-weight: 900; }
 .live-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .live-game { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.live-game { cursor: pointer; }
+.live-game:hover, .live-game:focus-visible { border-color: #ff4d6d; }
 .live-game.vs { border-color: rgba(240, 180, 76, .5); }
 .lg-top { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 .lg-tag { margin-left: auto; font-size: 10px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }

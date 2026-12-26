@@ -12,7 +12,7 @@ export interface AppApi {
   /** Ventana genérica. Devuelve la función para cerrarla. */
   openModal: (title: string, content: ReactNode, opts?: ModalOpts) => () => void;
   /** Ventana con el detalle de una partida */
-  openMatchModal: (id: string, title: string, meRiotId?: string) => () => void;
+  openMatchModal: (id: string, title: string, meRiotId?: string, live?: boolean) => () => void;
   openCompare: (aName?: string, bName?: string) => void;
 }
 

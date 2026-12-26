@@ -21,6 +21,7 @@ import sqlite3
 from .js import dumps
 from .riot import RiotError, is_key_error
 from .stats import APEX, TIER_ORDER
+from .vivo import id_de
 
 log = logging.getLogger("soloq")
 
@@ -69,7 +70,7 @@ def _guardar(store, mid, t, elos):
 def en_juego(store, riot, vivas, reloj):
     """Guarda el elo de los jugadores de una partida en curso. `vivas`: las que ha visto la pasada, tal cual las da Riot."""
     for g in vivas:
-        mid = f"{g.get('platformId')}_{g.get('gameId')}"
+        mid = id_de(g)
         if g.get("gameQueueConfigId") != SOLOQ or _fila(store, mid) is not None:
             continue
         jugadores = [(p["riotId"], p["puuid"]) for p in g.get("participants") or [] if p.get("puuid") and p.get("riotId")]
@@ -111,7 +112,7 @@ def completar(store, riot, reloj):
 def poner(con, text):
     """El JSON de un detalle con el elo de cada jugador: null = sin clasificar; sin `elo` = no se sabe."""
     d = json.loads(text)
-    fin = d.get("t") or 0
+    fin = d.get("t") or 1 << 62  # en curso (vivo.py): todo lo que hay es de antes de que acabe
     cierre, elos = 0, {}
     try:
         r = con.execute("SELECT t, datos FROM elo_partida WHERE id = ?", (d.get("id"),)).fetchone()

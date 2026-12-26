@@ -4,7 +4,7 @@ import { useContext } from 'react';
 import { AppContext, useApp } from '../ctx';
 import { PlayerDetail, type DetailUi } from '../components/PlayerDetail';
 import { Avatar, ChampIcon, Crest, LiveMin, Medal, RoleIcon, Sparkline, StreakChip, WinBar, Corona } from '../components/ui';
-import { applyPeriod, liveOf, PERIODS, SORTERS, tiltNow, type PeriodKey, type Player, type RowPlayer, type SortKey } from '../lib/model';
+import { applyPeriod, liveId, liveOf, liveTitle, PERIODS, SORTERS, tiltNow, type PeriodKey, type Player, type RowPlayer, type SortKey } from '../lib/model';
 import { ariaFlag, fmt, fmtInt, queueName, rankName, signed, tierKey } from '../lib/util';
 import type { LiveGame } from '../types';
 
@@ -105,8 +105,15 @@ function Row({ p, idx, sortKey, period, ui, open, toggle }: { p: RowPlayer; idx:
   );
 }
 
+// Abre una partida en curso; al acabar, la misma ventana pasa a enseñar el resultado
+function useOpenLive() {
+  const app = useContext(AppContext);
+  return (g: LiveGame) => { app?.openMatchModal(liveId(g, app.model), liveTitle(g), undefined, true); };
+}
+
 function LiveNow() {
   const { live, model } = useApp();
+  const openLive = useOpenLive();
   const byName = new Map(model.map((p) => [p.name, p]));
   return (
     <>
@@ -117,7 +124,8 @@ function LiveNow() {
         const tag = vs ? <span className="lg-tag vs">¡Se enfrentan!</span>
           : g.p.length > 1 ? <span className="lg-tag duo">{g.p.length === 2 ? 'En dúo' : `${g.p.length} juntos`}</span> : null;
         return (
-          <div key={gi} className={`live-game ${vs ? 'vs' : ''}`}>
+          <div key={gi} className={`live-game ${vs ? 'vs' : ''}`} role="button" tabIndex={0} title="Ver la partida" onClick={() => openLive(g)}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLive(g); } }}>
             <div className="lg-top"><b>{queueName(g.q) ?? 'Partida'}</b><span className="muted">·</span><LiveMin start={g.s} />{tag}</div>
             <div className="lg-players">{g.p.map((x, xi) => {
               const p = byName.get(x.n);
@@ -157,6 +165,7 @@ export function RankingSection({ meta, failed, onCompare }: { meta: Meta | null;
   };
   const label = `LP ${PERIODS[period].short}`;
   const live = app?.live ?? [];
+  const openLive = useOpenLive();
   const playing = live.reduce((n, g) => n + g.p.length, 0);
 
   let rows = null;
@@ -184,7 +193,8 @@ export function RankingSection({ meta, failed, onCompare }: { meta: Meta | null;
           <div className="meta-chip"><span>Partidas<br />del grupo</span><b id="meta-games">{meta?.games ?? '–'}</b></div>
           <div className="meta-chip"><span>Winrate<br />del grupo</span><b id="meta-wr">{meta?.wr ?? '–'}</b></div>
           <a className="meta-chip live-chip" id="meta-live" href="#live-now" hidden={!app || !playing}
-            title={app ? (playing ? live.flatMap((g) => g.p.map((x) => x.n)).join(', ') : '') : undefined}><span>Jugando<br />ahora</span><b>{app ? playing : 0}</b></a>
+            onClick={(e) => { if (live.length === 1) { e.preventDefault(); openLive(live[0]); } }}
+            title={app ? (playing ? `${live.flatMap((g) => g.p.map((x) => x.n)).join(', ')} · ${live.length === 1 ? 'ver la partida' : 'ver las partidas'}` : '') : undefined}><span>Jugando<br />ahora</span><b>{app ? playing : 0}</b></a>
         </div>
       </div>
 

@@ -1,9 +1,9 @@
 // Partidas: fila del historial y detalle de los 10 jugadores
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { useApp } from '../ctx';
-import type { Account, MatchDetail as MatchDetailT, RecentGame } from '../types';
-import { ago, ariaFlag, dateTime, fmt, goldK, mmss, rankName, shortDate } from '../lib/util';
-import { ChampIcon, Crest, ExtLink, ItemImg, LoadoutBlock, LpBadge, RoleIcon } from './ui';
+import type { Account, LiveDetail, MatchDetail as MatchDetailT, MatchPlayer, RecentGame } from '../types';
+import { ago, ariaFlag, dateTime, fmt, goldK, mmss, queueName, rankName, shortDate } from '../lib/util';
+import { ChampIcon, Crest, ExtLink, ItemImg, LiveMin, LoadoutBlock, LpBadge, RoleIcon } from './ui';
 
 const detailCache = new Map<string, MatchDetailT | null>(); // id → datos | null (no disponible)
 export const clearDetailCache = (): void => detailCache.clear();
@@ -18,12 +18,13 @@ function eloNote(d: MatchDetailT): string {
 const REGION_LOG: Record<string, string> = { EUW1: 'euw', EUN1: 'eune', NA1: 'na', KR: 'kr', BR1: 'br', LA1: 'lan', LA2: 'las', OC1: 'oce', TR1: 'tr', RU: 'ru', JP1: 'jp' };
 const logUrl = (id: string) => { const [r, n] = id.split('_'); return `https://www.leagueofgraphs.com/match/${REGION_LOG[r] ?? 'euw'}/${n}`; };
 
-async function loadDetail(id: string): Promise<MatchDetailT | null> {
-  if (detailCache.has(id)) return detailCache.get(id) ?? null;
+// `live`: se está jugando o acaba de terminar, así que lo que haya ahora no se guarda en memoria
+async function loadDetail(id: string, live: boolean): Promise<MatchDetailT | LiveDetail | null> {
+  if (!live && detailCache.has(id)) return detailCache.get(id) ?? null;
   try {
-    const r = await fetch(`data/matches/${encodeURIComponent(id)}.json?t=${Math.floor(Date.now() / 6e5)}`);
-    const d = r.ok ? ((await r.json()) as MatchDetailT) : null;
-    detailCache.set(id, d);
+    const r = await fetch(`data/matches/${encodeURIComponent(id)}.json?t=${live ? Date.now() : Math.floor(Date.now() / 6e5)}`);
+    const d = r.ok ? ((await r.json()) as MatchDetailT | LiveDetail) : null;
+    if (d ? !('live' in d) : !live) detailCache.set(id, d as MatchDetailT | null);
     return d;
   } catch { return null; }
 }
@@ -37,16 +38,63 @@ function OpggName({ rid, matchId }: { rid: string; matchId: string }) {
   return <b><ExtLink url={url} label={rid} cls="md-link" title={`Ver ${rid} en OP.GG`} stop /></b>;
 }
 
-export function MatchDetail({ id, meRiotId }: { id: string; meRiotId?: string }) {
+function Elo({ p }: { p: { elo?: MatchPlayer['elo']; eloT?: number } }) {
+  if (p.elo === undefined) return null;
+  return (
+    <span className="md-elo" title={p.eloT ? undefined : 'Elo al empezar la partida'}>
+      {p.elo ? <><Crest rank={p.elo} size={16} />{`${rankName(p.elo)} · ${p.elo.lp} LP${p.eloT ? ' *' : ''}`}</> : 'Sin clasificar'}
+    </span>
+  );
+}
+
+const ENDED = 'La partida acaba de terminar: el resultado saldrá aquí en un par de minutos.';
+
+// Partida en curso: equipos, bans, hechizos, runas y elo (Riot no da nada más hasta que acaba)
+function LiveMatch({ d, friends, ended }: { d: LiveDetail; friends: Set<string>; ended: boolean }) {
+  return (
+    <div className="md md-live">
+      <div className="md-teams">{d.teams.map((t) => (
+        <div key={t.teamId} className={`md-team ${t.teamId === 100 ? 'side-blue' : 'side-red'}`}>
+          <div className="md-head">
+            <b className="md-side">{t.teamId === 100 ? 'Lado azul' : 'Lado rojo'}</b>
+            {t.bans?.length ? <span className="md-bans"><small>Bans</small>{t.bans.map((c, i) => <ChampIcon key={i} champ={c} size={18} />)}</span> : null}
+          </div>
+          {t.players.map((p, i) => (
+            <div key={i} className={`md-p ${p.rid && friends.has(p.rid.toLowerCase()) ? 'me' : ''}`}>
+              <div className="md-lo"><LoadoutBlock l={p} size={32} /></div>
+              <div className="md-name">{p.rid ? <OpggName rid={p.rid} matchId={d.id} /> : <b className="muted" title="Juega en modo anónimo: Riot no dice quién es hasta que acabe la partida">Anónimo</b>}<Elo p={p} /></div>
+            </div>
+          ))}
+        </div>
+      ))}</div>
+      <div className="md-foot"><span className="muted">{ended ? (d.q === 420 ? ENDED : 'La partida ha terminado.')
+        : <><i className="live-dot" />{` En directo · ${queueName(d.q) ?? 'Partida'} · `}<LiveMin start={d.s} />{' · KDA, farm y objetos, cuando acabe'}</>}</span></div>
+    </div>
+  );
+}
+
+/** `live`: se abre desde «Jugando ahora» */
+export function MatchDetail({ id, meRiotId, live = false }: { id: string; meRiotId?: string; live?: boolean }) {
   const { data } = useApp();
   // undefined: cargando · null: no disponible
-  const [d, setD] = useState<MatchDetailT | null | undefined>(undefined);
+  const [d, setD] = useState<MatchDetailT | LiveDetail | null | undefined>(undefined);
+  const [ended, setEnded] = useState(false);
   useEffect(() => {
-    let alive = true;
-    loadDetail(id).then((x) => { if (alive) setD(x); });
-    return () => { alive = false; };
-  }, [id]);
+    let alive = true, playing = live, timer: number | undefined;
+    // En curso se vuelve a pedir cada 30 s: así pasa sola de los equipos al resultado
+    const load = async () => {
+      const x = await loadDetail(id, playing);
+      if (!alive) return;
+      if (x) playing = 'live' in x;
+      setEnded(playing && !x);
+      setD((old) => x ?? (playing ? old ?? null : null));
+      if (playing) timer = window.setTimeout(() => { void load(); }, 30_000);
+    };
+    void load();
+    return () => { alive = false; clearTimeout(timer); };
+  }, [id, live]);
   if (d === undefined) return <div className="md"><p className="md-loading">Cargando partida…</p></div>;
+  if (!d && ended) return <div className="md"><p className="empty">{ENDED}</p></div>;
   if (!d) {
     return (
       <div className="md">
@@ -56,6 +104,7 @@ export function MatchDetail({ id, meRiotId }: { id: string; meRiotId?: string })
     );
   }
   const friends = new Set((data?.players ?? []).flatMap((p) => p.accounts.map((a) => a.riotId.toLowerCase())));
+  if ('live' in d) return <LiveMatch d={d} friends={friends} ended={ended} />;
   const me = (meRiotId || '').toLowerCase();
   return (
     <div className="md">
@@ -75,7 +124,7 @@ export function MatchDetail({ id, meRiotId }: { id: string; meRiotId?: string })
                 <div className="md-lo"><LoadoutBlock l={p} size={32} />{p.lvl ? <span className="md-lvl">{p.lvl}</span> : null}</div>
                 <div className="md-name"><OpggName rid={p.rid} matchId={id} /><span><span>{p.k}</span>{' / '}<span className="neg">{p.d}</span>{' / '}<span>{p.a}</span>
                   <small>{` · ${p.d ? fmt(kda, 1) : 'Perfect'} KDA`}</small></span>
-                  {p.elo !== undefined ? <span className="md-elo" title={p.eloT ? undefined : 'Elo al empezar la partida'}>{p.elo ? <Crest rank={p.elo} size={16} /> : null}{p.elo ? `${rankName(p.elo)} · ${p.elo.lp} LP${p.eloT ? ' *' : ''}` : 'Sin clasificar'}</span> : null}</div>
+                  <Elo p={p} /></div>
                 <div className="md-num"><b>{p.cs}</b><small>CS</small></div>
                 <div className="md-num"><b>{goldK(p.dmg, false)}</b><small>daño</small></div>
                 <div className="m-items md-items">{(p.items ?? []).map((it, i) => <ItemImg key={i} id={it} size={i === 6 ? 20 : 22} />)}</div>

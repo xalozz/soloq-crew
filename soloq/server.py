@@ -6,7 +6,7 @@ antigua de la raíz del repo (index.html, app.js, style.css…), así un desplie
 Sirve las mismas rutas que leía la web en GitHub Pages, así el frontend apenas cambia:
   /data/data.json             lo último que publicó el actualizador (texto tal cual)
   /data/weeks.json            archivo de semanas
-  /data/matches/<id>.json     detalle de una partida
+  /data/matches/<id>.json     detalle de una partida (o, si se está jugando, sus equipos: vivo.py)
   /api/latido                 { beat, status }: si el actualizador sigue vivo y cómo fue la última pasada
 
 Y la administración (/admin, con cuentas por invitación como luz y estado: /entrar, /cuenta, /ajustes y /api/…): lo
@@ -31,7 +31,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from starlette.middleware.gzip import GZipMiddleware
 
-from . import accounts, config, cuentas_api, elos, gestion
+from . import accounts, config, cuentas_api, elos, gestion, vivo
 from .js import dumps
 
 app = FastAPI(title="SoloQ Crew", docs_url=None, redoc_url=None, openapi_url=None)
@@ -253,7 +253,7 @@ def weeks_json():
 def match_json(name: str):
     if not name.endswith(".json") or not MATCH_ID.match(name[:-5]):
         return _error(404, "no encontrado")
-    text = _one("SELECT datos FROM detalle WHERE id = ?", name[:-5])
+    text = _one("SELECT datos FROM detalle WHERE id = ?", name[:-5]) or vivo.leer(db(), name[:-5])
     return _json(elos.poner(db(), text)) if text else _error(404, "no encontrado")
 
 
