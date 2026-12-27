@@ -9,7 +9,7 @@ en la toma 2 sonó «sisón» y no vale. «Hierro cuatro» va susurrado (`[whisp
 | 0:12,1 | Nota | Grúa que baja sobre el pueblo: las ventanas y el árbol se encienden, cohetes detrás | «Unas luces se encienden...» | |
 | 0:17,3 | Nota | La cámara retrocede ante ocho fuegos y ocho losas de hielo; se apagan uno a uno, de izquierda a derecha | «...y otras... se apagan.» | |
 | 0:24,0 | Nota | Travelling pegado a las losas: dentro de cada una, el emblema de cada jugador | «Ocho nombres. Una season.» | |
-| 0:28,1 | Nota | La cámara retrocede y sube: las ocho juntas bajo la montaña | «Seis mil cuatrocientas ochenta y tres partidas.» | 6.483 partidas |
+| 0:28,1 | Nota | La cámara retrocede y sube: las ocho juntas bajo la montaña | «Seis mil seiscientas sesenta y una partidas.» | 6.661 partidas |
 | 0:33,5 | Sube la tensión | Empuje hacia la losa de Nacho, que se resquebraja desde dentro y estalla en blanco | «Y lo dimos... todo.» | |
 | **0:40,6** | **Golpe**; luego grave y contenida, cargando 16 s | Nacho: de la losa rota sale un hilo de luz, su curva de LP real, que sube por la montaña cada vez más deprisa | «Algunos... tocaron el cielo.» (0:53) | ArNOOBal |
 | **0:57,1** | **Primera cima** | Atraviesa las nubes: el emblema de Diamante | «Y se cayeron de él.» (0:59) | Diamante |
@@ -34,6 +34,12 @@ En total habla unos 25 segundos de los 132. El resto es música e imagen.
 
 Datos a 21 de diciembre: 6.483 partidas = 3.251 victorias + 3.232 derrotas de las ocho cuentas principales. El Master 785 de Teyeno es su pico
 según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
+
+## Versión 15 (28 de diciembre de 2026, madrugada): la del lanzamiento
+- `out/enero-v15.mp4`: v14 + total de partidas a 28 dic 00:08 (**6.661**, contador y voz) + fuegos artificiales del pueblo.
+- Voz: el mismo texto y ajustes del 22 dic (Eleven v4, `language_code: es`) generado entero con la cifra nueva; vale la toma 3 (`out/voz/p3.mp3`).
+  `sonido_v15.py <toma> <salida.wav> <nivel de los fuegos>` quita la frase vieja de la mezcla y pone la nueva.
+- Fuegos: sonidos del Corki pirotécnico, cada uno en el instante en que se abre su palmera (`cohetes` de `pueblo.py`), a nivel .7.
 
 ## Versión 14 (28 de diciembre de 2026)
 - `out/enero-v14.mp4` (1080p): pueblo nuevo y batalla contra el Barón (1:41-1:51) en lugar de las cifras. Sonido: `GOLPES=0 sonido.py A2` (los ocho
