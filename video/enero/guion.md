@@ -39,7 +39,7 @@ según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
 - `out/enero-v15.mp4`: v14 + total de partidas a 28 dic 00:08 (**6.661**, contador y voz) + fuegos artificiales del pueblo.
 - Voz: el mismo texto y ajustes del 22 dic (Eleven v4, `language_code: es`) generado entero con la cifra nueva; vale la toma 3 (`out/voz/p3.mp3`).
   `sonido_v15.py <toma> <salida.wav> <nivel de los fuegos>` quita la frase vieja de la mezcla y pone la nueva.
-- Fuegos: sonidos del Corki pirotécnico, cada uno en el instante en que se abre su palmera (`cohetes` de `pueblo.py`), a nivel .7.
+- Fuegos: sonidos del Corki pirotécnico, cada uno en el instante en que se abre su palmera (`cohetes` de `pueblo.py`): solo el estallido, sordo y lejano, a nivel .8 (el chisporroteo no le gustó).
 
 ## Versión 14 (28 de diciembre de 2026)
 - `out/enero-v14.mp4` (1080p): pueblo nuevo y batalla contra el Barón (1:41-1:51) en lugar de las cifras. Sonido: `GOLPES=0 sonido.py A2` (los ocho

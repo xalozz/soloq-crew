@@ -19,9 +19,8 @@ H=["MissileBarrageMissile_hit-0","Valkyrie_hit-1","MissileBarrageMissile_hit-2",
 ref=np.sqrt((Y[int(13*SR):int(17.3*SR)]**2).mean()); G=float(sys.argv[3]) if len(sys.argv)>3 else .8
 def env(y,ms): q=int(SR*ms/1000); return np.sqrt(np.convolve((y**2).mean(1),np.ones(q)/q,"same"))
 for k,((t,dx,dz),nm) in enumerate(zip(T,H)):
-    x=lp(hp(F(nm),45),1500)[:int(1.5*SR)]; e=env(x,8); d=int(np.argmax(e>.5*e[:SR].max())); x=x/env(x,120).max(); q=len(x)-d; x[d:]*=np.exp(-np.arange(q)/SR*2.2)[:,None]
-    c=hp(lp(F(f"Valkyrie_firework-{(0,1,3)[k%3]}"),6000),900)[:int(1.6*SR)]; c=c/env(c,120).max()*.33; m=int(.25*SR); c[:m]*=np.linspace(0,1,m)[:,None]; c[-SR//2:]*=np.linspace(1,0,SR//2)[:,None] # chisporroteo de la palmera
-    y=np.zeros((max(len(x),d+int(.12*SR)+len(c)),2)); y[:len(x)]+=x; y[d+int(.12*SR):d+int(.12*SR)+len(c)]+=c; p=np.clip(dx/70,-1,1)*.6; y*=np.array([1-max(0,p),1+min(0,p)])*NIV[k]*ref*G; j=int(t*SR)-d; Z[j:j+len(y)]+=y
+    x=lp(lp(hp(F(nm),45),520),900)[:int(1.5*SR)]; e=env(x,8); d=int(np.argmax(e>.5*e[:SR].max())); x=x/env(x,120).max(); q=len(x)-d; x[d:]*=np.exp(-np.arange(q)/SR*3.0)[:,None]; x[-SR//5:]*=np.linspace(1,0,SR//5)[:,None] # solo el estallido, sordo: sin chisporroteo
+    y=x.copy(); p=np.clip(dx/70,-1,1)*.6; y*=np.array([1-max(0,p),1+min(0,p)])*NIV[k]*ref*G; j=int(t*SR)-d; Z[j:j+len(y)]+=y
 fi=np.interp(np.arange(len(Z))/SR,[0,17.3,18.1,18.2,140],[1,1,0,0,0]); Z*=fi[:,None]
 for a_,b_ in((13.5,15),(15,16),(16,17.3)): s=slice(int(a_*SR),int(b_*SR)); print("fuegos",a_,db(Z[s]).round(1),"fondo",db(Y[s]).round(1))
 Y=Y+Z; print("pico",np.abs(Y[:int(40*SR)]).max().round(3)); wavfile.write(sys.argv[2],SR,(np.clip(Y,-.985,.985)*32767).astype(np.int16)); wavfile.write(sys.argv[2].replace(".wav","-fuegos.wav"),SR,(Z*32767).astype(np.int16))
