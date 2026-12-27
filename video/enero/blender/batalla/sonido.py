@@ -42,8 +42,22 @@ for i in range(6): pon(filtra(B("BaronBackSideStun_missilecast-677"),None,190),1
 # los ocho golpes, con el sonido de cada uno
 im=lambda i:C3[2+i]+.13
 GO=[("Alistar-_Headbutt_hit",1.),("Jinx-Skin60_R_hit",1.),("Thresh-Skin17_Q_hit",1.05),("Fizz-Skin14_TrickSlam_hit_ground_lrg",.95),("Heimerdinger-",1.),("Malzahar-Skin07_MalZaharCritAttack_OnHit",1.05),("Diana-_R_hit",1.05),("Chogath-Skin32_Feast_OnHit",1.1)]
-for i,(n,v) in enumerate(GO): p=.45*(1 if i%2 else -1); pon(G(n),im(i),v*(1+.03*i),dur=.75,sal=.45,pan=p*.6); pon(filtra(B(("BaronBasicAttack_cast_mini-791","BaronBasicAttack_cast_mini-984")[i%2]),None,900),im(i),.55,dur=.4,sal=.25,pan=-p*.4)
-pon(B("vo_BaronPullSpellMissile_end_Attack3D-359"),im(3)+.02,.55,dur=.6,sal=.3); pon(B("vo_BaronPullSpellMissile_end_Attack3D-468"),im(6)+.02,.6,dur=.55,sal=.25)
+import os; MODO=os.environ.get("GOLPES","1"); im=lambda i:C3[2+i]-.004 # la imagen va 4 fotogramas antes: el impacto cae en el golpe de la cancion
+BOOM=filtra(G("Alistar-_Pulverize"),None,420); SECO=filtra(G("Alistar-_Headbutt_hit"),120,3500)
+for i,(n,v) in enumerate(GO if MODO!="0" else []):
+    p=.3*(1 if i%2 else -1); k=i/7
+    if MODO=="1": # el mismo golpazo para todos, cada vez mas fuerte, y solo una pizca del sonido de cada uno
+        pon(BOOM,im(i),1.15+.35*k,dur=.30,sal=.14); pon(SECO,im(i),.75+.25*k,dur=.20,sal=.10,pan=p*.5); pon(filtra(G(n),700),im(i),.40,dur=.22,sal=.12,pan=p)
+    elif MODO=="3": # sonidos clasicos: cuatro iconicos con su lanzamiento justo antes; el resto, golpe seco
+        K=lambda n:uno(f"clasicos/{n}.wav")
+        ICO={1:("Jinx-R_missilelaunch","Jinx-R_hit",1.45),2:("Thresh-Q_missilelaunch","Thresh-Q_hit",1.45),5:(None,"Malzahar-R_OnBuffActivate",1.35),7:("Chogath-Feast_OnCast","Chogath-Feast_OnHit",1.6)}
+        if i in ICO:
+            la,go,v=ICO[i]
+            if la: pon(K(la),im(i)-.20,.85,dur=.24,sal=.06,pan=p)
+            pon(K(go),im(i),v,dur=.55 if i==7 else .38,sal=.16,pan=p*.5); pon(BOOM,im(i),.6,dur=.25,sal=.12)
+        else: pon(BOOM,im(i),1.05+.3*k,dur=.28,sal=.13); pon(SECO,im(i),.75+.2*k,dur=.18,sal=.09,pan=p*.5)
+    else: # solo el sonido propio de cada uno, corto y sin pisarse
+        pon(G(n),im(i),(1.25+.2*k)*v,dur=.29,sal=.11,pan=p); pon(BOOM,im(i),.5,dur=.22,sal=.12)
 # se alza, ruge y se les echa encima; corte en seco
 pon(B("spawn_suck"),109.86,.5,dur=.5,sal=.2); pon(B("BaronDeathBreath_cast_vosfx-102"),110.14,1.35,dur=.62,sal=.2); pon(B("BaronTail_cast-105"),110.64,.9,dur=.7,sal=.05); pon(B("BaronDeathBreath_cast_vosfx-420"),110.62,1.55,dur=.8,sal=.05)
 c=int(111.09*SR); n=int(.02*SR); Z[c-n:c]*=np.linspace(1,0,n)[:,None]; Z[c:]=0
@@ -51,4 +65,4 @@ Y=M+Z*.75; e=np.abs(Y).max(1); w=int(.004*SR); from scipy.ndimage import maximum
 g=np.minimum(1,.97/np.maximum(uniform_filter1d(maximum_filter1d(e,2*w+1),w),1e-9)); g=uniform_filter1d(maximum_filter1d(-g,w)*-1,w); Y*=g[:,None]; print("pico",np.abs(Y).max().round(3),"reduccion maxima dB",(20*np.log10(g.min())).round(1))
 for a,b in((101,104),(104,107),(107,110),(110,111.1)): s=slice(int(a*SR),int(b*SR)); print(a,b,"musica",np.sqrt((M[s]**2).mean()).round(3),"efectos",np.sqrt(((Z[s]*.75)**2).mean()).round(3))
 def guarda(f,y): q=wave.open(f,"wb"); q.setnchannels(2); q.setsampwidth(2); q.setframerate(SR); q.writeframes((np.clip(y,-1,1)*32767).astype(np.int16).tobytes()); q.close()
-guarda(f"v12/v14{VAR}.wav",np.clip(Y,-.985,.985)); guarda(f"batalla-fx{VAR}.wav",Z*.75)
+guarda(f"v12/v14g{MODO}.wav",np.clip(Y,-.985,.985)); guarda(f"batalla-fxg{MODO}.wav",Z*.75)

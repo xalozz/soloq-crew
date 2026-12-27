@@ -25,7 +25,7 @@ const cdn='https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/';
 const DUR=132,N1=6.7,N2=12.1,N3=17.3,N4=24,COLA=28.1,CUENTA=33.6,ORQ=40.55,RAF1=56.8,TEY=64.75,FEDE=71.1,RAF2=78,OTROS=86.6,JUNTOS=100.4,CIMA=103.4,CORTE=111.95,TITULO=114.92,CUESTA=119;
 const LARGO=new URLSearchParams(location.search).has('largo');window.DUR=DUR;
 const GENTE=[['ArNOOBal','Diana'],['Teyeno tuniña','Chogath'],['FesAo 11','Heimerdinger'],['xPATQ','Alistar'],['xALOzZ','Jinx'],['El Desgracias v2','Malzahar'],['xPeris','Thresh'],['MoReGankFr3man','Fizz']];
-const CINCO=[['xPATQ','Alistar_10','emerald','A 46 LP de Diamante. A llorar a casa'],['xALOzZ','Jinx_60','emerald','El «pro» que no llega ni a Diamante'],['El Desgracias v2','Malzahar_18','platinum','1.316 partidas y sin Esmeralda'],['xPeris','Thresh_17','emerald','1.045 partidas para bajar a Platino'],['MoReGankFr3man','Fizz_0','platinum','1.008 partidas y solo sabe jugar Fizz']];
+const CINCO=[['xPATQ','Alistar_10','emerald','A 46 LP de Diamante. A llorar a casa'],['xALOzZ','Jinx_60','emerald','El «pro» que no llega ni a Diamante'],['El Desgracias v2','Malzahar_18','platinum','1.367 partidas y sin Esmeralda'],['xPeris','Thresh_17','emerald','1.053 partidas para bajar a Platino'],['MoReGankFr3man','Fizz_0','platinum','1.038 partidas y solo sabe jugar Fizz']];
 const cinco=i=>OTROS+i*(JUNTOS-OTROS)/5;
 // la última ráfaga se acelera: de 0,9 s por plano a 0,18
 const C3=[];for(let t=CIMA,d=.9;t<CORTE;t+=d,d=Math.max(.18,d*.9))C3.push(t);

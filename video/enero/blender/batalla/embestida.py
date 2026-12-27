@@ -137,6 +137,17 @@ for f in range(min(FR)-2,max(FR)+3): # todo lo que se mueve entero va con claves
     s_,i_,p_,g_=bar(t); NAS.location=p_; NAS.rotation_euler=(math.radians(g_),0,math.radians(GZ)); NAS.keyframe_insert("location",frame=f); NAS.keyframe_insert("rotation_euler",frame=f); k=ss(L_+.1,N_-.15,t)
     for o_,e_ in((FL,2600),(F2,1500)): o_.data.energy=1+e_*k**1.5; o_.data.keyframe_insert("energy",frame=f)
     for o,p0,v0,w0,r0,n0 in TRO: u=max(0,t-n0); o.location=(p0+v0*u-Vector((0,0,.5*G_*u*u))) if u>0 else Vector((0,0,-50)); o.rotation_euler=[r0[c_]+w0[c_]*u for c_ in range(3)]; o.keyframe_insert("location",frame=f); o.keyframe_insert("rotation_euler",frame=f)
+
+# specular_factor no hace nada en Cycles: el brillo de la luna se quita con visible_glossy
+l2.visible_glossy=False
+def lejos_(rad=5.0): # fuera los copos que pasan pegados a la camara: con el desenfoque parecen palos
+    for o_ in [o_ for o_ in bpy.data.objects if o_.name.startswith("copos")]:
+        n_=len(o_.data.vertices); X_=np.empty(n_*3,np.float32); o_.data.vertices.foreach_get("co",X_); X_=X_.reshape(-1,3); m_=np.zeros(n_,bool)
+        for f_ in range(min(FR)-1,max(FR)+2):
+            for s_ in (-.25,0,.25):
+                S.frame_set(f_,subframe=s_ if s_>=0 else 0); m_|=((X_+np.array(o_.matrix_world.translation)-np.array(co.matrix_world.translation))**2).sum(1)<rad*rad
+        X_[m_]=(0,0,-500); o_.data.vertices.foreach_set("co",X_.ravel()); o_.data.update(); print("render copos",o_.name,int(m_.sum()),n_,flush=True)
+lejos_(float(os.environ.get("LEJOS","5")))
 S.cycles_curves.shape='RIBBONS'; x=S.render; x.engine="CYCLES"; c=S.cycles; c.samples=int(MU); c.use_adaptive_sampling=True; c.adaptive_threshold=.02; c.use_denoising=True; c.denoiser="OPENIMAGEDENOISE"; c.max_bounces=10; c.transmission_bounces=8; c.transparent_max_bounces=24; c.volume_bounces=2; c.sample_clamp_indirect=6; c.caustics_reflective=c.caustics_refractive=False; CPU=os.environ.get("CPU")
 if CPU: c.device="CPU"; c.denoising_use_gpu=False; x.threads_mode="FIXED"; x.threads=int(CPU)
 else:

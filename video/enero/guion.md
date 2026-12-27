@@ -35,6 +35,15 @@ En total habla unos 25 segundos de los 132. El resto es música e imagen.
 Datos a 21 de diciembre: 6.483 partidas = 3.251 victorias + 3.232 derrotas de las ocho cuentas principales. El Master 785 de Teyeno es su pico
 según OP.GG (visto el 22 de diciembre); en nuestra web no consta.
 
+## Versión 14 (28 de diciembre de 2026)
+- `out/enero-v14.mp4` (1080p): pueblo nuevo y batalla contra el Barón (1:41-1:51) en lugar de las cifras. Sonido: `GOLPES=0 sonido.py A2` (los ocho
+  golpes van sin efectos: los tambores de la canción los tapaban; hielo, rugido, carrera y embestida sí suenan).
+- Los golpes van 4 fotogramas antes que en Blender (3216-3298 se guardan como 3212-3294) para que el impacto caiga en el golpe de la canción.
+- `batalla.py`/`embestida.py` ya quitan el reflejo de la luna y los copos pegados a la cámara, pero en la v14 solo se rehicieron los ojos: Álvaro
+  prefirió no rehacer el resto.
+- **El día del lanzamiento:** total de partidas (rótulo del contador y frase «Seis mil cuatrocientas ochenta y tres partidas», regenerada con la misma voz)
+  y partidas de El Desgracias, xPeris y Morgan. Los rangos y LP de los rótulos son los **máximos de la temporada**, no los actuales.
+
 ## Por dónde seguimos (22 de diciembre de 2026, tarde)
 - **Versión 5** (`out/enero-v5*.mp4`): las ocho losas más separadas y una regla en `mundo.js` que desvanece cualquier nombre antes de que lo corte el cuadro o lo tape otra losa.
 - **Versión 4** (`out/enero-v4*.mp4`): más pausa tras «todo se para», «season» con la «o» entera (empalme en `season.py`), Nacho cae hasta Platino II (su suelo real,
