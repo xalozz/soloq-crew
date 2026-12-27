@@ -1,0 +1,45 @@
+# sonido de la batalla sobre la mezcla v13 (la cancion no se toca). py -3.14 batalla.py -> v12/v14.wav y batalla-fx.wav
+import numpy as np,wave,glob; from scipy.signal import resample_poly,butter,sosfiltfilt
+import sys; sys.path.insert(0,"../lol_bat"); from bat import C3
+SR=48000
+def lee(f):
+    q=wave.open(f); y=np.frombuffer(q.readframes(-1),np.int16).reshape(-1,q.getnchannels()).astype(float)/32768; y=y[:,:2] if y.shape[1]>1 else np.repeat(y,2,1); return y if q.getframerate()==SR else resample_poly(y,SR,q.getframerate(),axis=0)
+def uno(p): g=sorted(glob.glob(p)); assert g,p; return lee(g[0])
+def env(y,ms=8): n=int(SR*ms/1000); return np.sqrt(np.convolve((y**2).mean(1),np.ones(n)/n,"same"))
+def ataque(y): e=env(y); return int(np.argmax(e>.5*e[:int(1.2*SR)].max())) # donde arranca el golpe
+def filtra(y,a=None,b=None): 
+    if a: y=sosfiltfilt(butter(2,a,"hp",fs=SR,output="sos"),y,axis=0)
+    if b: y=sosfiltfilt(butter(2,b,"lp",fs=SR,output="sos"),y,axis=0)
+    return y
+M=lee("v12/v13.wav"); Z=np.zeros_like(M); ref=np.sqrt((M[int(104*SR):int(111*SR)]**2).mean()); print("musica rms",ref.round(3),"dur",len(M)/SR)
+def pon(y,t,niv,en=None,dur=None,sal=.12,pan=0,alinea=True):
+    """el arranque de y cae en t; niv: rms de sus 120 ms mas fuertes respecto a la musica"""
+    d=ataque(y) if alinea else 0
+    if dur: y=y[:d+int(dur*SR)]
+    y=y.copy(); n=min(int(sal*SR),len(y)); y[-n:]*=np.linspace(1,0,n)[:,None]**1.5
+    if en: k=min(int(en*SR),len(y)); y[:k]*=np.linspace(0,1,k)[:,None]**2
+    y*=niv*ref/env(y,120).max(); y=y*np.array([1-max(0,pan),1+min(0,pan)]); i=int(t*SR)-d; j=max(0,-i); y=y[j:]; i=max(0,i); y=y[:len(Z)-i]; Z[i:i+len(y)]+=y
+B=lambda n:uno(f"baron/{n}*.wav"); G=lambda n:uno(f"golpes/{n}*.wav"); r=np.random.default_rng(4)
+# el hielo: retumba y se raja, cada vez mas
+pon(filtra(B("spawn_void"),None,220),101.35,.55,en=2.2,dur=2.9,sal=.3,alinea=False)
+def raja(f,d): n=int(SR*.35); t=np.arange(n)/SR; x=r.normal(size=n)*np.exp(-t/d*1.1); y=sum(np.sin(2*np.pi*f*q*t+r.uniform(0,6))*np.exp(-t/(d*.6/q)) for q in(1,2.3,4.1)); z=filtra(x[:,None],f*.8,f*5)[:,0]*2.2+.25*y*np.exp(-t/d); return np.repeat(z[:,None],2,1)
+t=102.24
+while t<104.2: k=(t-102.24)/2; pon(raja(r.uniform(500,2300),r.uniform(.012,.05)),t,.16+.55*k*r.uniform(.5,1.1),pan=r.uniform(-.7,.7)); t+=r.exponential(.22-.16*k)+.02
+for t_,n_ in((102.24,.55),(103.24,.8)): pon(raja(240,.09),t_,n_); pon(filtra(B("NewSpellLivingArtillery_hit"),None,160),t_,n_*.7,dur=.9,sal=.4)
+# sale del agua y ruge
+pon(B("spawn_out_cast_vox_reverb"),104.30,.95,dur=2.0,sal=.6); pon(B("NewSpellLivingArtillery_hit"),104.24,1.0,dur=1.6,sal=.6); pon(B("BaronAcidBall_hit_land-588"),104.34,.45,dur=1.2,sal=.5)
+pon(B("BaronDeathBreath_cast_vosfx-420"),105.24,1.25,dur=1.5,sal=.45); pon(filtra(B("BaronDeathBreath_missilelaunch"),None,300),105.2,.6,dur=1.3,sal=.5)
+for i in range(6): pon(filtra(B("BaronBackSideStun_missilecast-677"),None,190),106.24+i*.163,.42+.05*i,dur=.16,sal=.08,pan=(-1)**i*.35) # la carrera
+# los ocho golpes, con el sonido de cada uno
+im=lambda i:C3[2+i]+.13
+GO=[("Alistar-_Headbutt_hit",1.),("Jinx-Skin60_R_hit",1.),("Thresh-Skin17_Q_hit",1.05),("Fizz-Skin14_TrickSlam_hit_ground_lrg",.95),("Heimerdinger-",1.),("Malzahar-Skin07_MalZaharCritAttack_OnHit",1.05),("Diana-_R_hit",1.05),("Chogath-Skin32_Feast_OnHit",1.1)]
+for i,(n,v) in enumerate(GO): p=.45*(1 if i%2 else -1); pon(G(n),im(i),v*(1+.03*i),dur=.75,sal=.45,pan=p*.6); pon(filtra(B(("BaronBasicAttack_cast_mini-791","BaronBasicAttack_cast_mini-984")[i%2]),None,900),im(i),.55,dur=.4,sal=.25,pan=-p*.4)
+pon(B("vo_BaronPullSpellMissile_end_Attack3D-359"),im(3)+.02,.55,dur=.6,sal=.3); pon(B("vo_BaronPullSpellMissile_end_Attack3D-468"),im(6)+.02,.6,dur=.55,sal=.25)
+# se alza, ruge y se les echa encima; corte en seco
+pon(B("spawn_suck"),109.86,.5,dur=.5,sal=.2); pon(B("BaronDeathBreath_cast_vosfx-102"),110.14,1.35,dur=.62,sal=.2); pon(B("BaronTail_cast-105"),110.64,.9,dur=.7,sal=.05); pon(B("BaronDeathBreath_cast_vosfx-420"),110.62,1.55,dur=.8,sal=.05)
+c=int(111.09*SR); n=int(.02*SR); Z[c-n:c]*=np.linspace(1,0,n)[:,None]; Z[c:]=0
+Y=M+Z*.75; e=np.abs(Y).max(1); w=int(.004*SR); from scipy.ndimage import maximum_filter1d,uniform_filter1d
+g=np.minimum(1,.97/np.maximum(uniform_filter1d(maximum_filter1d(e,2*w+1),w),1e-9)); g=uniform_filter1d(maximum_filter1d(-g,w)*-1,w); Y*=g[:,None]; print("pico",np.abs(Y).max().round(3),"reduccion maxima dB",(20*np.log10(g.min())).round(1))
+for a,b in((101,104),(104,107),(107,110),(110,111.1)): s=slice(int(a*SR),int(b*SR)); print(a,b,"musica",np.sqrt((M[s]**2).mean()).round(3),"efectos",np.sqrt(((Z[s]*.75)**2).mean()).round(3))
+def guarda(f,y): q=wave.open(f,"wb"); q.setnchannels(2); q.setsampwidth(2); q.setframerate(SR); q.writeframes((np.clip(y,-1,1)*32767).astype(np.int16).tobytes()); q.close()
+guarda("v12/v14.wav",np.clip(Y,-.985,.985)); guarda("batalla-fx.wav",Z*.75)
