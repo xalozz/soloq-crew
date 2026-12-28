@@ -1,7 +1,7 @@
 # Bingo navideño: el vídeo largo (sale el 1 de enero de 2027)
 
 Voz: Rodrigo, Eleven v4. Lo que va entre corchetes son indicaciones para la voz, no se lee. Las MAYÚSCULAS son énfasis.
-Nombres escritos como se pronuncian (ver `PRONUNCIACION.md`). Datos a 24 de diciembre de 2026, 19:05.
+Nombres escritos como se pronuncian (ver `PRONUNCIACION.md`). Datos a 28 de diciembre de 2026, 01:40.
 ★ = depende de cómo acabe el mes: revisar el 1 de enero antes de grabar.
 
 Tono: contado en pasado, como a un colega («había que hacerse», «se fue», «tenía que sacar»). Nada de «le pedían». Los chistes no se explican.
@@ -24,13 +24,15 @@ Tono: contado en pasado, como a un colega («había que hacerse», «se fue», �
 
 [amused] [speaking very fast] Morgank Freeman se marcó el primer día una partida de dieciséis kills con Fizz y tachó CUATRO casillas de golpe, que nadie sacó más en una sola partida. Descubrió que Fizz funcionaba. [deadpan] Y ya casi no tocó otra cosa. Dieciséis casillas: quince con Fizz y una con Vex. Debieron banearle a Fizz. ★
 
-[excited] [speaking very fast] El Desgracias se hundió ciento cincuenta y cinco elepés, los recuperó TODOS y el veintitrés subió de división. Por el camino se marcó una partida con Galio de catorce muertes, ¡CATORCE!, y aun así tachó casilla, porque entre muerte y muerte le dio tiempo a meter veintiocho asistencias.
+[excited] [speaking very fast] El Desgracias se hundió ciento cincuenta y cinco elepés, los recuperó TODOS, y luego subió otros doscientos. ★ Por el camino se marcó una partida con Galio de catorce muertes, ¡CATORCE!, y aun así tachó casilla, porque entre muerte y muerte le dio tiempo a meter veintiocho asistencias.
 
-[sarcastic] [speaking fast] Equisperis jugó con veinticinco campeones distintos. Veinticinco. Ganó trece partidas de cuarenta y dos y se dejó casi cuatrocientos elepés. ★ [laughs] Pero oye, la de ganar con un campeón nuevo la tachó el primer día. Arnúbal todavía la está buscando. ★
+[sarcastic] [speaking fast] Equisperis jugó con veinticinco campeones distintos. Veinticinco. Ganó diecisiete partidas de cuarenta y ocho y se dejó casi cuatrocientos elepés. ★ [laughs] Pero oye, la de ganar con un campeón nuevo la tachó el primer día. Arnúbal todavía la está buscando. ★
 
-[excited] [speaking very fast] Fesao Once tenía que sacar quince kills en una partida. Sacó catorce. Tenía que conseguir treinta entre kills y asistencias. Consiguió veintiocho. [deadpan] En la misma partida. ★
+[excited] [speaking very fast] Fesao Once tenía que sacar quince kills en una partida. El primer día sacó catorce. Tenía que conseguir treinta entre kills y asistencias. Consiguió veintiocho. [deadpan] En la misma partida. [amused] Las quince kills le llegaron veinte días después, en Navidad. [deadpan] Y perdió. ★
 
 [amused] [speaking fast] Y al Pato, que solo juega de support, le tocó ganar con ocho minions por minuto. Así que se cogió a Ornn, se fue al top y farmeó siete. [deadpan] Y perdió. Cuatro veces. ★
+
+[mischievously] [speaking fast] Y el día de Navidad se apuntó Fortix. Le miramos las partidas de todo el mes y ya llevaba quince casillas. QUINCE, sin saber que estaba jugando. [deadpan] El Pato llevaba ocho. Y él sí lo sabía. ★
 
 *En pantalla: una escena por persona, con la jugada o la cifra del chiste en grande.*
 
@@ -54,19 +56,21 @@ Tono: contado en pasado, como a un colega («había que hacerse», «se fue», �
 
 [mischievously] [speaking fast] Y quedaba la plata, que la tenía Arnúbal. [excited] [speaking very fast] El día veinticuatro, a las dos y media de la madrugada, tachó otra más y se fue a dormir con veintiuna. El Desgracias se levantó con diecinueve. Ganó con Fizz: veinte. Y luego se fue al top con Malphite, que no lo había tocado en todo el año, hizo dos kills, murió siete veces... y ganó. DOS casillas de golpe. Veintidós. [deadpan] Arnúbal cenó tercero.
 
+[amused] [speaking fast] Y al Desgracias le faltaba una muy suya: rendirse antes del minuto veinte. Pues el día de Navidad se cogió a Galio, hizo dos kills, murió ocho veces, cero asistencias, y a casa. Veintitrés. [mischievously] Le faltó una para el cartón entero. UNA. El cuádruple. ★
+
 *En pantalla: los dos cartones frente a frente, el contador del Desgracias adelantando y la medalla de plata cambiando de cuello.*
 
 ## 6. La gala de los fracasos
 
 [mischievously] [speaking fast] Pero aquí no hemos venido a hablar de los que ganaron. Bienvenidos a la gala de los fracasos.
 
-[amused] [speaking fast] Premio «ni para rendirse valgo»: El Desgracias. Tenía que rendirse antes del minuto veinte. Lo más pronto que lo consiguió fue en el treinta. ★
+[amused] [speaking fast] Premio «por uno»: Morgank Freeman. Tenía que sumar treinta entre kills y asistencias. Sumó veintinueve. ★
 
 [amused] [speaking fast] Premio al cronómetro. Había que ganar una partida de cuarenta minutos. El Pato, treinta y ocho y medio. Fesao Once, treinta y ocho cincuenta y siete. Equisperis, treinta y nueve cero nueve. [deadpan] Entre los tres, ninguna. ★
 
-[sarcastic] [speaking fast] Premio al trabajo en equipo: Morgank Freeman. Tenía que meter veinticinco asistencias en una partida. Su récord fueron doce. ★ Es que para asistir hay que dejar que la kill se la lleve otro.
+[sarcastic] [speaking fast] Premio al trabajo en equipo: también Morgank Freeman, que hoy hace doblete. Tenía que meter veinticinco asistencias en una partida. Su récord fueron dieciséis. ★ Es que para asistir hay que dejar que la kill se la lleve otro.
 
-[excited] [speaking fast] Y el premio gordo. Arnúbal. CIEN partidas buscando un cuádruple. ★ Cero. Y le faltaba también ganar con un campeón nuevo, pero claro, es que este año ya había jugado con CINCUENTA Y UNO. [laughs] No le quedaban campeones, le quedaba cambiar de juego.
+[excited] [speaking fast] Y el premio gordo. Arnúbal. CIENTO TREINTA Y DOS partidas buscando un cuádruple. ★ Cero. Y le faltaba también ganar con un campeón nuevo, pero claro, es que este año ya había jugado con CINCUENTA Y UNO. [laughs] No le quedaban campeones, le quedaba cambiar de juego.
 
 [deadpan] Teyeno no jugó. ★
 
