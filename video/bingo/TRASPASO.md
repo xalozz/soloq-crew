@@ -24,17 +24,20 @@ el protagonismo y Álvaro decidió dejarlo como estaba). xfortixx no sale. Teyen
 El funk (`out/voz/musica-funk.mp3`) solo dura 45 s; por eso hacen falta tres músicas nuevas (ElevenLabs, a mitad de
 precio hasta el 31 de diciembre). Mirar antes el coste y pasárselas para que las oiga. Demacia: `out/musica/demacia-rising.wav`.
 
-## Qué falta
-1. Las tres músicas nuevas.
-2. Imagen de la remontada (ya hay voz) y, con tiempos provisionales, la de los bloques 3, 5, 6 y 7.
-3. El 31 por la noche: datos finales, revisar las frases ★, grabar 3, 5, 6 y 7 (dos tomas), ajustar tiempos.
-4. Mezcla final, repaso entero y publicar el día 1.
+## Estado (28 de diciembre, 18:00)
+Sigue en la sesión «Vídeo de bingo pendiente» (Álvaro está fuera hasta el 31 y la ve desde el móvil). Borrador completo de 4:46 enviado
+(`out/bingo-largo-borrador.mp4`, y `-movil` de 27 MB), pendiente de su opinión. Voces de todos los bloques grabadas.
+
+Falta: 1) sus correcciones; 2) el 31 por la noche, `data.json` nuevo, comparar las cifras ★ y repetir solo las tomas que cambien
+(seguro la del premio gordo, `6g`: partidas de Nacho, 137 el día 28; en imagen, `window.PARTIDAS_NACHO` en `b6.js`);
+3) generar en 1080p y publicar el 1 de enero.
+
+Tras cambiar una toma: `tramos.py <toma>.wav` da los segundos nuevos; ajustar los de su escena, `python monta.py` (en
+`out/voz/bingo-largo`, copia en `monta_voz.py`) rehace el audio y `tiempos.js`, y `FPS=60 PARTES=14 node render.cjs info video`.
 
 ## Cómo funciona
-- `info.html`: una función por escena (`ES`), con los segundos de la voz A. `node render.cjs info fotos 1.2 5` saca fotogramas
+- `piezas.js` (piezas comunes) y `b12.js`, `b3.js`… `b7.js`: una función por escena, con los segundos de su propia toma; `info.html` las une según `tiempos.js`. `node render.cjs info fotos 1.2 5` saca fotogramas
   y `FPS=60 node render.cjs info video` deja `out/info-mudo.mp4` (44 s se generan en un minuto; no usa la gráfica).
-- **Ojo:** los segundos son los de la mezcla A, que salta del bloque 2 al 4. Al meter el bloque 3 se desplaza todo lo de
-  después: dar a cada bloque su propio inicio en vez de segundos absolutos.
 - `out/voz/bingo-largo/palabras-A.json`: segundo de cada palabra. Se saca con `palabras.py <audio> <salida.json>`
   (Python de `jarvis/.venv`, en CPU).
 - `cartones.json`: cartones reales con la hora de cada casilla; se rehace con `cartones.py <data.json> cartones.json`

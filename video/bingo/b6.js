@@ -7,7 +7,7 @@ const B6a=[
  const c=io(L(t,1.35,2.1)),o=io(L(t,2.5,3.1));let r=t<2.3?fondo(t,C.oro,C.mostaza,2)+[[1,960,470],[2,520,600],[0,1400,680]].map(([j,x,y])=>R(x-190,y+120,380,700,'#fff',20)+bola(j,x,y,125,Math.sin(t*4+j)*8)).join(''):gala(t)+pal('GALA DE LOS',960,440,150,'#fff',t,2.95)+pal('FRACASOS',960,670,225,C.oro,t,3.6,99,{som:C.rojo});
  return r+(t<2.3?`<g>${telon(t,1-c)}</g>`:telon(t,o))}},
 {a:4.7,w:2,d:t=>{ // premio «por uno»
- const v=Math.floor(L(t,9.0,10.45)*29.01);let r=gala(t)+premio(t,'PREMIO «POR UNO»',4.8);if(t<7.05)return r+bola(3,960,520,190*mu(t,5.9,.45),Math.sin(t*4)*8,{b:1})+nombre(3,960,800,52);
+ const v=Math.floor(L(t,9.0,10.45)*29.01);let r=gala(t)+premio(t,'PREMIO «POR UNO»',4.8);if(t<7.05)return r+bola(3,960,520,190*mu(t,4.95,.45),Math.sin(t*4)*8,{b:1})+(t>5.6?nombre(3,960,800,52):'');
  r+=huecos(30,v,960,330,142,10,'💥',t,7.1,'#19c08f')+cuenta((t<8.9?30:v),960,860,250,'#fff',t,t<8.9?7.94:10.42);return r+(t>10.45?G(960+4.5*142,330+284,1,0,R(-61,-61,122,122,'none',20,`stroke="${Math.sin(t*20)>0?C.rojo:'#fff'}" stroke-width="12"`)):'')}}];
 const B6c=[{a:0,w:1,x:960,y:540,d:t=>{ // cuarenta minutos: nadie
  let r=gala(t)+premio(t,'PREMIO AL CRONÓMETRO',.05);if(t<3.65)return r+G(960,610,mu(t,.45,.45),Math.sin(t*5)*2,R(-30,-330,60,70,C.tinta,10)+O(0,0,270,C.rojo)+O(0,0,232,C.crema)+T(t<2.6?'':'40:00',0,38,120,C.tinta)+`<rect x="-7" y="-215" width="14" height="${t<2.6?235:60}" rx="7" fill="${C.rojo}" transform="rotate(${t*300})"/>`);
