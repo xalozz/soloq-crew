@@ -88,4 +88,4 @@ Tono: contado en pasado, como a un colega («había que hacerse», «se fue», �
 - Grabados los bloques 1, 2 y 4 (dos tomas de cada uno) en `video/out/voz/bingo-largo/`; flujo de ElevenLabs `GQFY8PnwXFCE7rHX0BNX`, unos 300 créditos por minuto y toma.
 - Mezcla de prueba con `bingo/mezcla_voz.py` (se ejecuta desde esa carpeta): funk hasta la remontada y «Demacia Rising» colocada para que el BINGO caiga en su golpe de 94,16. Versiones A y B, a falta de que elija.
 - Faltan los bloques 3, 5, 6 y 7 (tienen ★): grabarlos el 31 por la noche, con la mitad de precio, y regrabar lo que cambie.
-- Imagen: campeones en 3D del tráiler con la skin de cada uno, cartones y cifras en grande.
+- Imagen: infografía animada 2D, sin 3D ni personajes. Estado al día en `TRASPASO.md`.
