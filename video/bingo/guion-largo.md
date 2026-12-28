@@ -2,6 +2,7 @@
 
 Voz: Rodrigo, Eleven v4. Lo que va entre corchetes son indicaciones para la voz, no se lee. Las MAYÚSCULAS son énfasis.
 Nombres escritos como se pronuncian (ver `PRONUNCIACION.md`). Datos a 28 de diciembre de 2026, 01:40.
+xfortixx no sale (decisión de Álvaro, 28 dic): se apuntó el 25. Guion aprobado el 28 de diciembre.
 ★ = depende de cómo acabe el mes: revisar el 1 de enero antes de grabar.
 
 Tono: contado en pasado, como a un colega («había que hacerse», «se fue», «tenía que sacar»). Nada de «le pedían». Los chistes no se explican.
@@ -31,8 +32,6 @@ Tono: contado en pasado, como a un colega («había que hacerse», «se fue», �
 [excited] [speaking very fast] Fesao Once tenía que sacar quince kills en una partida. El primer día sacó catorce. Tenía que conseguir treinta entre kills y asistencias. Consiguió veintiocho. [deadpan] En la misma partida. [amused] Las quince kills le llegaron veinte días después, en Navidad. [deadpan] Y perdió. ★
 
 [amused] [speaking fast] Y al Pato, que solo juega de support, le tocó ganar con ocho minions por minuto. Así que se cogió a Ornn, se fue al top y farmeó siete. [deadpan] Y perdió. Cuatro veces. ★
-
-[mischievously] [speaking fast] Y el día de Navidad se apuntó Fortix. Le miramos las partidas de todo el mes y ya llevaba quince casillas. QUINCE, sin saber que estaba jugando. [deadpan] El Pato llevaba ocho. Y él sí lo sabía. ★
 
 *En pantalla: una escena por persona, con la jugada o la cifra del chiste en grande.*
 
