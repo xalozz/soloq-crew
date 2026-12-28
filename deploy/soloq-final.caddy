@@ -5,7 +5,15 @@ soloq.xalozz.es {
 	request_body {
 		max_size 16KB
 	}
-	reverse_proxy 127.0.0.1:8001
+	# Los vídeos (100 MB) los sirve Caddy directamente, a trozos. Los sube deploy/subir-video.ps1.
+	handle_path /video/* {
+		root * /srv/soloq/video
+		header Cache-Control "public, max-age=86400"
+		file_server
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8001
+	}
 	header {
 		-Server
 	}

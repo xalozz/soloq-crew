@@ -57,6 +57,11 @@ hasta que se guarden desde ahí). Lo común (VPS, stack, Git) está en
   ventana (`MatchDetail` en `Match.tsx`) la vuelve a pedir cada 30 s hasta que llega el resultado. Solo las de SoloQ llevan
   elo de todos.
 
+## Tráiler en la portada (28 dic 2026)
+- `web/src/sections/Trailer.tsx`; el vídeo y su portada (`/video/cuesta-de-enero*`) no están en el repo: se generan en
+  `video/out/web`, los sube `deploy/subir-video.ps1` a `/srv/soloq/video` y los sirve Caddy. El service worker no los guarda.
+  Si se cambia el vídeo, cambiarle el nombre (la caché dura un día).
+
 ## Comandos
 ```powershell
 py -3.13 -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt

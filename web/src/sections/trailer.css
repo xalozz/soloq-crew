@@ -1,0 +1,9 @@
+.trailer { position: relative; margin: 20px 0 14px; }
+/* El vídeo lleva franjas negras arriba y abajo (formato cine): en la página se recortan; a pantalla completa se ve entero */
+.trailer video { display: block; width: 100%; aspect-ratio: 1920 / 816; object-fit: cover; background: #000; border: 1px solid var(--line); border-radius: 16px; }
+.trailer video:fullscreen { object-fit: contain; border: 0; border-radius: 0; }
+.trailer-play { position: absolute; inset: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 5%; background: none; border: 0; border-radius: 16px; cursor: pointer; }
+.trailer-play span { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px 12px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 16px; font-weight: 800; transition: transform .2s; }
+.trailer-play:hover span { transform: scale(1.05); }
+.trailer-play svg { width: 22px; height: 22px; fill: currentColor; }
+@media (max-width: 600px) { .trailer-play { padding-bottom: 8px; } .trailer-play span { padding: 5px 13px 5px 8px; font-size: 13px; gap: 4px; } .trailer-play svg { width: 18px; height: 18px; } }

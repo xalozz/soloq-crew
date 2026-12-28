@@ -14,6 +14,7 @@ import { Hemeroteca } from './sections/Hemeroteca';
 import { Champions } from './sections/Champions';
 import { Duos } from './sections/Duos';
 import { Banner, Events, evParts } from './sections/Events';
+import { Trailer } from './sections/Trailer';
 import { Flex } from './sections/Flex';
 import { GroupEloSection } from './sections/GroupElo';
 import { RankingSection, type Meta } from './sections/Ranking';
@@ -235,6 +236,7 @@ export function App() {
         onRefresh={() => { void refreshData(true); void checkLive(); }} onCompare={() => openCompare()} onInstall={installApp} onDesktop={toggleDesktop} />
 
       <main className="wrap">
+        <Trailer />
         <Safe><Banner data={data} /></Safe>
 
         <RankingSection meta={meta} failed={failed} onCompare={() => openCompare()} />

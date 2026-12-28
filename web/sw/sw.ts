@@ -35,6 +35,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // imágenes de Riot, GitHub…: tal cual
+  if (url.pathname.startsWith('/video/')) return; // el vídeo se pide a trozos y pesa mucho: directo, sin guardarlo
   // La caché se guarda sin "?t=…" para no acumular copias de cada carga
   const key = new Request(url.origin + url.pathname);
   if (url.pathname.startsWith(ASSETS)) {
