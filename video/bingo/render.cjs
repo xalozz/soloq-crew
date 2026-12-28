@@ -2,7 +2,7 @@
 const { chromium } = require('../node_modules/playwright');
 const { spawn, execFileSync } = require('child_process');
 const http = require('http'), fs = require('fs'), path = require('path');
-const RAIZ = path.join(__dirname, '..'), OUT = path.join(RAIZ, 'out'), FPS = +process.env.FPS || 30, PARTES = 8;
+const RAIZ = path.join(__dirname, '..'), OUT = path.join(RAIZ, 'out'), FPS = +process.env.FPS || 30, PARTES = +process.env.PARTES || 8;
 const NOMBRE = process.argv[2], MODO = process.argv[3];
 const MIME = { '.html': 'text/html', '.json': 'application/json', '.woff2': 'font/woff2' };
 (async () => {

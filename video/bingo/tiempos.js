@@ -1,0 +1,2 @@
+// Lo escribe out/voz/bingo-largo/monta.py
+const MONTAJE=[{es:B12,mas:0.000,fin:39.506},{es:B3m,mas:40.056,fin:56.455},{es:B3d,mas:56.855,fin:70.592},{es:B3x,mas:70.992,fin:84.573},{es:B3f,mas:84.973,fin:98.204},{es:B3p,mas:98.604,fin:108.217},{es:B4,mas:68.411,fin:177.111},{es:B5p,mas:177.461,fin:197.652},{es:B5n,mas:198.002,fin:212.845},{es:B6a,mas:213.445,fin:224.963},{es:B6c,mas:225.413,fin:237.702},{es:B6t,mas:238.152,fin:249.112},{es:B6g,mas:249.562,fin:264.980},{es:B7,mas:265.980,fin:286.280}];
