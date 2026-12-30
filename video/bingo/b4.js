@@ -68,9 +68,9 @@ const B4=[
 {a:99.96,w:9,d:t=>{ // y metió… treinta y una
  const n=t<100.38?Math.round(mix(0,24,L(t,99.98,100.36))):Math.min(31,24+Math.floor((t-100.36)/.085)),k=100.36+(n-24)*.085,F=n>=25;let r=fondo(t,F?'#e8590c':'#1d1b45',F?'#d64f08':'#25245a',2);for(let i=0;i<31;i++){const g=i/31*6.283-1.571,on=i<n;r+=G(960+Math.cos(g)*455,540+Math.sin(g)*455,on?1:.6,g*57.3+90,R(-20,-46,40,92,on?(i>=25?'#fff':C.oro):'#ffffff30',14))}
  r+=G(960+golpe(t,100.98,26),540,1+.22*Math.exp(-Math.max(0,t-k)*12)*(n>=24),0,T(n,14,170,460,C.tinta)+T(n,0,156,460,'#fff')+T('ASISTENCIAS',0,265,74,C.oro));return gira(r,t,99.96,101.7,1,1.12)}},
-{a:101.62,w:9,d:T0=>rayado(T0,103.6,t=>{ // ¡BINGO!: celebración corta y disco rayado
+{a:101.62,w:9,d:T0=>rayado(T0,104.7,t=>{ // ¡BINGO!: celebración y disco rayado
  const u=t-101.7,cc=[C.rojo,'#19c08f','#1fa8ee','#8b5cf6','#ff5d8f'],f=Math.max(0,1-u*3.2);let r=fondo(t*1.6,C.oro,C.mostaza,2)+anillo(t,101.7,960,470,'#fff',1300)+anillo(t,101.95,960,470,C.rojo,1300);
  r+=[...'¡BINGO!'].map((c,i)=>{const e=mu(t,101.6+i*.018,.45),x=960+(i-3)*250,y=440+Math.sin(t*9+i*.7)*30;if(i==0||i==6)return G(x,y,e,Math.sin(t*5+i)*4,T(c,12,110,330,C.tinta)+T(c,0,98,330,C.rojo));return G(x,y,e,Math.sin(t*6+i)*9,O(8,14,132,'#0003')+O(0,0,132,cc[i-1])+P('M-132 12Q0 145 132 -44A132 132 0 0 1 -132 12Z','#0002')+O(0,0,90,'#fff')+T(c,0,50,136,C.tinta))}).join('');
- r+=G(960,850,mu(t,102.05,.42),0,bola(1,-520,-Math.abs(Math.sin(t*8))*40,130,Math.sin(t*7)*16,{b:1})+T('24 DE 24',110,60,170,C.tinta))+confeti(t,101.7,960,480,150,2)+confeti(t,102.3,300,300,90,1.4)+confeti(t,102.6,1620,300,90,1.4)+confeti(t,103.0,960,200,90,1.6);
+ r+=G(960,850,mu(t,102.05,.42),0,bola(1,-520,-Math.abs(Math.sin(t*8))*40,130,Math.sin(t*7)*16,{b:1})+T('24 DE 24',110,60,170,C.tinta))+confeti(t,101.7,960,480,150,2)+confeti(t,102.3,300,300,90,1.4)+confeti(t,102.6,1620,300,90,1.4)+confeti(t,103.0,960,200,90,1.6)+confeti(t,103.5,400,250,90,1.6)+confeti(t,104.0,1520,250,90,1.6);
  return G(golpe(t,101.7,46),golpe(t,101.71,30),1,0,r)+R(0,0,1920,1080,'#fff',0,`opacity="${f*.9}"`)})},
 ];

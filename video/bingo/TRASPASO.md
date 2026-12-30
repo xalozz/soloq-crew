@@ -25,8 +25,9 @@ el protagonismo y Álvaro decidió dejarlo como estaba). xfortixx no sale. Teyen
 convencían; no volver a meter las otras tres). El funk (`out/voz/musica-funk.mp3`) dura 45 s: `funk_largo.py` lo alarga repitiendo
 20 compases exactos. Demacia: `out/musica/demacia-rising.wav`.
 
-**BINGO corto y cortado con disco rayado** (30 de diciembre: el final largo le parecía frío y «cringe»): 1,9 s de celebración con vítores,
-la imagen se queda en gris y va a tirones (`rayado` en `piezas.js`) y corte seco a la plata. Sonidos de ElevenLabs: `rayado-4.mp3`, `vitores-2.mp3`.
+**BINGO cortado con disco rayado** (v4, 30 de diciembre; la v3 con vítores, tirones y un rayado de IA le pareció «cringe», alto y rápido):
+3 s de celebración con la épica subida tras el golpe, la imagen se congela en gris (`rayado` en `piezas.js`), medio segundo de
+silencio y entra la plata con el funk. Sonido: Freesound 683322 de florianreichelt (CC0), solo la primera parte (0,95 s), por debajo de la voz.
 
 **Cada jugador es su icono de perfil del LoL** (antes, bola con iniciales) con aro de su color: `out/iconos/<n>.png`, fuera del repo, de
 ddragon con el `profileIconId` de `data.json`. Volver a mirarlos antes del vídeo final por si alguno lo cambia.

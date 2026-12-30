@@ -55,5 +55,5 @@ const cuenta=(n,x,y,z,f,t,k,som=C.tinta)=>G(x,y,1+.4*Math.exp(-Math.max(0,t-k)*1
 const huecos=(n,v,x,y,w,cols,ic,t,a,c='#19c08f')=>{let r='';for(let i=0;i<n;i++){const e=mu(t,a+i*.012,.3),on=i<v,X=x+(i%cols-(cols-1)/2)*w,Y=y+(i/cols|0)*w;r+=G(X,Y,e*(on&&v-i<1.6?1.12:1),0,R(-w*.43,-w*.43,w*.86,w*.86,on?c:'#00000030',w*.16)+(on?T(ic,0,w*.2,w*.54,'#000','e'):''))}return r};
 const izq=(t,k,A,B)=>{const s=io(L(t,k,k+.32));return s<=0?A():s>=1?B():`<g transform="translate(${-s*1920} 0)">${A()}</g><g transform="translate(${(1-s)*1920} 0)">${B()}</g>`};
 
-// disco rayado: a partir de «k» la escena se queda en gris y va a tirones adelante y atrás
-const rayado=(t,k,d)=>{const u=t-k;if(u<0)return d(t);const x=Math.exp(-u*4)*Math.sin(u*34);return`<g style="filter:grayscale(1) contrast(1.1)" transform="translate(${(x*90).toFixed(1)} 0) skewX(${(x*7).toFixed(2)})">${R(-400,-100,2720,1280,'#c4c4c4')}${G(960,540,1.1,0,G(-960,-540,1,0,d(k-.3*Math.abs(x)-.02)))}</g>`+P(`M-40 ${760-u*60}L520 610L470 700L1130 430L1080 540L1980 ${250+u*60}`,'none',`stroke="#fff" stroke-width="14" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-eo(L(u,0,.16))}"`)};
+// disco rayado: en «k» la escena se congela y pierde el color; solo sigue un acercamiento muy lento
+const rayado=(t,k,d)=>{const u=t-k;return u<0?d(t):`<g style="filter:grayscale(${L(u,0,.12).toFixed(3)}) brightness(${(1-.14*L(u,0,.12)).toFixed(3)})">${G(960,540,1+.03*Math.min(u,1.5),0,G(-960,-540,1,0,d(k)))}</g>`};
