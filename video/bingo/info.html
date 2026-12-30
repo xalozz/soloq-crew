@@ -3,11 +3,14 @@
 <style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#1b1a40}svg{display:block}
 .b{font-family:'Bowlby One'}.r{font-family:Rubik;font-weight:900}.e{font-family:'Segoe UI Emoji'}</style></head><body>
 <svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<svg id="iconos" width="0" height="0" style="position:absolute"><clipPath id="redondo"><circle r="1"/></clipPath><defs></defs></svg>
 <script src="piezas.js"></script><script src="b12.js"></script><script src="b3.js"></script><script src="b4.js"></script><script src="b5.js"></script><script src="b6.js"></script><script src="b7.js"></script><script src="tiempos.js"></script>
 <script>
 // tiempos.js dice dónde empieza cada bloque; cada escena usa los segundos de su propio bloque
 const ES=[];let DUR=0;for(const b of MONTAJE){for(const e of b.es)ES.push({...e,a:e.a+b.mas,d:t=>e.d(t-b.mas)});DUR=b.fin}ES.sort((p,q)=>p.a-q.a);
-window.prepara=async()=>{K=await(await fetch('cartones.json')).json();await Promise.all(['200px "Bowlby One"','900 40px Rubik'].map(f=>document.fonts.load(f,'ÑñA1¡')));await document.fonts.ready;pinta(0)};
+window.prepara=async()=>{K=await(await fetch('cartones.json')).json();await Promise.all(['200px "Bowlby One"','900 40px Rubik'].map(f=>document.fonts.load(f,'ÑñA1¡')));await document.fonts.ready;
+ const N=['0','1','2','3','4','5','6','5g','7g'];await Promise.all(N.map(n=>{const i=new Image();i.src=`../out/iconos/${n}.png`;return i.decode()}));
+ document.querySelector('#iconos defs').innerHTML=N.map(n=>`<g id="ico${n}" clip-path="url(#redondo)"><image href="../out/iconos/${n}.png" x="-1.02" y="-1.02" width="2.04" height="2.04"/></g>`).join('');pinta(0)};
 window.pinta=t=>{let k=ES.length-1;while(k&&t<ES[k].a)k--;const e=ES[k],u=L(t,e.a,e.a+.34);let r='';
  if(k&&u<1&&e.w!=9){r=ES[k-1].d(t);const v=io(u),n=e.d(t);const cp=e.w==1?`<circle cx="${e.x}" cy="${e.y}" r="${v*2100}"/>`:e.w==2?`<path d="M${-700+0} 0H${-700+v*3400}L${-1300+v*3400} 1080H-700Z"/>`:`<path d="M0 1080V${1080-v*1400}Q960 ${1080-v*1400-(1-v)*0-Math.sin(v*3.14)*320} 1920 ${1080-v*1400}V1080Z"/>`;
   const bd=e.w==1?`<circle cx="${e.x}" cy="${e.y}" r="${v*2100+34}" fill="#fff"/>`:e.w==2?`<path d="M-700 0H${-660+v*3400}L${-1260+v*3400} 1080H-700Z" fill="#fff"/>`:'';

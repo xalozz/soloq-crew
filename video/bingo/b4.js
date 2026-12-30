@@ -10,7 +10,7 @@ const B4=[
  const bx=mix(-420,400,e);if(e>0)r+=P(`M${bx} 830L1240 800V860L${bx} 865Z`,'#000','opacity=".35"')+bola(t>=44.28?1:['x',col('#1a1230','#ff7a1a',L(t,43.7,44.1)),'?'],bx,570,290,e*360);return gira(r,t,40,44.6,1,1.09)}},
 {a:44.72,w:2,d:t=>{ // Cháloz había empezado perdiendo
  let r=fondo(t,C.vino,'#8f2025',0)+T('LP',1700,170,90,'#fff','b','middle','opacity=".35"');const u=eo(L(t,44.8,46.1)),pt=[[120,260],[420,330],[640,300],[900,560],[1120,520],[1430,820]];let d='M120 260';const n=u*5;for(let i=1;i<6;i++){const v=cl(n-i+1);if(v>0)d+=`L${mix(pt[i-1][0],pt[i][0],v)} ${mix(pt[i-1][1],pt[i][1],v)}`}
- const q=d.slice(1).split('L').pop().split(' ').map(Number);r+=P(d,'none',`stroke="#fff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"`)+bola(1,q[0],q[1]-20,100,u*500)+nombre(1,q[0],q[1]+120,36)+sello('PERDIENDO',1240,300,130,C.tinta,t,45.72,-7);return gira(r,t,44.7,46.4)}},
+ const q=d.slice(1).split('L').pop().split(' ').map(Number);r+=P(d,'none',`stroke="#fff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"`)+bola(1,q[0],q[1]-20,100,u*360)+nombre(1,q[0],q[1]+120,36)+sello('PERDIENDO',1240,300,130,C.tinta,t,45.72,-7);return gira(r,t,44.7,46.4)}},
 {a:46.3,w:1,x:560,y:560,d:t=>{ // tres casillas en una partida, y una era tirarla
  const m=io(L(t,49.7,50.1)),n=[47.3,47.42,47.54];let r=fondo(t,'#ff9a3c','#f58a26',2)+carton('xALOzZ',mix(620,470,m),600,660,t,46.35,n,-3,C.tinta.replace('14122e','d9480f'));
  r+=G(1370,430,1+.4*Math.exp(-Math.max(0,t-47.3)*8)*(t>47.3),0,t>47.0&&t<49.75?T('+3',10,140,420,C.tinta)+T('+3',0,130,420,'#fff'):'')+(t<49.75?pal('EN UNA SOLA PARTIDA',1410,790,60,C.tinta,t,47.6):'');
@@ -18,7 +18,7 @@ const B4=[
  r+=sello('¡TIRADA!',1330,540,170,C.rojo,t,51.0,-12);return r}},
 {a:51.58,w:3,d:t=>{ // con Arnúbal en su equipo, que también la tachó
  const j=io(L(t,52.1,52.7)),g=mix(700,205,j);let r=fondo(t,C.azul,'#26348f',1);const by=560+Math.abs(Math.sin(t*5))*-26;
- r+=bola(1,960-g,by,180,-g*.5)+bola(0,960+g,by,180,g*.5)+nombre(1,960-g,820,44)+nombre(0,960+g,820,44);
+ r+=bola(1,960-g,by,180,(205-g)*.5)+bola(0,960+g,by,180,(g-205)*.5)+nombre(1,960-g,820,44)+nombre(0,960+g,820,44);
  r+=t>53.5?G(960,330,mu(t,53.5,.4),-4,T('🎁',-205,60,150,'#000','e')+T('🎁',205,60,150,'#000','e')):'';r+=sello('✓',755,300,90,'#19c08f',t,53.84,-10)+sello('✓',1165,300,90,'#19c08f',t,54.1,8);
  r+=pal('NADA UNE MÁS',960,1010,130,C.oro,t,54.78);for(let i=0;i<9;i++){const u=(t-54.7-i*.08)/1.3;if(u>0&&u<1)r+=G(960+(H(i)-.5)*700,700-u*620,.6+H(i,2)*.9,Math.sin(u*6+i)*20,P('M0 20C-60 -30 -40 -80 0 -50C40 -80 60 -30 0 20Z','#ff5d8f'),1-u)}return gira(r,t,51.6,56.2)}},
 {a:56.02,w:2,d:t=>{ // nueve de diciembre: cuatro casillas en menos de cuatro horas
@@ -44,7 +44,7 @@ const B4=[
  r+=pal('POR PRIMERA VEZ',960,150,110,C.tinta,t,74.1);return gira(r,t,73.4,78)}},
 {a:77.9,w:2,d:t=>{ // el diecinueve jugaron juntos
  const g=mix(760,175,io(L(t,78.7,79.3)));let r=fondo(t,'#7b4fe0','#6c40d4',1)+hoja(330,300,.62*mu(t,77.95,.45),-6,19);const y=590-Math.abs(Math.sin((t-79.3)*7))*(t>79.3?70:0);
- r+=bola(0,960-g,y,165,g*.6)+bola(1,960+g,y,165,-g*.6)+R(560,770,800,40,'#0002',20)+sello('VICTORIA',960,930,150,C.oro,t,80.0,-4,C.tinta)+confeti(t,80.0,960,560,80,1.2);return gira(r,t,77.9,80.7)}},
+ r+=bola(0,960-g,y,165,(g-175)*.6)+bola(1,960+g,y,165,(175-g)*.6)+R(560,770,800,40,'#0002',20)+sello('VICTORIA',960,930,150,C.oro,t,80.0,-4,C.tinta)+confeti(t,80.0,960,560,80,1.2);return gira(r,t,77.9,80.7)}},
 {a:80.62,w:1,x:520,y:540,d:t=>{ // diez cero con Diana y casilla del dúo
  const s=io(L(t,82.95,83.3));let r=`<g transform="translate(${-s*1920} 0)">`+fondo(t,'#0f9d74','#0b8a65',0)+ficha('DIANA','🌙','#bcd3ff',430,560,1.25*mu(t,80.7,.45),-5)+bola(0,1690,230,100,Math.sin(t*4)*12,{b:1})+pal('10/0',1230,680,400,'#fff',t,81.68,99,{som:C.tinta})+(t>82.0?T('KILLS / MUERTES',1230,850,70,C.oro):'')+'</g>';
  if(s>0)r+=`<g transform="translate(${(1-s)*1920} 0)">`+fondo(t,'#ff7a1a','#ee6a0b',0)+carton('xALOzZ',1300,590,650,t,82.9,Array(19).fill(-1).concat([84.0]),3,'#d9480f')+bola(1,430,430,140,Math.sin(t*4)*12,{b:1})+pal('EN DÚO',430,790,150,'#fff',t,84.0,99,{som:C.tinta})+'</g>';return r}},
@@ -68,10 +68,9 @@ const B4=[
 {a:99.96,w:9,d:t=>{ // y metió… treinta y una
  const n=t<100.38?Math.round(mix(0,24,L(t,99.98,100.36))):Math.min(31,24+Math.floor((t-100.36)/.085)),k=100.36+(n-24)*.085,F=n>=25;let r=fondo(t,F?'#e8590c':'#1d1b45',F?'#d64f08':'#25245a',2);for(let i=0;i<31;i++){const g=i/31*6.283-1.571,on=i<n;r+=G(960+Math.cos(g)*455,540+Math.sin(g)*455,on?1:.6,g*57.3+90,R(-20,-46,40,92,on?(i>=25?'#fff':C.oro):'#ffffff30',14))}
  r+=G(960+golpe(t,100.98,26),540,1+.22*Math.exp(-Math.max(0,t-k)*12)*(n>=24),0,T(n,14,170,460,C.tinta)+T(n,0,156,460,'#fff')+T('ASISTENCIAS',0,265,74,C.oro));return gira(r,t,99.96,101.7,1,1.12)}},
-{a:101.62,w:9,d:t=>{ // ¡BINGO!
- const u=t-101.7,cc=[C.rojo,'#19c08f','#1fa8ee','#8b5cf6','#ff5d8f'],f=Math.max(0,1-u*3.2);let r=fondo(t*1.6,C.oro,C.mostaza,2)+anillo(t,101.7,960,470,'#fff',1300)+anillo(t,101.95,960,470,C.rojo,1300)+`<g opacity="${io(L(t,103.5,104.2))}">${fondo(t,'#5a2fc2','#4f27b0',2)}</g>`;
- const st=Array(24).fill(-1),s=io(L(t,103.7,104.3));r+=(s>0?carton('xALOzZ',1400,640,mix(100,570,s),t+20,-9,st,mix(20,3,s),'#e8590c')+trofeo(560,660+Math.sin(t*4)*10,1.3*mu(t,103.9,.5),Math.sin(t*3)*3):'');
- r+=[...'¡BINGO!'].map((c,i)=>{const e=mu(t,101.6+i*.018,.45),x=mix(960+(i-3)*250,960+(i-3)*158,s),y=mix(480,130,s)+Math.sin(t*6+i*.7)*mix(26,8,s),z=mix(1,.5,s);if(i==0||i==6)return G(x,y,e*z,Math.sin(t*5+i)*4,T(c,12,110,330,C.tinta)+T(c,0,98,330,C.rojo));return G(x,y,e*z,Math.sin(t*4+i)*8,O(8,14,132,'#0003')+O(0,0,132,cc[i-1])+P('M-132 12Q0 145 132 -44A132 132 0 0 1 -132 12Z','#0002')+O(0,0,90,'#fff')+T(c,0,50,136,C.tinta))}).join('');
- if(s<1)r+=G(960,860+s*500,mu(t,102.2,.5),0,bola(1,-430,0,120,Math.sin(t*5)*14,{b:1})+T('24 DE 24',130,60,170,C.tinta));r+=confeti(t,101.7,960,480,150,2)+confeti(t,102.7,300,300,70,1.2)+confeti(t,103.2,1620,300,70,1.2)+confeti(t,104.6,960,200,90,1.6)+confeti(t,106.0,500,300,70,1.4);
- return G(golpe(t,101.7,46),golpe(t,101.71,30),1,0,r)+R(0,0,1920,1080,'#fff',0,`opacity="${f*.9}"`)}},
+{a:101.62,w:9,d:T0=>rayado(T0,103.6,t=>{ // ¡BINGO!: celebración corta y disco rayado
+ const u=t-101.7,cc=[C.rojo,'#19c08f','#1fa8ee','#8b5cf6','#ff5d8f'],f=Math.max(0,1-u*3.2);let r=fondo(t*1.6,C.oro,C.mostaza,2)+anillo(t,101.7,960,470,'#fff',1300)+anillo(t,101.95,960,470,C.rojo,1300);
+ r+=[...'¡BINGO!'].map((c,i)=>{const e=mu(t,101.6+i*.018,.45),x=960+(i-3)*250,y=440+Math.sin(t*9+i*.7)*30;if(i==0||i==6)return G(x,y,e,Math.sin(t*5+i)*4,T(c,12,110,330,C.tinta)+T(c,0,98,330,C.rojo));return G(x,y,e,Math.sin(t*6+i)*9,O(8,14,132,'#0003')+O(0,0,132,cc[i-1])+P('M-132 12Q0 145 132 -44A132 132 0 0 1 -132 12Z','#0002')+O(0,0,90,'#fff')+T(c,0,50,136,C.tinta))}).join('');
+ r+=G(960,850,mu(t,102.05,.42),0,bola(1,-520,-Math.abs(Math.sin(t*8))*40,130,Math.sin(t*7)*16,{b:1})+T('24 DE 24',110,60,170,C.tinta))+confeti(t,101.7,960,480,150,2)+confeti(t,102.3,300,300,90,1.4)+confeti(t,102.6,1620,300,90,1.4)+confeti(t,103.0,960,200,90,1.6);
+ return G(golpe(t,101.7,46),golpe(t,101.71,30),1,0,r)+R(0,0,1920,1080,'#fff',0,`opacity="${f*.9}"`)})},
 ];

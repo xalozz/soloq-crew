@@ -25,6 +25,12 @@ el protagonismo y Álvaro decidió dejarlo como estaba). xfortixx no sale. Teyen
 convencían; no volver a meter las otras tres). El funk (`out/voz/musica-funk.mp3`) dura 45 s: `funk_largo.py` lo alarga repitiendo
 20 compases exactos. Demacia: `out/musica/demacia-rising.wav`.
 
+**BINGO corto y cortado con disco rayado** (30 de diciembre: el final largo le parecía frío y «cringe»): 1,9 s de celebración con vítores,
+la imagen se queda en gris y va a tirones (`rayado` en `piezas.js`) y corte seco a la plata. Sonidos de ElevenLabs: `rayado-4.mp3`, `vitores-2.mp3`.
+
+**Cada jugador es su icono de perfil del LoL** (antes, bola con iniciales) con aro de su color: `out/iconos/<n>.png`, fuera del repo, de
+ddragon con el `profileIconId` de `data.json`. Volver a mirarlos antes del vídeo final por si alguno lo cambia.
+
 ## Estado (28 de diciembre, 18:00)
 Sigue en la sesión «Vídeo de bingo pendiente» (Álvaro está fuera hasta el 31 y la ve desde el móvil). Borrador completo de 4:46 enviado
 (`out/bingo-largo-borrador.mp4`, y `-movil` de 27 MB), pendiente de su opinión. Voces de todos los bloques grabadas.

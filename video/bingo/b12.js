@@ -47,7 +47,7 @@ const B12=[
  r+=R(0,930,1920,150,col('#3a2f6b','#e08a4e',d));const by=mix(655,560,Math.sin(sa*Math.PI))+(sa>=1?-Math.abs(Math.sin((t-23.35)*9))*60:0)+(t<22.9?Math.sin(t*4)*5:0),bx=mix(330,560,sa);
  r+=R(150,520,44,430,'#8a4b2a',14)+R(760,700,40,250,'#8a4b2a',14)+R(170,790,610,70,'#a65f38',12)+R(180,730,590,80,'#fff',30)+R(200,680,190,80,C.crema,34);
  if(sa<=0)r+=bola(0,330,650,100,-75+Math.sin(t*4)*3);r+=G(0,0,1,0,P(`M400 ${mix(650,740,d)}Q590 ${mix(600+Math.sin(t*4)*8,720,d)} 780 ${mix(660,745,d)}V830H400Z`,C.rojo)+[0,1,2].map(i=>O(470+i*110,mix(710,770,d),20,'#fff','opacity=".8"')).join(''));
- if(sa<=0)r+=zeta(t,400,540);else r+=bola(0,bx,by,105,sa*435);
+ if(sa<=0)r+=zeta(t,400,540);else r+=bola(0,bx,by,105,-75+sa*435);
  const st=[-1,-1,22.36,22.48,23.56,23.67,23.78,23.89,24.0,24.11,24.22],n=st.filter(x=>x<=t).length,ul=Math.max(-1,...st.filter(x=>x<=t));
  r+=carton('ArNOOBal',1450,590,640,t,21.6,st,-2+golpe(t,24.22,3));r+=G(905,400,1+.4*Math.exp(-(t-ul)*13)*(ul>0),0,T(n,8,88,210,C.tinta)+T(n,0,80,210,d>.5?C.rojo:C.oro));return r}},
 {a:24.72,w:1,x:950,y:400,d:t=>{ // once en un solo día

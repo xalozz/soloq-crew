@@ -18,8 +18,9 @@ const ancho=(s,z)=>{const k=s+z;if(!AN[k]){cv.font=`${z}px "Bowlby One"`;AN[k]=c
 const pal=(s,x,y,z,f,t,a,b=99,o={})=>{let X=x-(o.izq?0:ancho(s,z)/2),r='';[...s].forEach((c,i)=>{const w=ancho(c,z),e=mu(t,a+i*(o.paso??.025),.42),q=ei(L(t,b+i*.015,b+.28+i*.015));
  if(c!=' '&&e>0&&q<1)r+=G(X+w/2,y-z*.36+(1-e)*(o.de??z*.9)+q*900,Math.max(.01,e),(1-e)*(i%2?25:-25)+q*(i%2?60:-60)+Math.sin(t*5+i*.8)*1.2,(o.som?T(c,z*.05,z*.36+z*.06,z,o.som):'')+T(c,0,z*.36,z,f));X+=w});return r};
 const sello=(s,x,y,z,f,t,a,rot=-8,tf='#fff')=>{if(t<a)return'';const u=L(t,a,a+.13),w=ancho(s,z)+z*.9;return G(x,y,mix(2.6,1,eo(u))*(1+.03*Math.sin((t-a)*6)*Math.exp(-(t-a)*2)),rot,R(-w/2,-z*.78,w,z*1.56,f,z*.22)+R(-w/2+z*.12,-z*.66,w-z*.24,z*1.32,'none',z*.14,`stroke="${tf}" stroke-width="${z*.05}"`)+T(s,0,z*.37,z,tf),L(t,a,a+.05))};
-const bola=(j,x,y,r,g=0,m={})=>{const[n,c,i]=typeof j=='number'?J[j]:j,id='q'+Math.round(x*7+y*3+r)+n[0]+n.length;return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${m.sx??1} ${m.sy??1})">`+
- `<clipPath id="${id}"><circle r="${r}"/></clipPath><g clip-path="url(#${id})">${O(0,0,r,c)}${P(`M${-r*1.1} ${r*.1}Q0 ${r*1.05} ${r*1.1} ${-r*.35}V${r*1.2}H${-r*1.1}Z`,'#0000002b')}</g><g transform="rotate(${g})">${O(0,0,r*.6,'#fff')}${T(i,0,r*.2,r*.56,C.tinta)}</g>${m.b?O(0,0,r*1.03,'none',`stroke="#fff" stroke-width="${r*.09}"`):''}${P(`M${-r*.72} ${-r*.35}A${r*.8} ${r*.8} 0 0 1 ${-r*.2} ${-r*.78}`,'none',`stroke="#fff" stroke-opacity=".7" stroke-width="${r*.1}" stroke-linecap="round"`)}</g>`};
+// cada jugador es su icono del LoL (out/iconos, los pone info.html en <defs>) con un aro de su color; ['5g','#777'] = icono suelto
+const bola=(j,x,y,r,g=0,m={})=>{const[n,c,i]=typeof j=='number'?[j,J[j][1]]:j,q=i?O(0,0,r*.9,'#fff')+T(i,0,r*.3,r*.84,C.tinta):`<use href="#ico${n}" transform="scale(${r*.9})"/>`;return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${m.sx??1} ${m.sy??1})">`+
+ (m.b?O(0,0,r*1.09,'#fff'):'')+O(0,0,r,c)+`<g transform="rotate(${g})">${q}</g></g>`};
 const nombre=(j,x,y,z=34,o=1)=>{const n=J[j][0],w=n.length*z*.66+z*1.1;return G(x,y,1,0,R(-w/2,-z*.8,w,z*1.55,C.tinta,z*.78)+T(n,0,z*.33,z,'#fff','r'),o)};
 const fondo=(t,c,c2,tipo=0)=>{let r=R(0,0,1920,1080,c);const d=t*46;if(tipo==0)for(let i=-2;i<16;i++)r+=P(`M${i*170+d%170*2-340} 0h85l-420 1080h-85Z`,c2,'opacity=".5"');
  if(tipo==1)for(let y=0;y<9;y++)for(let x=-1;x<15;x++)r+=O(x*150+(y%2)*75+d%150,y*150-20-d%0.001,26+8*Math.sin(t*4+x+y),c2,'opacity=".5"');
@@ -53,3 +54,6 @@ const cuenta=(n,x,y,z,f,t,k,som=C.tinta)=>G(x,y,1+.4*Math.exp(-Math.max(0,t-k)*1
 // casillas en fila: n huecos, llenas hasta «v»
 const huecos=(n,v,x,y,w,cols,ic,t,a,c='#19c08f')=>{let r='';for(let i=0;i<n;i++){const e=mu(t,a+i*.012,.3),on=i<v,X=x+(i%cols-(cols-1)/2)*w,Y=y+(i/cols|0)*w;r+=G(X,Y,e*(on&&v-i<1.6?1.12:1),0,R(-w*.43,-w*.43,w*.86,w*.86,on?c:'#00000030',w*.16)+(on?T(ic,0,w*.2,w*.54,'#000','e'):''))}return r};
 const izq=(t,k,A,B)=>{const s=io(L(t,k,k+.32));return s<=0?A():s>=1?B():`<g transform="translate(${-s*1920} 0)">${A()}</g><g transform="translate(${(1-s)*1920} 0)">${B()}</g>`};
+
+// disco rayado: a partir de «k» la escena se queda en gris y va a tirones adelante y atrás
+const rayado=(t,k,d)=>{const u=t-k;if(u<0)return d(t);const x=Math.exp(-u*4)*Math.sin(u*34);return`<g style="filter:grayscale(1) contrast(1.1)" transform="translate(${(x*90).toFixed(1)} 0) skewX(${(x*7).toFixed(2)})">${R(-400,-100,2720,1280,'#c4c4c4')}${G(960,540,1.1,0,G(-960,-540,1,0,d(k-.3*Math.abs(x)-.02)))}</g>`+P(`M-40 ${760-u*60}L520 610L470 700L1130 430L1080 540L1980 ${250+u*60}`,'none',`stroke="#fff" stroke-width="14" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-eo(L(u,0,.16))}"`)};

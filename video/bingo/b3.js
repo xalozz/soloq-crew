@@ -19,7 +19,7 @@ const B3d=[
  const y=f(X);let r=R(0,0,1920,1080,col(C.vino,'#6b3fd6',L(y,-60,0)));for(let i=0;i<9;i++)r+=R(0,i*140-10,1920,4,'#fff',0,'opacity=".1"');r+=R(150,556,1620,8,'#fff',4,'opacity=".5"')+P(d,'none',`stroke="${C.oro}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"`)+bola(2,200+X*1400,560-y-10,100,X*900,{b:1});
  r+=nombre(2,300,170,46)+(t<2.35?pal('–155 LP',1240,420,190,'#fff',t,.9,2.2):'')+(t<3.9?sello('TODOS',700,300,130,'#19c08f',t,3.04,-7):'')+pal('+200 LP',1330,900,170,'#fff',t,4.3,99,{som:C.tinta});return r}},
 {a:5.2,w:2,d:t=>{ // Galio, catorce muertes
- const v=Math.floor(L(t,7.1,8.1)*14.01);let r=fondo(t,'#4b2a9c','#41248a',0)+ficha('GALIO','🗿','#cfd6e6',430,560,1.35*mu(t,6.6,.45),-5+Math.sin(t*3)*2)+(t<6.6?bola(2,960,540,190*mu(t,5.25,.4),t*30,{b:1}):huecos(14,v,1290,300,200,5,'💀',t,6.7,C.rojo));
+ const v=Math.floor(L(t,7.1,8.1)*14.01);let r=fondo(t,'#4b2a9c','#41248a',0)+ficha('GALIO','🗿','#cfd6e6',430,560,1.35*mu(t,6.6,.45),-5+Math.sin(t*3)*2)+(t<6.6?bola(2,960,540,190*mu(t,5.25,.4),(t-5.9)*30,{b:1}):huecos(14,v,1290,300,200,5,'💀',t,6.7,C.rojo));
  return t<8.18?r:G(golpe(t,8.24,40),golpe(t,8.25,26),1,0,fondo(t,C.rojo,C.vino,2)+anillo(t,8.24,960,540,'#fff',1200)+pal('¡14!',960,820,720,'#fff',t,8.16,99,{som:C.tinta,paso:.03}))}},
 {a:8.9,w:3,d:t=>{ // y aun así tachó casilla: 28 asistencias
  const a=Math.floor(L(t,10.5,12.5)*28.01),x=mix(0,2900,L(t,10.2,13.0));let r=fondo(t,'#8b5cf6','#7d4eea',1);
@@ -47,7 +47,7 @@ const B3f=[
 {a:8.94,w:2,d:t=>{ // veinte días después, en Navidad
  const d=Math.round(mix(5,25,io(L(t,9.95,10.95)))),k=11.6;let r=R(0,0,1920,1080,'#0b6e52')+nieve(t)+hoja(480,570,1.25*mu(t,9.0,.4),-4+golpe(t,10.95,6),d);
  r+=(t>10.6?em('🎄',1000,650,330*mu(t,k,.45)):'')+(t<k?cuenta('14 / 15',1390,470,190,'#fff',t,9.3):cuenta('15 / 15',1430,430,190,C.oro,t,k)+ficha('HEIMER','🔧','#ffe08a',1430,770,.95*mu(t,k+.1,.4),4))+confeti(t,k,1400,420,90,1.3);return r}},
-{a:12.36,w:9,d:t=>G(golpe(t,12.54,30),golpe(t,12.55,20),1,0,R(0,0,1920,1080,'#3a3a48')+bola([ 'f','#77777f','Fe'],960,360,170,-18)+pal('Y PERDIÓ',960,900,300,'#fff',t,12.4,99,{som:C.tinta,paso:.02}))}];
+{a:12.36,w:9,d:t=>G(golpe(t,12.54,30),golpe(t,12.55,20),1,0,R(0,0,1920,1080,'#3a3a48')+bola(['5g','#77777f'],960,360,170,-18)+pal('Y PERDIÓ',960,900,300,'#fff',t,12.4,99,{som:C.tinta,paso:.02}))}];
 const B3p=[
 {a:0,w:3,d:t=>{ // solo juega de support
  let r=fondo(t,'#4560ff','#3b54ec',2)+bola(6,620,520,210*mu(t,.05,.45),Math.sin(t*4)*8,{b:1})+nombre(6,620,810,50)+em('🛡️',1300,430+Math.sin(t*4)*10,380*Math.max(.01,mu(t,.85,.4)))+pal('SOLO SUPPORT',1300,850,110,'#fff',t,1.3);return gira(r,t,0,2)}},
@@ -55,7 +55,7 @@ const B3p=[
  let r=fondo(t,'#2f7d32','#296e2c',0);for(let i=0;i<8;i++){const e=mu(t,2.6+i*.06,.35);r+=G(330+(i%4)*420,330+(i/4|0)*330-Math.abs(Math.sin(t*7+i))*22,e,0,P('M-80 30Q-84 -80 0 -92Q84 -80 80 30Z','#8f4fd8')+P('M-104 34H104L80 0H-80Z','#6c35b3')+O(0,48,58,'#2a2044')+O(-22,46,10,C.oro)+O(22,46,10,C.oro)+R(-60,88,120,40,'#6c35b3',18))}
  return r+pal('8 POR MINUTO',960,1000,150,C.oro,t,3.1,99,{som:C.tinta})}},
 {a:4.26,w:1,x:480,y:540,d:t=>{ // Ornn, al top, farmeó siete
- const u=io(L(t,5.75,6.4));let r=fondo(t,'#c2571a','#b14d14',1)+ficha('ORNN','🔨','#ffcf9e',400,560,1.3*mu(t,5.2,.45),-5)+(t<5.2?bola(6,400,540,180,t*40,{b:1}):'');
+ const u=io(L(t,5.75,6.4));let r=fondo(t,'#c2571a','#b14d14',1)+ficha('ORNN','🔨','#ffcf9e',400,560,1.3*mu(t,5.2,.45),-5)+(t<5.2?bola(6,400,540,180,(t-4.7)*40,{b:1}):'');
  if(t<6.62)r+=G(1290,540,mu(t,5.5,.4),0,R(-400,-400,800,800,'#1f5a35',50)+P('M-330 330L330 -330','none','stroke="#4aa3c7" stroke-width="70"')+P('M-300 300V-300H300','none',`stroke="${C.arena}" stroke-width="46" stroke-linejoin="round"`)+P('M-300 300H300V-300','none',`stroke="${C.arena}" stroke-width="46" stroke-linejoin="round"`)+T('TOP',40,-190,130,'#fff')+bola(6,mix(290,-290,u),mix(290,-290,u)*1,76,u*-500,{b:1}));
  else r+=huecos(8,Math.floor(L(t,6.64,7.05)*7.01),1290,430,210,4,'🌾',t,6.55,'#19c08f')+cuenta(7,1290,880,240,'#fff',t,7.05);return r}},
 {a:7.46,w:9,d:t=>{ // y perdió. Cuatro veces
