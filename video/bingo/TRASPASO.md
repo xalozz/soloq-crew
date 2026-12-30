@@ -15,14 +15,15 @@ el protagonismo y Álvaro decidió dejarlo como estaba). xfortixx no sale. Teyen
 |---|---|---|---|
 | 1 Arranque | 14 s | grabada | funk actual |
 | 2 La escapada | 26 s | grabada | funk actual |
-| 3 Los demás | ~65 s | falta (★) | tema nuevo del mismo estilo |
+| 3 Los demás | ~65 s | falta (★) | funk actual |
 | 4 La remontada, BINGO | ~70 s | grabada (4b + 5a) | Demacia Rising, el BINGO en su golpe de 94,16 s |
 | 5 La plata | ~35 s | falta (★) | vuelve el funk |
-| 6 La gala | ~45 s | falta (★) | nueva: gala de premios, pomposa y en broma |
-| 7 Podio y despedida | ~15 s | falta (★) | nueva: fanfarria corta, corte en seco con las facturas |
+| 6 La gala | ~45 s | falta (★) | funk actual |
+| 7 Podio y despedida | ~15 s | falta (★) | funk actual, corte en seco con las facturas y vuelve |
 
-El funk (`out/voz/musica-funk.mp3`) solo dura 45 s; por eso hacen falta tres músicas nuevas (ElevenLabs, a mitad de
-precio hasta el 31 de diciembre). Mirar antes el coste y pasárselas para que las oiga. Demacia: `out/musica/demacia-rising.wav`.
+**Una sola música de base y un único cambio, a la épica del bloque 4** (lo pidió el 30 de diciembre: tantos cambios de música no le
+convencían; no volver a meter las otras tres). El funk (`out/voz/musica-funk.mp3`) dura 45 s: `funk_largo.py` lo alarga repitiendo
+20 compases exactos. Demacia: `out/musica/demacia-rising.wav`.
 
 ## Estado (28 de diciembre, 18:00)
 Sigue en la sesión «Vídeo de bingo pendiente» (Álvaro está fuera hasta el 31 y la ve desde el móvil). Borrador completo de 4:46 enviado
