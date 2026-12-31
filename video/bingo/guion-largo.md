@@ -4,6 +4,9 @@ Voz: Rodrigo, Eleven v4. Lo que va entre corchetes son indicaciones para la voz,
 Nombres escritos como se pronuncian (ver `PRONUNCIACION.md`). Datos a 28 de diciembre de 2026, 01:40.
 xfortixx no sale (decisión de Álvaro, 28 dic): se apuntó el 25. Guion aprobado el 28 de diciembre.
 ★ = depende de cómo acabe el mes: revisar el 1 de enero antes de grabar.
+Frases con cifras del 31 de diciembre a las 13:04 aprobadas por Álvaro. Pendientes de grabar con las cifras cerradas (después de las 23:59):
+tomas 3m, 3d, 3x, 6c y 6g, y sus escenas en `b3.js` y `b6.js` (3m: 17 casillas, 2 con Vex; 3x: 31 campeones, 18/53, –434 LP; 6c: Equisperis
+pasa de 40:00 con 41:52 y el sello final es para los otros dos; 6g: `PARTIDAS_NACHO` y campeones de la temporada).
 
 Tono: contado en pasado, como a un colega («había que hacerse», «se fue», «tenía que sacar»). Nada de «le pedían». Los chistes no se explican.
 
@@ -23,11 +26,11 @@ Tono: contado en pasado, como a un colega («había que hacerse», «se fue», �
 
 ## 3. Mientras tanto, los demás
 
-[amused] [speaking very fast] Morgank Freeman se marcó el primer día una partida de dieciséis kills con Fizz y tachó CUATRO casillas de golpe, que nadie sacó más en una sola partida. Descubrió que Fizz funcionaba. [deadpan] Y ya casi no tocó otra cosa. Dieciséis casillas: quince con Fizz y una con Vex. Debieron banearle a Fizz. ★
+[amused] [speaking very fast] Morgank Freeman se marcó el primer día una partida de dieciséis kills con Fizz y tachó CUATRO casillas de golpe, que nadie sacó más en una sola partida. Descubrió que Fizz funcionaba. [deadpan] Y ya casi no tocó otra cosa. Diecisiete casillas: quince con Fizz y dos con Vex. Debieron banearle a Fizz. ★
 
-[excited] [speaking very fast] El Desgracias se hundió ciento cincuenta y cinco elepés, los recuperó TODOS, y luego subió otros doscientos. ★ Por el camino se marcó una partida con Galio de catorce muertes, ¡CATORCE!, y aun así tachó casilla, porque entre muerte y muerte le dio tiempo a meter veintiocho asistencias.
+[excited] [speaking very fast] El Desgracias se hundió ciento cincuenta y cinco elepés, los recuperó TODOS, y luego llegó a subir otros doscientos. ★ Por el camino se marcó una partida con Galio de catorce muertes, ¡CATORCE!, y aun así tachó casilla, porque entre muerte y muerte le dio tiempo a meter veintiocho asistencias.
 
-[sarcastic] [speaking fast] Equisperis jugó con veinticinco campeones distintos. Veinticinco. Ganó diecisiete partidas de cuarenta y ocho y se dejó casi cuatrocientos elepés. ★ [laughs] Pero oye, la de ganar con un campeón nuevo la tachó el primer día. Arnúbal todavía la está buscando. ★
+[sarcastic] [speaking fast] Equisperis jugó con treinta y un campeones distintos. Treinta y uno. Ganó dieciocho partidas de cincuenta y tres y se dejó más de cuatrocientos elepés. ★ [laughs] Pero oye, la de ganar con un campeón nuevo la tachó el primer día. Arnúbal todavía la está buscando. ★
 
 [excited] [speaking very fast] Fesao Once tenía que sacar quince kills en una partida. El primer día sacó catorce. Tenía que conseguir treinta entre kills y asistencias. Consiguió veintiocho. [deadpan] En la misma partida. [amused] Las quince kills le llegaron veinte días después, en Navidad. [deadpan] Y perdió. ★
 
@@ -67,11 +70,11 @@ Tono: contado en pasado, como a un colega («había que hacerse», «se fue», �
 
 [amused] [speaking fast] Premio «por uno»: Morgank Freeman. Tenía que sumar treinta entre kills y asistencias. Sumó veintinueve. ★
 
-[amused] [speaking fast] Premio al cronómetro. Había que ganar una partida de cuarenta minutos. El Pato, treinta y ocho y medio. Fesao Once, treinta y ocho cincuenta y siete. Equisperis, treinta y nueve cero nueve. [deadpan] Entre los tres, ninguna. ★
+[amused] [speaking fast] Premio al cronómetro. Había que ganar una partida de cuarenta minutos. El Pato, treinta y ocho y medio. Fesao Once, treinta y ocho cincuenta y siete. Equisperis, treinta y nueve cero nueve… [excited] y a dos días del final, la sacó. Cuarenta y uno cincuenta y dos. [deadpan] El premio, para los otros dos. ★
 
 [sarcastic] [speaking fast] Premio al trabajo en equipo: también Morgank Freeman, que hoy hace doblete. Tenía que meter veinticinco asistencias en una partida. Su récord fueron dieciséis. ★ Es que para asistir hay que dejar que la kill se la lleve otro.
 
-[excited] [speaking fast] Y el premio gordo. Arnúbal. CIENTO TREINTA Y DOS partidas buscando un cuádruple. ★ Cero. Y le faltaba también ganar con un campeón nuevo, pero claro, es que este año ya había jugado con CINCUENTA Y UNO. [laughs] No le quedaban campeones, le quedaba cambiar de juego.
+[excited] [speaking fast] Y el premio gordo. Arnúbal. CIENTO SESENTA Y CUATRO partidas buscando un cuádruple. ★ Cero. Y le faltaba también ganar con un campeón nuevo, pero claro, es que este año ya había jugado con CINCUENTA Y TRES. [laughs] No le quedaban campeones, le quedaba cambiar de juego.
 
 [deadpan] Teyeno no jugó. ★
 
