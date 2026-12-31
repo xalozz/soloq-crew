@@ -22,13 +22,13 @@ const MIME = { '.html': 'text/html', '.json': 'application/json', '.png': 'image
   if (MODO === 'fotos') {
     const p = await abre();
     for (const t of process.argv.slice(4)) { await p.evaluate((x) => pinta(x), +t); await p.screenshot({ path: `${OUT}/f-${String(t).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 80 }); }
-  } else {
-    const p0 = await abre(), n = Math.round(await p0.evaluate(() => DUR) * FPS); await p0.close();
+  } else { // DESDE y HASTA (segundos): solo ese trozo
+    const p0 = await abre(), i0 = Math.round((+process.env.DESDE || 0) * FPS), n = Math.round((+process.env.HASTA || await p0.evaluate(() => DUR)) * FPS) - i0; await p0.close();
     const trozos = await Promise.all(Array.from({ length: PARTES }, async (_, k) => {
       const p = await abre(), f = `${OUT}/${NOMBRE}-${k}.mp4`;
       const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', f].map(String), { stdio: ['pipe', 'inherit', 'inherit'] });
       for (let i = Math.floor(k * n / PARTES); i < Math.floor((k + 1) * n / PARTES); i++) {
-        await p.evaluate((x) => pinta(x), i / FPS);
+        await p.evaluate((x) => pinta(x), (i0 + i) / FPS);
         if (!ff.stdin.write(await p.screenshot({ type: 'jpeg', quality: 93 }))) await new Promise((r) => ff.stdin.once('drain', r));
       }
       ff.stdin.end(); const c = await new Promise((r) => ff.on('close', r)); if (c) throw Error('ffmpeg ' + c); return f;

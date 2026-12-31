@@ -56,4 +56,4 @@ const huecos=(n,v,x,y,w,cols,ic,t,a,c='#19c08f')=>{let r='';for(let i=0;i<n;i++)
 const izq=(t,k,A,B)=>{const s=io(L(t,k,k+.32));return s<=0?A():s>=1?B():`<g transform="translate(${-s*1920} 0)">${A()}</g><g transform="translate(${(1-s)*1920} 0)">${B()}</g>`};
 
 // disco rayado: en «k» la escena se congela y pierde el color; solo sigue un acercamiento muy lento
-const rayado=(t,k,d)=>{const u=t-k;return u<0?d(t):`<g style="filter:grayscale(${L(u,0,.12).toFixed(3)}) brightness(${(1-.14*L(u,0,.12)).toFixed(3)})">${G(960,540,1+.03*Math.min(u,1.5),0,G(-960,-540,1,0,d(k)))}</g>`};
+const rayado=(t,k,d)=>{const u=t-k;return u<0?d(t):`<g style="filter:grayscale(${L(u,0,.12).toFixed(3)}) brightness(${(1-.14*L(u,0,.12)).toFixed(3)})">${G(960,540,1+.03*Math.min(u,3),0,G(-960,-540,1,0,d(k)))}</g>`};

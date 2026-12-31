@@ -11,9 +11,13 @@ mon.append(("B12",0,t))
 for f,h,b in T3: t+=h; voz.append((f,t)); mon.append((b,t,t+L(f))); t+=L(f)
 t+=.7
 # bloque 4: conserva los segundos de la mezcla A (allí 4b empezaba en t4 y el BINGO caía en 101,7)
-t2=.4+L("1a")+.45; t4=t2+L("2a")+1.0; mas4=t-t4; voz.append(("4b",t)); t5=t4+L("4b")+.5; voz.append(("5a",t5+mas4)); ini4=t; B=101.7+mas4; rayon=B+3.0; t=B+4.1  # celebración, disco rayado (0,95 s) y medio segundo de silencio
-mon.append(("B4",mas4,t)); ini5=t+.3
-for f,h,b in T5: t+=h; voz.append((f,t)); mon.append((b,t,t+L(f))); t+=L(f)
+t2=.4+L("1a")+.45; t4=t2+L("2a")+1.0; mas4=t-t4; voz.append(("4b",t)); t5=t4+L("4b")+.5; voz.append(("5a",t5+mas4)); ini4=t; B=101.7+mas4; rayon=B+3.0; t=B+4.25  # celebración, disco rayado (0,95 s) y un respiro
+mon.append(("B4",mas4,t))
+# entrada a la plata (python monta.py 3|4): la primera frase va sin música; el funk vuelve en «fk»; de 5p-a se quita su primera frase
+V=sys.argv[1] if len(sys.argv)>1 else "4"; q,fk={"3":("q3-a",3.9),"4":("q4-b",3.55)}[V]
+voz.append((q,t)); mon.append(("B5q"+V,t,t+L(q))); ini5=t+fk; t+=L(q)+.12; CORTE=2.45
+voz.append(("5p-a",t,CORTE)); mon.append(("B5p.slice(1)",t-CORTE,t-CORTE+L("5p-a"))); t+=L("5p-a")-CORTE
+for f,h,b in T5[1:]: t+=h; voz.append((f,t)); mon.append((b,t,t+L(f))); t+=L(f)
 
 for f,h,b in T6: t+=h; voz.append((f,t)); mon.append((b,t,t+L(f))); t+=L(f)
 t+=.5
@@ -26,11 +30,11 @@ M=[("funk-largo.wav",0,0,ini4-.1,-24,.05,.8),("../../musica/demacia-rising.wav",
    ("funk-largo.wav",0,ini5,seco,-24,.1,.06),("funk-largo.wav",0,ini7,fin,-22,.02,1.2)]
 M+=[('freesound/683322.mp3',0,rayon,rayon+1.0,'-9dB',.005,.05)]  # solo la primera parte del sonido
 arg=[];fc=[]
-for i,(f,x) in enumerate(voz): arg+=["-i",f+".wav"]; fc.append(f"[{i}]adelay={int(x*1000)}[v{i}]")
+for i,(f,x,*c) in enumerate(voz): arg+=["-i",f+".wav"]; fc.append(f"[{i}]"+(f"atrim={c[0]},asetpts=PTS-STARTPTS,afade=t=in:d=0.02," if c else "")+f"adelay={int(x*1000)}[v{i}]")
 n=len(voz); fc.append("".join(f"[v{i}]" for i in range(n))+f"amix={n}:normalize=0,apad,atrim=0:{fin},loudnorm=I=-16:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo[v]")
 sube=f",volume='1+1.2*clip((t-{B-ini4+.3+.3})/.8,0,1)':eval=frame"  # tras el golpe la música baja mucho: se compensa
 for j,(f,d,a,z,l,e,s) in enumerate(M):
     D=z-a; arg+=["-i",f]
     fc.append(f"[{n+j}]atrim={d}:{d+D},asetpts=PTS-STARTPTS,{'volume='+l if isinstance(l,str) else f'loudnorm=I={l}'},aresample=48000,aformat=channel_layouts=stereo{sube if 'demacia' in f else ''},afade=t=in:d={e},afade=t=out:st={D-s}:d={s},adelay={int(a*1000)}:all=1[m{j}]")
 fc.append("".join(f"[m{j}]" for j in range(len(M)))+f"amix={len(M)}:normalize=0,apad,atrim=0:{fin}[m];[v][m]amix=2:normalize=0,alimiter=limit=0.89:level=0[o]")
-subprocess.run(["ffmpeg","-y","-loglevel","error",*arg,"-filter_complex",";".join(fc),"-map","[o]","-t",str(fin),"-b:a","192k","bingo-entero.mp3"],check=True)
+subprocess.run(["ffmpeg","-y","-loglevel","error",*arg,"-filter_complex",";".join(fc),"-map","[o]","-t",str(fin),"-b:a","192k",f"bingo-entero-{V}.mp3"],check=True)

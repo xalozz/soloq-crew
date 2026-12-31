@@ -4,7 +4,7 @@
 .b{font-family:'Bowlby One'}.r{font-family:Rubik;font-weight:900}.e{font-family:'Segoe UI Emoji'}</style></head><body>
 <svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
 <svg id="iconos" width="0" height="0" style="position:absolute"><clipPath id="redondo"><circle r="1"/></clipPath><defs></defs></svg>
-<script src="piezas.js"></script><script src="b12.js"></script><script src="b3.js"></script><script src="b4.js"></script><script src="b5.js"></script><script src="b6.js"></script><script src="b7.js"></script><script src="tiempos.js"></script>
+<script src="piezas.js"></script><script src="b12.js"></script><script src="b3.js"></script><script src="b4.js"></script><script src="b5.js"></script><script src="b5q.js"></script><script src="b6.js"></script><script src="b7.js"></script><script src="tiempos.js"></script>
 <script>
 // tiempos.js dice dónde empieza cada bloque; cada escena usa los segundos de su propio bloque
 const ES=[];let DUR=0;for(const b of MONTAJE){for(const e of b.es)ES.push({...e,a:e.a+b.mas,d:t=>e.d(t-b.mas)});DUR=b.fin}ES.sort((p,q)=>p.a-q.a);
