@@ -51,9 +51,11 @@ Tono: contado en pasado, como a un colega («había que hacerse», «se fue», �
 
 *En pantalla: el duelo partido en dos con el marcador; la última casilla cae justo con el golpe de la música y sale el trofeo en 3D.*
 
-## 5. La plata (música: vuelve el funk) ★
+## 5. La plata (opción 3, elegida por Álvaro el 31 de diciembre) ★
 
-[mischievously] [speaking fast] Y quedaba la plata, que la tenía Arnúbal. [excited] [speaking very fast] El día veinticuatro, a las dos y media de la madrugada, tachó otra más y se fue a dormir con veintiuna. El Desgracias se levantó con diecinueve. Ganó con Fizz: veinte. Y luego se fue al top con Malphite, que no lo había tocado en todo el año, hizo dos kills, murió siete veces... y ganó. DOS casillas de golpe. Veintidós. [deadpan] Arnúbal cenó tercero.
+*(sin música, sobre la imagen congelada)* Un momento. Que hay uno que no está aplaudiendo. Arnúbal. *(vuelve el funk)* Se había pasado medio mes el primero, y ahora le tocaba defender la plata.
+
+[excited] [speaking very fast] El día veinticuatro, a las dos y media de la madrugada, tachó otra más y se fue a dormir con veintiuna. El Desgracias se levantó con diecinueve. Ganó con Fizz: veinte. Y luego se fue al top con Malphite, que no lo había tocado en todo el año, hizo dos kills, murió siete veces... y ganó. DOS casillas de golpe. Veintidós. [deadpan] Arnúbal cenó tercero.
 
 [amused] [speaking fast] Y al Desgracias le faltaba una muy suya: rendirse antes del minuto veinte. Pues el día de Navidad se cogió a Galio, hizo dos kills, murió ocho veces, cero asistencias, y a casa. Veintitrés. [mischievously] Le faltó una para el cartón entero. UNA. El cuádruple. ★
 

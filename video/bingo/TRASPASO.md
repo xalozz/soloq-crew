@@ -27,7 +27,7 @@ convencían; no volver a meter las otras tres). El funk (`out/voz/musica-funk.mp
 
 **BINGO cortado con disco rayado** (v4, 30 de diciembre; la v3 con vítores, tirones y un rayado de IA le pareció «cringe», alto y rápido):
 3 s de celebración con la épica subida tras el golpe, la imagen se congela en gris (`rayado` en `piezas.js`), medio segundo de
-silencio y entra la plata con el funk. Sonido: Freesound 683322 de florianreichelt (CC0), solo la primera parte (0,95 s), por debajo de la voz.
+silencio y entra la plata: opción 3 («que hay uno que no está aplaudiendo», `B5q3`, `python monta.py 3`), con el funk desde «Se había pasado…». Sonido: Freesound 683322 de florianreichelt (CC0), solo la primera parte (0,95 s), por debajo de la voz.
 
 **Cada jugador es su icono de perfil del LoL** (antes, bola con iniciales) con aro de su color: `out/iconos/<n>.png`, fuera del repo, de
 ddragon con el `profileIconId` de `data.json`. Volver a mirarlos antes del vídeo final por si alguno lo cambia.
