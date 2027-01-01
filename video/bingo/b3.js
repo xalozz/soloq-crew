@@ -8,9 +8,9 @@ const B3m=[
 {a:7.82,w:1,x:960,y:540,d:t=>{ // descubrió que Fizz funcionaba… y ya no tocó otra cosa
  const k=io(L(t,9.7,10.0));let r=fondo(t,C.oro,C.mostaza,2)+bola(3,mix(560,560,1),640,170,Math.sin(t*4)*8)+em('💡',560,300+Math.sin(t*5)*10,230*Math.max(.01,mu(t,8.0,.4)))+ficha('FIZZ','🔱','#8ff0e4',1300,560,1.4*mu(t,8.6,.45),5);
  if(k>0)for(let i=0;i<28;i++)r+=ficha('FIZZ','🔱',['#8ff0e4','#ffd3e0','#ffe08a','#c9b8ff'][i%4],140+(i%7)*275,130+(i/7|0)*280,.66*mu(t,9.76+i*.035,.32),(H(i)-.5)*16);return r}},
-{a:11.3,w:3,d:t=>{ // quince con Fizz y una con Vex
- let r=fondo(t,'#1fa8ee','#1997d9',1);const v=Math.round(L(t,12.6,13.3)*15);for(let i=0;i<16;i++){const x=600+(i%4-1.5)*225,y=540+((i/4|0)-1.5)*225,on=i<v,z=i==15&&t>=14.1;r+=G(x,y,mu(t,11.36+i*.02,.35)*(z?1+.5*Math.exp(-(t-14.1)*10):1),0,R(-100,-100,200,200,z?'#7a4fd0':on?'#fff':'#00000026',28)+(z?T('👻',0,42,120,'#000','e'):on?T('🔱',0,42,120,'#000','e'):''))}
- r+=t<12.6?cuenta(16,1450,480,420,'#fff',t,11.5):cuenta(15,1450,300,300,'#fff',t,12.75)+T('CON FIZZ',1450,520,90,C.tinta)+(t>13.9?cuenta(1,1450,720,260,C.oro,t,14.1)+T('CON VEX',1450,910,90,C.tinta):'');return r}},
+{a:11.3,w:3,d:t=>{ // quince con Fizz y dos con Vex
+ let r=fondo(t,'#1fa8ee','#1997d9',1);const v=Math.round(L(t,12.6,13.3)*15);for(let i=0;i<17;i++){const f=i/6|0,x=600+(i%6-(f==2?2:2.5))*178,y=540+(f-1)*200,on=i<v,z=i>=15&&t>=14.0+(i-15)*.14;r+=G(x,y,.8*mu(t,11.36+i*.02,.35)*(z?1+.5*Math.exp(-(t-14.0-(i-15)*.14)*10):1),0,R(-100,-100,200,200,z?'#7a4fd0':on?'#fff':'#00000026',28)+(z?T('👻',0,42,120,'#000','e'):on?T('🔱',0,42,120,'#000','e'):''))}
+ r+=t<12.6?cuenta(17,1450,480,420,'#fff',t,11.5):cuenta(15,1450,300,300,'#fff',t,12.75)+T('CON FIZZ',1450,520,90,C.tinta)+(t>13.9?cuenta(2,1450,720,260,C.oro,t,14.1)+T('CON VEX',1450,910,90,C.tinta):'');return r}},
 {a:14.86,w:2,d:t=>{ // debieron banearle a Fizz
  const k=15.45,u=t<k?0:mix(2.4,1,eo(L(t,k,k+.14)));return G(golpe(t,k,34),golpe(t,k+.01,22),1,0,fondo(t,C.tinta,'#25214f',0)+ficha('FIZZ','🔱',t>k?'#a7a7b5':'#8ff0e4',960,540,1.75,0)+(u?G(960,520,u,0,O(0,0,330,'none',`stroke="${C.rojo}" stroke-width="66"`)+R(-300,-33,600,66,C.rojo,0,'transform="rotate(45)"'),L(t,k,k+.05))+sello('BANEADO',960,930,130,C.rojo,t,15.75,-3):''))}}];
 const B3d=[
@@ -26,13 +26,13 @@ const B3d=[
  if(t<10.25)return r+carton('El Desgracias v2',960,600,740,t,8.95,Array(14).fill(-1).concat([9.7]),-3,'#19a37a')+sello('¡CASILLA!',960,560,150,C.rojo,t,9.95,-8);
  for(let i=0;i<13;i++){const X=500+i*330-x;r+=em('💀',X,330,170)+(i<12?em('🫶',X+165,330,120+30*Math.sin(t*12+i)):'')}r+=R(0,455,1920,14,C.tinta)+cuenta(a,560,760,430,'#fff',t,12.5)+pal('ASISTENCIAS',1340,810,120,C.oro,t,12.2);return r}}];
 const B3x=[
-{a:0,w:2,d:t=>{ // veinticinco campeones distintos
- const I=['⚔️','🛡️','🏹','🔮','🪓','🗡️','🐍','🐺','🦂','🕷️','🦊','🐙','🌪️','❄️','🔥','⚡','🌙','☀️','💣','🪝','🎻','🏮','🐗','🦅','👊'];let r=fondo(t,'#ff5d8f','#f54b80',2)+bola(4,410,480,170*mu(t,.05,.45),Math.sin(t*4)*10,{b:1})+nombre(4,410,730,48);
- for(let i=0;i<25;i++){const e=mu(t,.72+i*.045,.32);r+=G(1240+(i%5-2)*190,540+((i/5|0)-2)*190,e,(1-e)*90,R(-84,-84,168,168,'#fff',26)+T(I[i],0,36,104,'#000','e'))}return t<2.68?r:G(golpe(t,2.8,38),golpe(t,2.81,24),1,0,fondo(t,C.oro,C.mostaza,2)+pal('25',960,850,800,'#ff3f7a',t,2.66,99,{som:C.tinta,paso:.04}))}},
-{a:3.66,w:1,x:960,y:540,d:t=>izq(t,5.95,()=>{ // 17 de 48
- const v=Math.floor(L(t,3.8,4.5)*17.01),q=Math.floor(L(t,4.6,5.5)*31.01);let r=fondo(t,C.noche,'#25245a',0);for(let i=0;i<48;i++){const g=i<v,p=i>=17&&i<17+q;r+=G(720+(i%8)*142,190+(i/8|0)*140,mu(t,3.7+i*.006,.3),0,O(0,0,56,g?'#19c08f':p?C.rojo:'#ffffff22')+(g?T('✓',0,24,66,'#fff','r'):p?T('✕',0,24,66,'#fff','r'):''))}
- return r+cuenta(17,330,430,340,'#19c08f',t,4.3,'#0008')+T('GANADAS',330,680,72,'#fff')+T('DE 48',330,830,130,C.oro)},()=>{ // casi cuatrocientos LP
- const u=io(L(t,6.3,7.5)),n=Math.round(u*375);let r=R(0,0,1920,1080,C.vino);for(let i=0;i<12;i++)r+=R(0,((i*160-t*900)%1920+1920)%1920-200,1920,26,'#fff',0,'opacity=".07"');return r+bola(4,430,mix(260,760,u)+Math.sin(t*22)*7,150,t*260,{b:1})+cuenta('–'+n,1230,470,370,'#fff',t,7.4)+T('LP',1230,850,190,C.oro)})},
+{a:0,w:2,d:t=>{ // treinta y un campeones distintos
+ const I=['⚔️','🛡️','🏹','🔮','🪓','🗡️','🐍','🐺','🦂','🕷️','🦊','🐙','🌪️','❄️','🔥','⚡','🌙','☀️','💣','🪝','🎻','🏮','🐗','🦅','👊','🧊','🌿','🐻','🎯','🦇','⚓'];let r=fondo(t,'#ff5d8f','#f54b80',2)+bola(4,410,480,170*mu(t,.05,.45),Math.sin(t*4)*10,{b:1})+nombre(4,410,730,48);
+ for(let i=0;i<31;i++){const e=mu(t,.72+i*.036,.32),f=i/8|0;r+=G(1262+(i%8-(f==3?3:3.5))*152,540+(f-1.5)*190,.84*e,(1-e)*90,R(-84,-84,168,168,'#fff',26)+T(I[i],0,36,104,'#000','e'))}return t<2.68?r:G(golpe(t,2.8,38),golpe(t,2.81,24),1,0,fondo(t,C.oro,C.mostaza,2)+pal('31',960,850,800,'#ff3f7a',t,2.66,99,{som:C.tinta,paso:.04}))}},
+{a:3.66,w:1,x:960,y:540,d:t=>izq(t,5.95,()=>{ // 18 de 53
+ const v=Math.floor(L(t,3.8,4.5)*18.01),q=Math.floor(L(t,4.6,5.5)*35.01);let r=fondo(t,C.noche,'#25245a',0);for(let i=0;i<53;i++){const g=i<v,p=i>=18&&i<18+q;r+=G(700+(i%9)*133,190+(i/9|0)*140,mu(t,3.7+i*.006,.3),0,O(0,0,56,g?'#19c08f':p?C.rojo:'#ffffff22')+(g?T('✓',0,24,66,'#fff','r'):p?T('✕',0,24,66,'#fff','r'):''))}
+ return r+cuenta(18,330,430,340,'#19c08f',t,4.3,'#0008')+T('GANADAS',330,680,72,'#fff')+T('DE 53',330,830,130,C.oro)},()=>{ // más de cuatrocientos LP
+ const u=io(L(t,6.3,7.5)),n=Math.round(u*434);let r=R(0,0,1920,1080,C.vino);for(let i=0;i<12;i++)r+=R(0,((i*160-t*900)%1920+1920)%1920-200,1920,26,'#fff',0,'opacity=".07"');return r+bola(4,430,mix(260,760,u)+Math.sin(t*22)*7,150,t*260,{b:1})+cuenta('–'+n,1230,470,370,'#fff',t,7.4)+T('LP',1230,850,190,C.oro)})},
 {a:8.24,w:3,d:t=>{ // el campeón nuevo, el primer día
  let r=fondo(t,'#19a37a','#148c68',2)+carton('xPeris',560,600,690,t,8.3,[-1,-1,-1,-1,10.75],-3,'#ff5d8f')+G(1370,480,mu(t,9.5,.45),4,R(-300,-250,640,540,'#0003',40)+R(-320,-270,640,540,'#fff',40)+T('🆕',0,60,280,'#000','e')+T('CAMPEÓN NUEVO',0,195,54,C.tinta))+sello('EL PRIMER DÍA',1370,900,100,C.rojo,t,10.94,-4);return r}},
 {a:11.62,w:2,d:t=>{ // Arnúbal todavía la está buscando

@@ -57,3 +57,5 @@ const izq=(t,k,A,B)=>{const s=io(L(t,k,k+.32));return s<=0?A():s>=1?B():`<g tran
 
 // disco rayado: en «k» la escena se congela y pierde el color; solo sigue un acercamiento muy lento
 const rayado=(t,k,d)=>{const u=t-k;return u<0?d(t):`<g style="filter:grayscale(${L(u,0,.12).toFixed(3)}) brightness(${(1-.14*L(u,0,.12)).toFixed(3)})">${G(960,540,1+.03*Math.min(u,3),0,G(-960,-540,1,0,d(k)))}</g>`};
+// Escenas hechas con los segundos de una toma vieja, movidas a los de una nueva: M=[[segundo nuevo,segundo viejo],…] (lo escribe monta.py)
+const remapea=(es,M)=>{const tr=(x,p,q)=>{let i=0;while(i<M.length-2&&x>=M[i+1][p])i++;const A=M[i],B=M[i+1];return x<M[0][p]?x-M[0][p]+M[0][q]:x>B[p]?x-B[p]+B[q]:A[q]+(x-A[p])*(B[q]-A[q])/(B[p]-A[p])};return es.map(e=>({...e,a:tr(e.a,1,0),d:t=>e.d(tr(t,0,1))}))};

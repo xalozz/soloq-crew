@@ -43,6 +43,11 @@ Falta: 1) sus correcciones; 2) el 31 por la noche, `data.json` nuevo, comparar l
 Tras cambiar una toma: `tramos.py <toma>.wav` da los segundos nuevos; ajustar los de su escena, `python monta.py` (en
 `out/voz/bingo-largo`, copia en `monta_voz.py`) rehace el audio y `tiempos.js`, y `FPS=60 PARTES=14 node render.cjs info video`.
 
+## Versión final (1 de enero de 2027)
+Bingo cerrado sin cambios de casillas desde el 31 a las 13:04. Regrabadas 3m, 3d, 3x, 6c y 6g con las cifras finales (`monta.py 3`).
+`out/bingo-largo-final.mp4` (1080p60, 4:52) y `out/bingo-largo-final-movil.mp4`. Falta el sí de Álvaro para publicarlo.
+Las escenas de las tomas regrabadas conservan los segundos de la toma vieja: `remapea` (`piezas.js`) los traduce.
+
 ## Cómo funciona
 - `piezas.js` (piezas comunes) y `b12.js`, `b3.js`… `b7.js`: una función por escena, con los segundos de su propia toma; `info.html` las une según `tiempos.js`. `node render.cjs info fotos 1.2 5` saca fotogramas
   y `FPS=60 node render.cjs info video` deja `out/info-mudo.mp4` (44 s se generan en un minuto; no usa la gráfica).
