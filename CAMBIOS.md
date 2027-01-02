@@ -2,6 +2,9 @@
 
 Lo que cambia en SoloQ Crew, en palabras de quien la usa. Lo más nuevo, arriba.
 
+## 2027-01-02
+- **El bingo navideño, en vídeo**: cómo fue el reto de diciembre, casilla a casilla, en menos de cinco minutos. Es lo primero de la página; con sonido, mejor. El tráiler de «La cuesta de enero» sigue ahí: se elige debajo del vídeo.
+
 ## 2026-12-28
 - **La cuesta de enero**: el tráiler del reto de enero, lo primero de la página. Con sonido, mejor.
 

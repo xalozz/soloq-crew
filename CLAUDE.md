@@ -57,10 +57,10 @@ hasta que se guarden desde ahí). Lo común (VPS, stack, Git) está en
   ventana (`MatchDetail` en `Match.tsx`) la vuelve a pedir cada 30 s hasta que llega el resultado. Solo las de SoloQ llevan
   elo de todos.
 
-## Tráiler en la portada (28 dic 2026)
-- `web/src/sections/Trailer.tsx`; el vídeo y su portada (`/video/cuesta-de-enero*`) no están en el repo: se generan en
-  `video/out/web`, los sube `deploy/subir-video.ps1` a `/srv/soloq/video` y los sirve Caddy. El service worker no los guarda.
-  Si se cambia el vídeo, cambiarle el nombre (la caché dura un día).
+## Vídeos en la portada (2 ene 2027)
+- `web/src/sections/Trailer.tsx`: lista `VIDEOS` (el primero sale al entrar; hoy el bingo navideño y el tráiler de enero). Cada uno es
+  `/video/<id>-1080.mp4` + `<id>.jpg`; no están en el repo: se dejan en `video/out/web`, los sube `deploy/subir-video.ps1` a
+  `/srv/soloq/video` y los sirve Caddy. El service worker no los guarda. Si se cambia un vídeo, cambiarle el nombre (la caché dura un día).
 
 ## Comandos
 ```powershell
